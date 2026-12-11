@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Visibilité des statuts</title>
+<style>
+:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--border:rgba(0,207,255,.15)}
+body.white{--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef}
+body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{position:sticky;top:0;background:var(--surface);padding:16px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border)}
+button{cursor:pointer;font-family:inherit}
+.back{width:40px;height:40px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);font-size:22px}
+h1{font-size:17px}header small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+main{max-width:650px;margin:auto;padding:20px 15px 40px}
+.intro{padding:18px;border-radius:17px;background:linear-gradient(135deg,#08294a,#101e34);border:1px solid var(--border);margin-bottom:22px}
+.intro strong{color:#00d4ff;font-size:16px}
+.intro p{font-size:12px;color:#c1d0e4;line-height:1.6;margin-top:8px}
+h2{font-size:12px;color:var(--primary);letter-spacing:1px;margin:22px 5px 10px;text-transform:uppercase}
+.group{background:var(--surface);border:1px solid var(--border);border-radius:15px;overflow:hidden}
+.option{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--border)}
+.option:last-child{border:0}
+.option .ico{width:38px;height:38px;background:var(--surface2);border-radius:12px;display:grid;place-items:center;font-size:19px}
+.info{flex:1}.info strong{font-size:13px}.info p{font-size:10px;color:var(--muted);margin-top:5px}
+input[type=radio]{accent-color:var(--primary);width:19px;height:19px}
+.note{font-size:11px;color:var(--muted);line-height:1.6;margin:14px 4px}
+.primary{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(135deg,#0077ff,#00cfff);color:white;font-weight:bold;margin-top:18px}
+.status{text-align:center;font-size:12px;color:var(--muted);margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+<button class="back" onclick="location.href='parametres.html'">‹</button>
+<div><h1>Qui peut voir mes statuts ?</h1><small>GENESIX · CONFIDENTIALITÉ</small></div>
+</header>
+<main>
+<div class="intro">
+<strong>👁️ Contrôle de visibilité</strong>
+<p>Choisis les personnes qui peuvent voir tes publications de statut. Tes préférences seront enregistrées dans ton compte GENESIX.</p>
+</div>
+
+<h2>Visibilité de mes statuts</h2>
+<div class="group">
+<label class="option">
+<span class="ico">🌍</span>
+<span class="info"><strong>Tout le monde</strong><p>Tout utilisateur autorisé à accéder à ton statut.</p></span>
+<input type="radio" name="audience" value="everyone">
+</label>
+<label class="option">
+<span class="ico">👥</span>
+<span class="info"><strong>Mes contacts</strong><p>Uniquement les contacts enregistrés.</p></span>
+<input type="radio" name="audience" value="contacts">
+</label>
+<label class="option">
+<span class="ico">🚫</span>
+<span class="info"><strong>Mes contacts sauf…</strong><p>Exclure certaines personnes de tes statuts.</p></span>
+<input type="radio" name="audience" value="contacts_except">
+</label>
+<label class="option">
+<span class="ico">⭐</span>
+<span class="info"><strong>Partager uniquement avec…</strong><p>Choisir les personnes autorisées.</p></span>
+<input type="radio" name="audience" value="selected">
+</label>
+</div>
+
+<p class="note">Les options d'exclusion et de sélection nécessitent également que ton application dispose d'une liste de contacts et applique ces règles lors de la lecture des statuts.</p>
+<button class="primary" id="save">Enregistrer mes préférences</button>
+<div class="status" id="status"></div>
+</main>
+
+<script type="module">
+import {auth,db,ref,get,set,onAuthStateChanged} from "./assets/js/firebase.js";
+const status=document.getElementById("status");
+let uid=null;
+
+const theme=localStorage.getItem("genesix_theme")||"dark";
+if(theme==="white")document.body.classList.add("white");
+if(theme==="black")document.body.classList.add("black");
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.replace("login.html");return}
+ uid=user.uid;
+ try{
+  const snap=await get(ref(db,"users/"+uid+"/privacy/statusAudience"));
+  const value=snap.exists()?snap.val():"contacts";
+  const radio=document.querySelector('input[name="audience"][value="'+value+'"]');
+  if(radio)radio.checked=true;
+ }catch(e){status.textContent="Impossible de charger les préférences."}
+});
+
+document.getElementById("save").addEventListener("click",async()=>{
+ if(!uid){status.textContent="Connexion requise.";return}
+ const selected=document.querySelector('input[name="audience"]:checked');
+ if(!selected){status.textContent="Choisis une option.";return}
+ try{
+  await set(ref(db,"users/"+uid+"/privacy/statusAudience"),selected.value);
+  status.textContent="Préférences enregistrées.";
+ }catch(e){
+  status.textContent="Erreur Firebase : vérifie les règles de la base de données.";
+ }
+});
+</script>
+</body>
+</html>

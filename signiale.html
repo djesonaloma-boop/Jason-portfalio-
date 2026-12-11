@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Signaler un problème</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#050914;
+ color:#eef7ff;
+ font-family:Arial,sans-serif;
+}
+header{
+ height:65px;
+ padding:0 16px;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ background:#091426;
+ border-bottom:1px solid #18334d;
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+.back{
+ color:#00d4ff;
+ text-decoration:none;
+ font-size:27px;
+}
+header strong{font-size:16px}
+main{
+ max-width:650px;
+ margin:auto;
+ padding:18px 14px 40px;
+}
+.hero{
+ text-align:center;
+ padding:22px 10px;
+}
+.hero-icon{
+ width:75px;
+ height:75px;
+ display:grid;
+ place-items:center;
+ margin:auto;
+ border-radius:23px;
+ background:linear-gradient(135deg,#183c70,#087cba);
+ font-size:35px;
+ box-shadow:0 0 30px #00bfff25;
+}
+h1{font-size:23px;margin:16px 0 8px}
+p{
+ color:#91a9c2;
+ font-size:13px;
+ line-height:1.6;
+}
+.card{
+ background:#0c1b2d;
+ border:1px solid #1d3b57;
+ border-radius:17px;
+ padding:17px;
+ margin:14px 0;
+}
+label{
+ display:block;
+ color:#c9dced;
+ font-size:13px;
+ margin:15px 0 7px;
+}
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ background:#071323;
+ border:1px solid #29445e;
+ border-radius:11px;
+ color:white;
+ font-size:14px;
+ outline:none;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:#00d4ff;
+}
+textarea{
+ min-height:120px;
+ resize:vertical;
+}
+.upload{
+ display:block;
+ padding:14px;
+ border:1px dashed #315777;
+ border-radius:12px;
+ color:#a9c8e4;
+ font-size:12px;
+ text-align:center;
+}
+.upload input{display:none}
+.preview{
+ max-width:100%;
+ max-height:180px;
+ object-fit:contain;
+ display:none;
+ margin:12px auto 0;
+ border-radius:10px;
+}
+.warning{
+ padding:12px;
+ background:#2a2113;
+ border:1px solid #72552b;
+ border-radius:11px;
+ color:#e7c98e;
+ font-size:11px;
+ line-height:1.6;
+}
+.submit{
+ width:100%;
+ padding:15px;
+ margin-top:17px;
+ border:0;
+ border-radius:12px;
+ background:linear-gradient(90deg,#0877ee,#00cfff);
+ color:#00111d;
+ font-weight:bold;
+ font-size:15px;
+}
+.submit:disabled{opacity:.5}
+#result{
+ margin-top:14px;
+ font-size:13px;
+ line-height:1.6;
+}
+.footer{
+ text-align:center;
+ color:#647f99;
+ font-size:11px;
+ padding:20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="discussions.html" class="back">‹</a>
+<strong>🚨 Signaler un problème</strong>
+</header>
+
+<main>
+
+<section class="hero">
+<div class="hero-icon">🚨</div>
+<h1>Centre de signalement</h1>
+<p>
+Aide-nous à maintenir GENESIX comme un espace respectueux et sécurisé.
+Décris précisément le problème rencontré.
+</p>
+</section>
+
+<div class="card">
+<h3>Informations du signalement</h3>
+
+<label>Que souhaites-tu signaler ?</label>
+<select id="reportType" required>
+<option value="">Sélectionner une catégorie</option>
+<option value="account">Un compte utilisateur</option>
+<option value="message">Un message</option>
+<option value="status">Un statut</option>
+<option value="group">Un groupe</option>
+<option value="harassment">Harcèlement ou intimidation</option>
+<option value="spam">Spam ou publicité abusive</option>
+<option value="impersonation">Usurpation d'identité</option>
+<option value="fraud">Fraude ou arnaque</option>
+<option value="inappropriate">Contenu inapproprié</option>
+<option value="other">Autre problème</option>
+</select>
+
+<label>Nom d'utilisateur ou identifiant concerné</label>
+<input id="target" maxlength="150" placeholder="@utilisateur ou identifiant">
+
+<label>Référence du message, statut ou groupe (facultatif)</label>
+<input id="reference" maxlength="200" placeholder="Identifiant si disponible">
+
+<label>Explique le problème</label>
+<textarea id="description" maxlength="3000" placeholder="Décris ce qui s'est passé..." required></textarea>
+
+<label>Ajouter une capture d'écran (facultatif)</label>
+<label class="upload" for="evidence">
+📷 Choisir une image depuis ton téléphone
+<input id="evidence" type="file" accept="image/*">
+<span id="fileName">Aucune image sélectionnée</span>
+<img id="preview" class="preview" alt="Aperçu de la capture">
+</label>
+
+<div class="warning" style="margin-top:17px">
+⚠️ N'envoie pas de mots de passe, de codes de vérification ou d'informations bancaires. Les signalements abusifs ou volontairement mensongers peuvent être examinés par l'administration.
+</div>
+
+<button class="submit" id="send">Envoyer le signalement</button>
+<div id="result"></div>
+</div>
+
+<div class="card">
+<h3>Que se passe-t-il après ?</h3>
+<p>1. Ton signalement est enregistré dans GENESIX.</p>
+<p>2. L'équipe de modération peut examiner les informations fournies.</p>
+<p>3. Des mesures peuvent être prises si une violation des règles est confirmée.</p>
+<p>Le signalement ne bloque pas automatiquement le compte concerné.</p>
+</div>
+
+<div class="footer">
+GENESIX · Sécurité et respect<br>
+Créé par Jason Aloma 🇨🇩 · Kinshasa
+</div>
+
+</main>
+
+<script type="module">
+import {
+ auth,db,ref,push,set,onAuthStateChanged
+} from "./assets/js/firebase.js";
+
+let currentUser=null;
+
+onAuthStateChanged(auth,user=>{
+ currentUser=user||null;
+});
+
+const evidence=document.getElementById("evidence");
+const preview=document.getElementById("preview");
+const fileName=document.getElementById("fileName");
+
+evidence.addEventListener("change",()=>{
+ const file=evidence.files[0];
+
+ preview.style.display="none";
+ preview.removeAttribute("src");
+ fileName.textContent="Aucune image sélectionnée";
+
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  alert("Sélectionne une image valide.");
+  evidence.value="";
+  return;
+ }
+
+ if(file.size>2*1024*1024){
+  alert("L'image ne doit pas dépasser 2 Mo.");
+  evidence.value="";
+  return;
+ }
+
+ fileName.textContent=file.name;
+ preview.src=URL.createObjectURL(file);
+ preview.style.display="block";
+});
+
+document.getElementById("send").addEventListener("click",async()=>{
+
+ const result=document.getElementById("result");
+ const button=document.getElementById("send");
+
+ if(!currentUser){
+  result.textContent="Connecte-toi à GENESIX pour envoyer un signalement.";
+  return;
+ }
+
+ const type=document.getElementById("reportType").value;
+ const target=document.getElementById("target").value.trim();
+ const reference=document.getElementById("reference").value.trim();
+ const description=document.getElementById("description").value.trim();
+ const file=evidence.files[0];
+
+ if(!type){
+  result.textContent="Sélectionne une catégorie de signalement.";
+  return;
+ }
+
+ if(description.length<15){
+  result.textContent="Ajoute une description d'au moins 15 caractères.";
+  return;
+ }
+
+ if(file){
+  result.textContent="La capture est sélectionnée, mais son téléversement nécessite Firebase Storage. Envoie le signalement sans pièce jointe ou connecte le stockage.";
+  return;
+ }
+
+ button.disabled=true;
+ result.textContent="Envoi du signalement…";
+
+ try{
+
+  const reportRef=push(ref(db,"reports"));
+
+  await set(reportRef,{
+   reportId:reportRef.key,
+   reporterUid:currentUser.uid,
+   target,
+   reference,
+   type,
+   description,
+   status:"pending",
+   createdAt:Date.now()
+  });
+
+  document.getElementById("reportType").value="";
+  document.getElementById("target").value="";
+  document.getElementById("reference").value="";
+  document.getElementById("description").value="";
+
+  result.textContent="✅ Ton signalement a été envoyé. Merci de contribuer à la sécurité de GENESIX.";
+
+ }catch(error){
+  console.error(error);
+  result.textContent="Impossible d'envoyer le signalement. Vérifie ta connexion et les règles Firebase.";
+ }finally{
+  button.disabled=false;
+ }
+});
+</script>
+
+</body>
+</html>

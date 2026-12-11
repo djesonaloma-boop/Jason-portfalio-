@@ -1,0 +1,985 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050a1a">
+<meta name="description" content="Créer votre compte GENESIX">
+<title>GENESIX — Créer un compte</title>
+
+<style>
+@property --angle {
+ syntax:"<angle>";
+ inherits:false;
+ initial-value:0deg;
+}
+
+:root {
+ --bg:#050a1a;
+ --panel:rgba(14,20,42,.76);
+ --line:rgba(140,160,255,.17);
+ --text:#eef1fb;
+ --muted:#8a95b3;
+ --accent:#7c5cff;
+ --accent2:#12d6b4;
+ --shadow:rgba(0,0,0,.45);
+ color-scheme:dark;
+}
+
+:root[data-theme="white"] {
+ --bg:#f2f5ff;
+ --panel:rgba(255,255,255,.88);
+ --line:rgba(60,80,130,.15);
+ --text:#11182c;
+ --muted:#66718b;
+ --accent:#6848ed;
+ --accent2:#00a98e;
+ --shadow:rgba(40,50,90,.13);
+ color-scheme:light;
+}
+
+:root[data-theme="black"] {
+ --bg:#000;
+ --panel:rgba(20,20,25,.92);
+ --line:rgba(255,255,255,.12);
+ --text:#f5f5f5;
+ --muted:#999;
+ --accent:#805cff;
+ --accent2:#00d9b5;
+ --shadow:rgba(0,0,0,.8);
+ color-scheme:dark;
+}
+
+* {
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+ -webkit-tap-highlight-color:transparent;
+}
+
+body {
+ min-height:100vh;
+ min-height:100dvh;
+ font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ overflow-x:hidden;
+ transition:background .35s,color .35s;
+}
+
+.background {
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ overflow:hidden;
+ pointer-events:none;
+}
+
+.background i {
+ position:absolute;
+ border-radius:50%;
+ filter:blur(90px);
+ opacity:.45;
+ animation:float 18s ease-in-out infinite alternate;
+}
+
+.background i:nth-child(1) {
+ width:48vmax;
+ height:48vmax;
+ background:#593cff;
+ left:-18vmax;
+ top:-20vmax;
+}
+
+.background i:nth-child(2) {
+ width:40vmax;
+ height:40vmax;
+ background:#00c9ae;
+ right:-15vmax;
+ bottom:-20vmax;
+ opacity:.25;
+ animation-delay:-6s;
+}
+
+.background i:nth-child(3) {
+ width:28vmax;
+ height:28vmax;
+ background:#286aff;
+ right:15vw;
+ top:-12vmax;
+ opacity:.25;
+ animation-delay:-10s;
+}
+
+@keyframes float {
+ to {transform:translate(6vmax,4vmax) scale(1.12)}
+}
+
+.grid-bg {
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ background-image:
+ linear-gradient(rgba(124,92,255,.055) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(124,92,255,.055) 1px,transparent 1px);
+ background-size:55px 55px;
+ mask-image:radial-gradient(ellipse at center,#000 10%,transparent 80%);
+}
+
+/* HEADER */
+
+header {
+ width:100%;
+ max-width:1250px;
+ margin:auto;
+ padding:20px 25px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.logo {
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+.logo-icon {
+ width:44px;
+ height:44px;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ font-size:23px;
+ color:white;
+ background:linear-gradient(135deg,#7655ff,#09cdb5);
+ box-shadow:0 8px 30px rgba(124,92,255,.4);
+}
+
+.logo span {
+ color:var(--accent2);
+}
+
+.theme-btn {
+ display:flex;
+ align-items:center;
+ gap:8px;
+ border:1px solid var(--line);
+ background:var(--panel);
+ color:var(--text);
+ padding:11px 15px;
+ border-radius:13px;
+ cursor:pointer;
+ font-size:13px;
+ font-weight:700;
+ backdrop-filter:blur(12px);
+}
+
+/* FORMULAIRE */
+
+main {
+ width:100%;
+ max-width:750px;
+ margin:auto;
+ padding:25px 18px 50px;
+}
+
+.register-card {
+ width:100%;
+ padding:32px;
+ position:relative;
+ border-radius:28px;
+ background:var(--panel);
+ border:1px solid var(--line);
+ backdrop-filter:blur(25px);
+ box-shadow:0 35px 100px var(--shadow);
+ animation:appear .8s ease both;
+ overflow:hidden;
+}
+
+.register-card::before {
+ content:"";
+ position:absolute;
+ inset:0;
+ border-radius:inherit;
+ padding:1px;
+ background:conic-gradient(
+ from var(--angle),
+ transparent 0 55%,
+ var(--accent) 72%,
+ var(--accent2) 88%,
+ transparent 100%
+ );
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;
+ mask-composite:exclude;
+ pointer-events:none;
+ animation:rotate 7s linear infinite;
+}
+
+@keyframes rotate {
+ to {--angle:360deg}
+}
+
+@keyframes appear {
+ from {opacity:0;transform:translateY(25px)}
+ to {opacity:1;transform:translateY(0)}
+}
+
+.register-icon {
+ width:76px;
+ height:76px;
+ margin:0 auto 17px;
+ border-radius:24px;
+ display:grid;
+ place-items:center;
+ font-size:36px;
+ background:linear-gradient(135deg,#7655ff,#09cdb5);
+ box-shadow:0 10px 35px rgba(124,92,255,.35);
+}
+
+h1 {
+ text-align:center;
+ font-size:30px;
+ font-weight:900;
+ letter-spacing:-1px;
+}
+
+.subtitle {
+ text-align:center;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+ margin:12px 0 28px;
+}
+
+.section-title {
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin:27px 0 18px;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:1px;
+ color:var(--accent2);
+}
+
+.section-title::after {
+ content:"";
+ height:1px;
+ flex:1;
+ background:var(--line);
+}
+
+.row {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+
+.field {
+ margin-bottom:17px;
+ min-width:0;
+}
+
+.field label {
+ display:block;
+ font-size:12px;
+ font-weight:750;
+ margin-bottom:9px;
+}
+
+.field input,
+.field select {
+ width:100%;
+ min-width:0;
+ padding:15px;
+ border:1px solid var(--line);
+ border-radius:13px;
+ background:rgba(120,130,180,.07);
+ color:var(--text);
+ outline:none;
+ font-size:14px;
+ font-family:inherit;
+ transition:.25s;
+}
+
+.field input:focus,
+.field select:focus {
+ border-color:var(--accent);
+ box-shadow:0 0 0 3px rgba(124,92,255,.12);
+}
+
+.field input::placeholder {
+ color:var(--muted);
+}
+
+.field select option {
+ background:var(--bg);
+ color:var(--text);
+}
+
+.phone-row {
+ display:grid;
+ grid-template-columns:125px 1fr;
+ gap:10px;
+}
+
+.password-wrap {
+ position:relative;
+}
+
+.password-wrap input {
+ padding-right:48px;
+}
+
+.toggle {
+ position:absolute;
+ right:13px;
+ top:50%;
+ transform:translateY(-50%);
+ border:0;
+ background:none;
+ color:var(--muted);
+ font-size:18px;
+ cursor:pointer;
+ padding:5px;
+}
+
+.hint {
+ font-size:10px;
+ color:var(--muted);
+ margin-top:7px;
+ line-height:1.5;
+}
+
+/* FORCE DU MOT DE PASSE */
+
+.strength {
+ height:5px;
+ border-radius:10px;
+ background:var(--line);
+ margin-top:10px;
+ overflow:hidden;
+}
+
+.strength span {
+ display:block;
+ width:0;
+ height:100%;
+ border-radius:10px;
+ transition:.3s;
+}
+
+.strength-text {
+ font-size:10px;
+ color:var(--muted);
+ margin-top:7px;
+}
+
+/* CONDITIONS */
+
+.terms {
+ display:flex;
+ align-items:flex-start;
+ gap:10px;
+ font-size:11px;
+ line-height:1.7;
+ color:var(--muted);
+ margin:23px 0;
+}
+
+.terms input {
+ accent-color:var(--accent);
+ margin-top:4px;
+ flex:none;
+}
+
+a {
+ color:var(--accent2);
+ text-decoration:none;
+}
+
+.submit {
+ width:100%;
+ padding:17px;
+ border:0;
+ border-radius:15px;
+ background:linear-gradient(110deg,#7655ff,#4f78ff 60%,#10c6b5);
+ color:white;
+ font-size:15px;
+ font-weight:850;
+ letter-spacing:.3px;
+ cursor:pointer;
+ box-shadow:0 15px 35px rgba(95,92,255,.35);
+ transition:.25s;
+}
+
+.submit:hover {
+ transform:translateY(-3px);
+ box-shadow:0 20px 45px rgba(95,92,255,.5);
+}
+
+.submit:disabled {
+ opacity:.6;
+ cursor:wait;
+}
+
+.message {
+ display:none;
+ padding:13px;
+ border-radius:12px;
+ font-size:12px;
+ line-height:1.6;
+ margin-bottom:18px;
+}
+
+.message.error {
+ display:block;
+ background:rgba(255,70,90,.12);
+ color:#ff8999;
+}
+
+.message.success {
+ display:block;
+ background:rgba(18,214,180,.12);
+ color:var(--accent2);
+}
+
+.divider {
+ display:flex;
+ align-items:center;
+ gap:12px;
+ color:var(--muted);
+ font-size:11px;
+ margin:27px 0;
+}
+
+.divider::before,
+.divider::after {
+ content:"";
+ height:1px;
+ background:var(--line);
+ flex:1;
+}
+
+.login {
+ text-align:center;
+ color:var(--muted);
+ font-size:13px;
+}
+
+.back {
+ display:block;
+ text-align:center;
+ margin-top:23px;
+ font-size:12px;
+ color:var(--muted);
+}
+
+footer {
+ max-width:1150px;
+ margin:0 auto;
+ padding:23px;
+ border-top:1px solid var(--line);
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+}
+
+footer strong {
+ color:var(--accent2);
+}
+
+@media(max-width:500px) {
+ header {padding:16px}
+ main {padding:15px 12px 35px}
+ .register-card {padding:25px 18px;border-radius:23px}
+ h1 {font-size:26px}
+ .row {gap:9px}
+ .field input,.field select {padding:14px 11px;font-size:13px}
+ .phone-row {grid-template-columns:105px 1fr;gap:7px}
+ .theme-btn span {display:none}
+}
+
+@media(max-width:350px) {
+ .row {grid-template-columns:1fr}
+}
+
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {
+  animation:none!important;
+  transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background" aria-hidden="true">
+ <i></i><i></i><i></i>
+</div>
+<div class="grid-bg"></div>
+
+<header>
+ <div class="logo">
+  <div class="logo-icon">G</div>
+  GENES<span>IX</span>
+ </div>
+
+ <button class="theme-btn" id="themeBtn" type="button">
+  <span id="themeIcon">🌙</span>
+  <span id="themeLabel">Mode bleu nuit</span> ▾
+ </button>
+</header>
+
+<main>
+<section class="register-card">
+
+ <div class="register-icon">👤</div>
+
+ <h1>Créer un compte</h1>
+
+ <p class="subtitle">
+  Rejoignez GENESIX et connectez-vous avec
+  les personnes qui comptent pour vous.
+ </p>
+
+ <div class="message" id="message" role="alert"></div>
+
+ <form id="registerForm" novalidate>
+
+  <div class="section-title">01 · INFORMATIONS PERSONNELLES</div>
+
+  <div class="row">
+   <div class="field">
+    <label for="firstName">Prénom *</label>
+    <input id="firstName" type="text"
+    placeholder="Votre prénom"
+    autocomplete="given-name"
+    maxlength="50" required>
+   </div>
+
+   <div class="field">
+    <label for="lastName">Nom *</label>
+    <input id="lastName" type="text"
+    placeholder="Votre nom"
+    autocomplete="family-name"
+    maxlength="50" required>
+   </div>
+  </div>
+
+  <div class="row">
+   <div class="field">
+    <label for="birthDate">Date de naissance *</label>
+    <input id="birthDate" type="date" required>
+   </div>
+
+   <div class="field">
+    <label for="gender">Sexe *</label>
+    <select id="gender" required>
+     <option value="">Sélectionner</option>
+     <option value="homme">Homme</option>
+     <option value="femme">Femme</option>
+     <option value="non_precise">Je préfère ne pas préciser</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="section-title">02 · LOCALISATION</div>
+
+  <div class="row">
+   <div class="field">
+    <label for="country">Pays *</label>
+    <select id="country" required>
+     <option value="RDC" selected>🇨🇩 RD Congo</option>
+     <option value="Congo">🇨🇬 Congo</option>
+     <option value="France">🇫🇷 France</option>
+     <option value="Belgique">🇧🇪 Belgique</option>
+     <option value="Angola">🇦🇴 Angola</option>
+     <option value="Rwanda">🇷🇼 Rwanda</option>
+     <option value="Cameroun">🇨🇲 Cameroun</option>
+     <option value="Cote d'Ivoire">🇨🇮 Côte d'Ivoire</option>
+     <option value="Senegal">🇸🇳 Sénégal</option>
+     <option value="Gabon">🇬🇦 Gabon</option>
+     <option value="Kenya">🇰🇪 Kenya</option>
+     <option value="Afrique du Sud">🇿🇦 Afrique du Sud</option>
+     <option value="Autre">Autre pays</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label for="city">Ville *</label>
+    <input id="city" type="text"
+    placeholder="Ex : Kinshasa"
+    autocomplete="address-level2"
+    maxlength="70" required>
+   </div>
+  </div>
+
+  <div class="section-title">03 · CONTACT</div>
+
+  <div class="field">
+   <label for="email">Adresse e-mail *</label>
+   <input id="email" type="email"
+   placeholder="exemple@email.com"
+   autocomplete="email" required>
+  </div>
+
+  <div class="field">
+   <label for="phone">Numéro de téléphone *</label>
+
+   <div class="phone-row">
+    <select id="countryCode" aria-label="Indicatif téléphonique">
+     <option value="+243" selected>🇨🇩 +243</option>
+     <option value="+242">🇨🇬 +242</option>
+     <option value="+33">🇫🇷 +33</option>
+     <option value="+32">🇧🇪 +32</option>
+     <option value="+244">🇦🇴 +244</option>
+     <option value="+250">🇷🇼 +250</option>
+     <option value="+237">🇨🇲 +237</option>
+     <option value="+225">🇨🇮 +225</option>
+     <option value="+221">🇸🇳 +221</option>
+     <option value="+254">🇰🇪 +254</option>
+     <option value="+27">🇿🇦 +27</option>
+     <option value="+1">🇺🇸 +1</option>
+     <option value="+44">🇬🇧 +44</option>
+    </select>
+
+    <input id="phone" type="tel"
+    placeholder="Votre numéro"
+    autocomplete="tel-national"
+    inputmode="numeric" required>
+   </div>
+  </div>
+
+  <div class="section-title">04 · SÉCURITÉ DU COMPTE</div>
+
+  <div class="field">
+   <label for="password">Mot de passe *</label>
+
+   <div class="password-wrap">
+    <input id="password" type="password"
+    placeholder="Minimum 8 caractères"
+    autocomplete="new-password"
+    minlength="8" required>
+
+    <button type="button" class="toggle"
+    data-target="password"
+    aria-label="Afficher le mot de passe">◉</button>
+   </div>
+
+   <div class="hint">
+    Minimum 8 caractères. Choisissez librement votre mot de passe.
+    Aucune majuscule ni aucun chiffre obligatoire.
+   </div>
+
+   <div class="strength">
+    <span id="strengthBar"></span>
+   </div>
+
+   <div class="strength-text" id="strengthText">
+    Sécurité du mot de passe
+   </div>
+  </div>
+
+  <div class="field">
+   <label for="confirmPassword">Confirmer le mot de passe *</label>
+
+   <div class="password-wrap">
+    <input id="confirmPassword" type="password"
+    placeholder="Répétez votre mot de passe"
+    autocomplete="new-password" required>
+
+    <button type="button" class="toggle"
+    data-target="confirmPassword"
+    aria-label="Afficher la confirmation">◉</button>
+   </div>
+  </div>
+
+  <label class="terms">
+   <input type="checkbox" id="terms" required>
+   <span>
+    J'accepte les
+    <a href="terms.html">conditions d'utilisation</a>
+    et la
+    <a href="privacy.html">politique de confidentialité</a>
+    de GENESIX.
+   </span>
+  </label>
+
+  <button class="submit" type="submit" id="submitBtn">
+   Créer mon compte ➜
+  </button>
+
+ </form>
+
+ <div class="divider">DÉJÀ MEMBRE ?</div>
+
+ <p class="login">
+  Vous avez déjà un compte ?
+  <a href="login.html">Se connecter</a>
+ </p>
+
+ <a href="index.html" class="back">← Retour à l'accueil</a>
+
+</section>
+</main>
+
+<footer>
+ © 2026 GENESIX ·</strong><br>
+ Kinshasa · République Démocratique du Congo
+</footer>
+
+<script>
+
+/* THEMES */
+
+(function(){
+
+ const root=document.documentElement;
+ const btn=document.getElementById("themeBtn");
+ const icon=document.getElementById("themeIcon");
+ const label=document.getElementById("themeLabel");
+
+ const themes=[
+  {id:"dark",icon:"🌙",label:"Mode bleu nuit"},
+  {id:"white",icon:"☀️",label:"Mode blanc"},
+  {id:"black",icon:"⚫",label:"Mode noir"}
+ ];
+
+ let current="dark";
+
+ try {
+  const saved=localStorage.getItem("genesix_theme");
+  if(themes.some(t=>t.id===saved)) current=saved;
+ } catch(e) {}
+
+ function applyTheme(){
+  root.setAttribute("data-theme",current==="dark"?"":current);
+
+  const selected=themes.find(t=>t.id===current);
+  icon.textContent=selected.icon;
+  label.textContent=selected.label;
+
+  document.querySelector('meta[name="theme-color"]').content=
+   current==="white"?"#f2f5ff":
+   current==="black"?"#000000":"#050a1a";
+
+  try {
+   localStorage.setItem("genesix_theme",current);
+  } catch(e) {}
+ }
+
+ btn.addEventListener("click",()=>{
+  const index=themes.findIndex(t=>t.id===current);
+  current=themes[(index+1)%themes.length].id;
+  applyTheme();
+ });
+
+ applyTheme();
+
+})();
+
+/* DATE DE NAISSANCE */
+
+const birthInput=document.getElementById("birthDate");
+
+const today=new Date();
+
+birthInput.max=[
+ today.getFullYear(),
+ String(today.getMonth()+1).padStart(2,"0"),
+ String(today.getDate()).padStart(2,"0")
+].join("-");
+
+/* AFFICHER MOT DE PASSE */
+
+document.querySelectorAll(".toggle").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const input=document.getElementById(button.dataset.target);
+  input.type=input.type==="password"?"text":"password";
+  button.textContent=input.type==="text"?"◎":"◉";
+ });
+});
+
+/* FORCE DU MOT DE PASSE : LONGUEUR UNIQUEMENT */
+
+const password=document.getElementById("password");
+const bar=document.getElementById("strengthBar");
+const strengthText=document.getElementById("strengthText");
+
+password.addEventListener("input",()=>{
+
+ const length=password.value.length;
+
+ let score=0;
+
+ if(length>=8) score=1;
+ if(length>=10) score=2;
+ if(length>=12) score=3;
+ if(length>=16) score=4;
+
+ const levels=[
+  {width:"0%",text:"Sécurité du mot de passe"},
+  {width:"25%",text:"À renforcer"},
+  {width:"50%",text:"Acceptable"},
+  {width:"75%",text:"Bon"},
+  {width:"100%",text:"Très bonne longueur"}
+ ];
+
+ bar.style.width=levels[score].width;
+
+ bar.style.background=[
+  "transparent",
+  "#ff5364",
+  "#ffa63d",
+  "#b5d84b",
+  "#12d6b4"
+ ][score];
+
+ strengthText.textContent=levels[score].text;
+
+});
+
+/* MESSAGES */
+
+const form=document.getElementById("registerForm");
+const message=document.getElementById("message");
+const submitBtn=document.getElementById("submitBtn");
+
+function showMessage(text,type){
+ message.textContent=text;
+ message.className="message "+type;
+ message.scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+}
+
+/* CALCUL ÂGE */
+
+function getAge(dateString){
+
+ const birth=new Date(dateString+"T00:00:00");
+ const now=new Date();
+
+ let age=now.getFullYear()-birth.getFullYear();
+
+ const month=now.getMonth()-birth.getMonth();
+
+ if(month<0||(month===0&&now.getDate()<birth.getDate())){
+  age--;
+ }
+
+ return age;
+}
+
+/* INSCRIPTION */
+
+form.addEventListener("submit",async(e)=>{
+
+ e.preventDefault();
+
+ message.className="message";
+
+ const firstName=document.getElementById("firstName").value.trim();
+ const lastName=document.getElementById("lastName").value.trim();
+ const birthDate=birthInput.value;
+ const gender=document.getElementById("gender").value;
+ const country=document.getElementById("country").value;
+ const city=document.getElementById("city").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const countryCode=document.getElementById("countryCode").value;
+ const phone=document.getElementById("phone").value.replace(/[\s()-]/g,"");
+ const pass=password.value;
+ const confirm=document.getElementById("confirmPassword").value;
+ const terms=document.getElementById("terms").checked;
+
+ if(!firstName||!lastName||!birthDate||
+ !gender||!country||!city||!email||!phone||!pass||!confirm){
+
+  showMessage("Veuillez compléter toutes les informations obligatoires.","error");
+  return;
+ }
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  showMessage("Adresse e-mail invalide.","error");
+  return;
+ }
+
+ if(!/^[0-9]{6,15}$/.test(phone)){
+  showMessage("Veuillez saisir un numéro de téléphone valide.","error");
+  return;
+ }
+
+ if(new Date(birthDate+"T00:00:00")>new Date()){
+  showMessage("La date de naissance ne peut pas être dans le futur.","error");
+  return;
+ }
+
+ if(getAge(birthDate)<13){
+  showMessage("Vous devez avoir au moins 13 ans pour créer un compte.","error");
+  return;
+ }
+
+ if(pass.length<8){
+  showMessage("Votre mot de passe doit contenir au moins 8 caractères.","error");
+  return;
+ }
+
+ if(pass!==confirm){
+  showMessage("Les deux mots de passe ne correspondent pas.","error");
+  return;
+ }
+
+ if(!terms){
+  showMessage("Veuillez accepter les conditions d'utilisation.","error");
+  return;
+ }
+
+ const accountData={
+  firstName,
+  lastName,
+  birthDate,
+  gender,
+  country,
+  city,
+  email,
+  phone:countryCode+phone
+ };
+
+ submitBtn.disabled=true;
+ submitBtn.textContent="Création du compte...";
+
+ let fb=null;
+ try{
+  fb=await import("./assets/js/firebase.js");
+  await fb.registerWithEmail(accountData,pass);
+  showMessage("Compte créé avec succès. Redirection...","success");
+  location.replace("discussions.html");
+  return;
+ }catch(err){
+  console.error("Inscription :",err);
+  showMessage(
+   fb?fb.authErrorMessage(err):"Impossible de charger Firebase. Vérifiez votre connexion Internet.",
+   "error"
+  );
+ }
+
+ submitBtn.disabled=false;
+ submitBtn.textContent="Créer mon compte ➜";
+
+});
+
+</script>
+
+</body>
+</html>

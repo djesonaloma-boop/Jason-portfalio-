@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Stockage</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050914;color:#eef7ff;font-family:Arial,sans-serif}
+header{padding:17px;background:#091426;border-bottom:1px solid #18334d;display:flex;align-items:center;gap:12px}
+a{color:inherit;text-decoration:none}
+.back{font-size:25px;color:#00d4ff}
+main{max-width:650px;margin:auto;padding:18px 14px 40px}
+.card{background:#0c1b2d;border:1px solid #1d3b57;border-radius:17px;padding:17px;margin:14px 0}
+h2{font-size:18px}
+p{color:#91a9c2;font-size:13px;line-height:1.6}
+.storageIcon{font-size:36px}
+.bar{height:12px;background:#1a3047;border-radius:20px;overflow:hidden;margin:15px 0}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#0077ff,#00d4ff);border-radius:20px}
+.stats{display:flex;justify-content:space-between;font-size:12px;color:#9bb0c6}
+.item{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid #1a3047}
+.item:last-child{border:0}
+.icon{font-size:25px}
+.item small{display:block;color:#819bb4;margin-top:5px}
+.value{margin-left:auto;color:#00d4ff;font-size:13px}
+.action{background:#102238;border:1px solid #254561;border-radius:11px;padding:11px;color:#d7edff;font-size:12px}
+.warning{font-size:11px;color:#d8b56b}
+</style>
+</head>
+<body>
+<header><a class="back" href="parametres.html">‹</a><strong>Stockage et données</strong></header>
+<main>
+<div class="card">
+<div class="storageIcon">☁️</div>
+<h2>Ton espace GENESIX</h2>
+<p>Consulte les informations de stockage de ton compte.</p>
+<div class="stats"><span>Espace comptabilisé</span><strong id="used">0 Ko</strong></div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="stats"><span>Fichiers répertoriés</span><strong id="count">0</strong></div>
+</div>
+
+<div class="card">
+<h2>Répartition des médias</h2>
+<div class="item"><span class="icon">📷</span><div>Photos<small>Photos associées à ton compte</small></div><span class="value" id="photos">0</span></div>
+<div class="item"><span class="icon">🎥</span><div>Vidéos<small>Vidéos associées à ton compte</small></div><span class="value" id="videos">0</span></div>
+<div class="item"><span class="icon">🎵</span><div>Audio<small>Fichiers audio répertoriés</small></div><span class="value" id="audio">0</span></div>
+<div class="item"><span class="icon">📄</span><div>Documents<small>Documents répertoriés</small></div><span class="value" id="docs">0</span></div>
+</div>
+
+<div class="card">
+<h2>Gestion des données</h2>
+<p>Les fichiers et médias doivent être enregistrés avec leurs métadonnées dans Firebase pour apparaître ici.</p>
+<button class="action" id="refresh">↻ Actualiser les informations</button>
+<p class="warning">Cette page ne supprime aucun fichier et ne mesure pas encore l'espace réel utilisé dans Firebase Storage.</p>
+</div>
+</main>
+
+<script type="module">
+import {auth,db,ref,get,onAuthStateChanged} from "./assets/js/firebase.js";
+
+const formatBytes=n=>{
+ if(!n)return "0 Ko";
+ if(n<1024)return n+" octets";
+ if(n<1048576)return (n/1024).toFixed(1)+" Ko";
+ return (n/1048576).toFixed(2)+" Mo";
+};
+
+async function load(user){
+ try{
+  const snap=await get(ref(db,"media/"+user.uid));
+  const data=snap.exists()?snap.val():{};
+  let total=0,count=0,types={photo:0,video:0,audio:0,document:0};
+  Object.values(data).forEach(file=>{
+   if(!file||typeof file!=="object")return;
+   count++;
+   total+=Number(file.size||file.sizeBytes||0);
+   const type=String(file.type||"").toLowerCase();
+   if(type.includes("image")||type==="photo")types.photo++;
+   else if(type.includes("video"))types.video++;
+   else if(type.includes("audio"))types.audio++;
+   else types.document++;
+  });
+  document.getElementById("used").textContent=formatBytes(total);
+  document.getElementById("count").textContent=count;
+  document.getElementById("photos").textContent=types.photo;
+  document.getElementById("videos").textContent=types.video;
+  document.getElementById("audio").textContent=types.audio;
+  document.getElementById("docs").textContent=types.document;
+  document.getElementById("fill").style.width=Math.min(total/(100*1024*1024)*100,100)+"%";
+ }catch(e){console.error(e);alert("Impossible de charger les informations de stockage.")}
+}
+
+let currentUser=null;
+onAuthStateChanged(auth,user=>{
+ currentUser=user||null;
+ if(user)load(user);
+ else alert("Connecte-toi pour consulter ton stockage.");
+});
+document.getElementById("refresh").addEventListener("click",()=>{
+ if(currentUser)load(currentUser);
+});
+</script>
+</body>
+</html>

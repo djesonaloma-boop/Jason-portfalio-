@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Centre d'aide</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#050914;
+ color:#edf7ff;
+ font-family:Arial,sans-serif;
+}
+header{
+ height:66px;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:0 16px;
+ background:#091426;
+ border-bottom:1px solid #1b3853;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.back{font-size:27px;color:#00d4ff;text-decoration:none}
+.logo{font-size:18px;font-weight:bold}
+.logo span{color:#00d4ff}
+main{max-width:700px;margin:auto;padding:16px 14px 45px}
+.hero{
+ padding:25px 15px;
+ text-align:center;
+ background:linear-gradient(145deg,#0b2440,#091426);
+ border:1px solid #1c405f;
+ border-radius:20px;
+}
+.hero-icon{
+ width:76px;height:76px;
+ margin:auto;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#0877ff,#00d4ff);
+ border-radius:24px;
+ font-size:36px;
+ box-shadow:0 0 30px #00bfff30;
+}
+h1{font-size:24px;margin:15px 0 8px}
+p{color:#92a9c0;font-size:13px;line-height:1.6}
+.search{
+ width:100%;
+ margin-top:17px;
+ padding:14px;
+ border-radius:12px;
+ border:1px solid #31516d;
+ background:#071323;
+ color:white;
+ outline:none;
+ font-size:14px;
+}
+.section-title{font-size:17px;margin:25px 2px 13px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.category{
+ padding:15px 12px;
+ background:#0c1b2d;
+ border:1px solid #1d3b57;
+ border-radius:14px;
+ cursor:pointer;
+}
+.category:active{border-color:#00d4ff}
+.category .emoji{font-size:25px}
+.category strong{display:block;font-size:13px;margin-top:10px}
+.category small{display:block;color:#819ab3;font-size:11px;margin-top:5px}
+.card{
+ background:#0c1b2d;
+ border:1px solid #1d3b57;
+ border-radius:16px;
+ padding:16px;
+ margin-top:13px;
+}
+.faq{
+ border-bottom:1px solid #203951;
+ padding:13px 0;
+}
+.faq:last-child{border:0}
+.question{
+ width:100%;
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ background:none;
+ border:0;
+ color:#e8f5ff;
+ font-size:13px;
+ font-weight:bold;
+ text-align:left;
+ cursor:pointer;
+}
+.question span{color:#00d4ff;font-size:18px}
+.answer{
+ display:none;
+ color:#96aec5;
+ font-size:12px;
+ line-height:1.7;
+ padding:11px 0 2px;
+}
+.faq.open .answer{display:block}
+label{
+ display:block;
+ font-size:12px;
+ color:#c6d9e9;
+ margin:14px 0 7px;
+}
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ background:#071323;
+ border:1px solid #29445e;
+ border-radius:11px;
+ color:white;
+ font-size:13px;
+ outline:none;
+}
+textarea{min-height:115px;resize:vertical}
+.primary{
+ width:100%;
+ padding:15px;
+ margin-top:16px;
+ background:linear-gradient(90deg,#0877ff,#00d4ff);
+ border:0;
+ border-radius:12px;
+ color:#00111d;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.primary:disabled{opacity:.5}
+.secondary{
+ padding:10px 13px;
+ border:1px solid #31516d;
+ border-radius:10px;
+ color:#bdeaff;
+ background:#102238;
+ font-size:12px;
+}
+.ticket{
+ padding:13px 0;
+ border-bottom:1px solid #203951;
+}
+.ticket:last-child{border:0}
+.ticket strong{font-size:13px}
+.ticket small{display:block;color:#819ab3;margin-top:6px;font-size:11px}
+.ticket-status{color:#e8c16d;font-size:11px}
+.empty{font-size:12px;color:#819ab3;text-align:center;padding:15px}
+.contact-row{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:10px 0;
+}
+.contact-row .emoji{font-size:25px}
+.contact-row strong{font-size:13px}
+.contact-row small{display:block;color:#819ab3;margin-top:5px}
+footer{text-align:center;color:#68839d;font-size:11px;padding:25px 0}
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="back" href="parametres.html">‹</a>
+<div class="logo">GENE<span>SIX</span></div>
+</header>
+
+<main>
+
+<section class="hero">
+<div class="hero-icon">🛟</div>
+<h1>Comment pouvons-nous t'aider ?</h1>
+<p>Bienvenue dans le centre d'aide GENESIX. Trouve rapidement une réponse ou contacte notre équipe.</p>
+<input class="search" id="search" placeholder="🔍 Rechercher une question...">
+</section>
+
+<h2 class="section-title">Explorer les catégories</h2>
+
+<div class="grid">
+<div class="category" data-category="Compte">
+<div class="emoji">👤</div>
+<strong>Compte et profil</strong>
+<small>Inscription, profil et connexion</small>
+</div>
+<div class="category" data-category="Messages">
+<div class="emoji">💬</div>
+<strong>Messages</strong>
+<small>Discussions et conversations</small>
+</div>
+<div class="category" data-category="Securite">
+<div class="emoji">🔐</div>
+<strong>Sécurité</strong>
+<small>Confidentialité et protection</small>
+</div>
+<div class="category" data-category="Statuts">
+<div class="emoji">⭕</div>
+<strong>Statuts</strong>
+<small>Publication et visibilité</small>
+</div>
+<div class="category" data-category="Notifications">
+<div class="emoji">🔔</div>
+<strong>Notifications</strong>
+<small>Alertes et rappels</small>
+</div>
+<div class="category" data-category="Autre">
+<div class="emoji">⚙️</div>
+<strong>Autres problèmes</strong>
+<small>Questions générales</small>
+</div>
+</div>
+
+<h2 class="section-title">Questions fréquentes</h2>
+
+<div class="card" id="faqList">
+
+<div class="faq" data-category="Compte">
+<button class="question">Comment créer un compte GENESIX ? <span>＋</span></button>
+<div class="answer">Ouvre la page d'inscription, renseigne les informations demandées et valide la création de ton compte. Tu pourras ensuite accéder à tes discussions.</div>
+</div>
+
+<div class="faq" data-category="Compte">
+<button class="question">Comment modifier mon profil ? <span>＋</span></button>
+<div class="answer">Va dans ton profil puis sélectionne les paramètres du profil. Tu pourras modifier tes informations personnelles.</div>
+</div>
+
+<div class="faq" data-category="Compte">
+<button class="question">J'ai oublié mon mot de passe.</button>
+<div class="answer">Utilise la fonction de réinitialisation du mot de passe sur la page de connexion. Un lien ou un code de récupération pourra être envoyé selon la méthode configurée.</div>
+</div>
+
+<div class="faq" data-category="Messages">
+<button class="question">Pourquoi mes messages ne s'envoient-ils pas ?</button>
+<div class="answer">Vérifie ta connexion Internet, puis essaie de rouvrir la conversation. Si le problème continue, contacte l'assistance.</div>
+</div>
+
+<div class="faq" data-category="Messages">
+<button class="question">Comment retrouver une conversation ?</button>
+<div class="answer">Ouvre Discussions et utilise la recherche si cette fonctionnalité est disponible dans ta version de GENESIX.</div>
+</div>
+
+<div class="faq" data-category="Securite">
+<button class="question">Comment protéger mon compte ?</button>
+<div class="answer">Choisis un mot de passe difficile à deviner, ne partage jamais tes codes de vérification et vérifie régulièrement les appareils connectés.</div>
+</div>
+
+<div class="faq" data-category="Securite">
+<button class="question">Comment signaler un utilisateur ?</button>
+<div class="answer">Ouvre la page Signaler depuis les options disponibles et explique précisément le problème rencontré.</div>
+</div>
+
+<div class="faq" data-category="Statuts">
+<button class="question">Comment publier un statut ?</button>
+<div class="answer">Ouvre l'onglet Statuts et utilise le bouton d'ajout pour publier ton contenu, selon les fonctionnalités activées dans ton application.</div>
+</div>
+
+<div class="faq" data-category="Notifications">
+<button class="question">Pourquoi je ne reçois pas de notifications ?</button>
+<div class="answer">Vérifie les paramètres de notification de GENESIX et les autorisations de ton téléphone. Les notifications doivent également être activées côté serveur.</div>
+</div>
+
+</div>
+
+<h2 class="section-title">Contacter l'assistance</h2>
+
+<div class="card">
+<p>Tu n'as pas trouvé la réponse ? Envoie-nous une demande détaillée.</p>
+
+<label>Catégorie</label>
+<select id="subject">
+<option value="Compte">Compte et profil</option>
+<option value="Messages">Messages et discussions</option>
+<option value="Securite">Sécurité</option>
+<option value="Statuts">Statuts</option>
+<option value="Notifications">Notifications</option>
+<option value="Autre">Autre problème</option>
+</select>
+
+<label>Objet de la demande</label>
+<input id="title" maxlength="100" placeholder="Exemple : problème de connexion">
+
+<label>Explique ton problème</label>
+<textarea id="message" maxlength="3000" placeholder="Écris ton message ici..."></textarea>
+
+<button class="primary" id="send">Envoyer ma demande</button>
+<div id="result"></div>
+</div>
+
+<h2 class="section-title">Mes demandes d'assistance</h2>
+
+<div class="card">
+<div id="tickets">
+<div class="empty">Connecte-toi pour consulter tes demandes.</div>
+</div>
+</div>
+
+<div class="card">
+<h3>À propos de GENESIX</h3>
+<div class="contact-row">
+<span class="emoji">🇨🇩</span>
+<div>
+<strong>GENESIX</strong>
+<small>Créé par Jason Aloma · Kinshasa, RDC</small>
+</div>
+</div>
+</div>
+
+<footer>GENESIX © 2026 · Centre d'assistance</footer>
+
+</main>
+
+<script type="module">
+import {
+ auth,db,ref,push,set,onValue,onAuthStateChanged
+} from "./assets/js/firebase.js";
+
+const search=document.getElementById("search");
+const faqItems=[...document.querySelectorAll(".faq")];
+
+faqItems.forEach(item=>{
+ const btn=item.querySelector(".question");
+ btn.addEventListener("click",()=>{
+  item.classList.toggle("open");
+  let icon=btn.querySelector("span");
+  if(icon)icon.textContent=item.classList.contains("open")?"−":"＋";
+ });
+});
+
+search.addEventListener("input",()=>{
+ const query=search.value.toLowerCase().trim();
+ faqItems.forEach(item=>{
+  item.style.display=item.textContent.toLowerCase().includes(query)?"block":"none";
+ });
+});
+
+document.querySelectorAll(".category").forEach(category=>{
+ category.addEventListener("click",()=>{
+  const value=category.dataset.category;
+  faqItems.forEach(item=>{
+   item.style.display=item.dataset.category===value?"block":"none";
+   item.classList.remove("open");
+  });
+  search.value="";
+  document.getElementById("faqList").scrollIntoView({behavior:"smooth"});
+ });
+});
+
+let currentUser=null;
+
+function loadTickets(uid){
+ const container=document.getElementById("tickets");
+ onValue(ref(db,"supportTickets/"+uid),snapshot=>{
+  container.innerHTML="";
+  if(!snapshot.exists()){
+   container.innerHTML='<div class="empty">Tu n’as pas encore envoyé de demande.</div>';
+   return;
+  }
+
+  const records=Object.entries(snapshot.val()).reverse();
+  records.forEach(([id,ticket])=>{
+   if(!ticket||typeof ticket!=="object")return;
+
+   const div=document.createElement("div");
+   div.className="ticket";
+
+   const title=document.createElement("strong");
+   title.textContent=ticket.title||ticket.subject||"Demande d'assistance";
+
+   const status=document.createElement("div");
+   status.className="ticket-status";
+   status.textContent="État : "+(
+    ticket.status==="resolved"?"Résolue":
+    ticket.status==="in_progress"?"En cours":
+    ticket.status==="open"?"Ouverte":"En attente"
+   );
+
+   const date=document.createElement("small");
+   date.textContent=ticket.createdAt
+    ?new Date(ticket.createdAt).toLocaleString("fr-FR")
+    :"Date inconnue";
+
+   div.append(title,status,date);
+   container.appendChild(div);
+  });
+ });
+}
+
+onAuthStateChanged(auth,user=>{
+ currentUser=user||null;
+ if(user)loadTickets(user.uid);
+ else document.getElementById("tickets").innerHTML=
+ '<div class="empty">Connecte-toi pour consulter tes demandes.</div>';
+});
+
+document.getElementById("send").addEventListener("click",async()=>{
+ const result=document.getElementById("result");
+ const title=document.getElementById("title").value.trim();
+ const message=document.getElementById("message").value.trim();
+ const subject=document.getElementById("subject").value;
+
+ if(!currentUser){
+  result.textContent="Connecte-toi à GENESIX pour envoyer une demande.";
+  return;
+ }
+
+ if(title.length<3||message.length<10){
+  result.textContent="Ajoute un objet et une description plus détaillée.";
+  return;
+ }
+
+ const button=document.getElementById("send");
+ button.disabled=true;
+ result.textContent="Envoi en cours…";
+
+ try{
+  const ticket=push(ref(db,"supportTickets/"+currentUser.uid));
+  await set(ticket,{
+   title,
+   subject,
+   message,
+   status:"open",
+   createdAt:Date.now(),
+   userId:currentUser.uid
+  });
+
+  document.getElementById("title").value="";
+  document.getElementById("message").value="";
+  result.textContent="✅ Ta demande a été envoyée avec succès.";
+ }catch(error){
+  console.error(error);
+  result.textContent="Erreur : impossible d'envoyer ta demande. Vérifie Firebase.";
+ }finally{
+  button.disabled=false;
+ }
+});
+</script>
+
+</body>
+</html>

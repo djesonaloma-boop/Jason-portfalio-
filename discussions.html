@@ -1,0 +1,975 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Discussions</title>
+
+<style>
+:root {
+  --bg:#050914;
+  --surface:#0b1425;
+  --surface2:#101e34;
+  --text:#f4f8ff;
+  --muted:#8293ad;
+  --primary:#00cfff;
+  --border:rgba(0,207,255,.13);
+}
+
+body.white {
+  --bg:#f3f6fb;
+  --surface:#ffffff;
+  --surface2:#edf1f7;
+  --text:#142033;
+  --muted:#77849a;
+  --primary:#087bdb;
+  --border:rgba(0,0,0,.08);
+}
+
+body.black {
+  --bg:#000;
+  --surface:#101010;
+  --surface2:#1b1b1b;
+  --text:#fff;
+  --muted:#999;
+  --primary:#00cfff;
+  --border:#292929;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  transition:.3s;
+}
+
+button,input {
+  font-family:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.app {
+  max-width:650px;
+  min-height:100vh;
+  margin:auto;
+  padding-bottom:110px;
+}
+
+/* HEADER */
+
+.header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  padding:20px 18px;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+.logo {
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#006dff,#00d4ff);
+  color:white;
+  font-size:25px;
+  font-weight:bold;
+  box-shadow:0 0 20px #00cfff35;
+}
+
+.brand h1 {
+  font-size:22px;
+  letter-spacing:1px;
+}
+
+.brand h1 span {
+  color:var(--primary);
+}
+
+.brand small {
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1.5px;
+  margin-top:4px;
+}
+
+.actions {
+  display:flex;
+  gap:9px;
+}
+
+.icon-btn {
+  width:41px;
+  height:41px;
+  border-radius:13px;
+  border:1px solid var(--border);
+  background:var(--surface2);
+  color:var(--text);
+  font-size:19px;
+  cursor:pointer;
+}
+
+/* TITLE */
+
+.heading {
+  padding:25px 18px 17px;
+}
+
+.heading h2 {
+  font-size:27px;
+}
+
+.heading p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:7px;
+}
+
+/* SEARCH */
+
+.search {
+  margin:0 18px 20px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 15px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:var(--surface);
+}
+
+.search span {
+  font-size:21px;
+  color:var(--primary);
+}
+
+.search input {
+  width:100%;
+  height:100%;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:var(--text);
+  font-size:13px;
+}
+
+.search input::placeholder {
+  color:var(--muted);
+}
+
+/* STATUS */
+
+.status-section {
+  padding:0 18px 20px;
+}
+
+.section-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+.section-title h3 {
+  font-size:14px;
+}
+
+.section-title a {
+  color:var(--primary);
+  text-decoration:none;
+  font-size:12px;
+}
+
+.status-empty {
+  padding:17px;
+  border:1px dashed var(--border);
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  color:var(--muted);
+  font-size:12px;
+  cursor:pointer;
+}
+
+.status-add {
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--surface2);
+  color:var(--primary);
+  font-size:25px;
+  border:1px solid var(--border);
+  flex-shrink:0;
+}
+
+/* FILTERS */
+
+.filters {
+  display:flex;
+  gap:9px;
+  padding:0 18px 20px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+.filters::-webkit-scrollbar {
+  display:none;
+}
+
+.filter {
+  padding:9px 17px;
+  border-radius:25px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-size:12px;
+  white-space:nowrap;
+}
+
+.filter.active {
+  background:linear-gradient(135deg,#0077ff,#00cfff);
+  color:white;
+  border:none;
+}
+
+/* CHAT */
+
+.list-header {
+  padding:0 18px 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.list-header h3 {
+  font-size:15px;
+}
+
+.list-header span {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.chat-list {
+  padding:0 13px;
+}
+
+.chat {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 7px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+}
+
+.avatar-wrap {
+  position:relative;
+  flex-shrink:0;
+}
+
+.avatar {
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  object-fit:cover;
+  background:var(--surface2);
+}
+
+.chat-info {
+  flex:1;
+  min-width:0;
+}
+
+.chat-top,.chat-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
+.chat-top {
+  margin-bottom:7px;
+}
+
+.chat-name {
+  font-weight:bold;
+  font-size:14px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.time {
+  color:var(--muted);
+  font-size:10px;
+}
+
+.message {
+  color:var(--muted);
+  font-size:12px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.unread {
+  min-width:19px;
+  height:19px;
+  display:grid;
+  place-items:center;
+  background:var(--primary);
+  color:#00121d;
+  border-radius:20px;
+  font-size:10px;
+  padding:0 5px;
+}
+
+/* EMPTY */
+
+.empty {
+  display:none;
+  text-align:center;
+  padding:55px 25px 45px;
+}
+
+.empty-icon {
+  width:95px;
+  height:95px;
+  border-radius:30px;
+  margin:0 auto 20px;
+  display:grid;
+  place-items:center;
+  font-size:43px;
+  color:var(--primary);
+  background:linear-gradient(145deg,var(--surface2),var(--surface));
+  border:1px solid var(--border);
+  box-shadow:0 0 35px #00cfff12;
+}
+
+.empty h3 {
+  font-size:18px;
+  margin-bottom:10px;
+}
+
+.empty p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+  max-width:280px;
+  margin:auto;
+}
+
+.empty button {
+  margin-top:23px;
+  border:none;
+  border-radius:13px;
+  padding:13px 22px;
+  background:linear-gradient(135deg,#0077ff,#00cfff);
+  color:white;
+  font-weight:bold;
+  font-size:12px;
+}
+
+/* LOADING */
+
+.loading {
+  text-align:center;
+  padding:45px 20px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.spinner {
+  width:30px;
+  height:30px;
+  border:3px solid var(--border);
+  border-top-color:var(--primary);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+  margin:0 auto 14px;
+}
+
+@keyframes spin {
+  to {transform:rotate(360deg)}
+}
+
+/* FAB */
+
+.fab {
+  position:fixed;
+  right:max(22px,calc((100vw - 610px)/2));
+  bottom:98px;
+  width:57px;
+  height:57px;
+  border:0;
+  border-radius:19px;
+  background:linear-gradient(135deg,#0077ff,#00d4ff);
+  color:white;
+  font-size:27px;
+  box-shadow:0 8px 25px #008cff55;
+  z-index:20;
+}
+
+/* NAVIGATION - 5 BOUTONS UNIQUEMENT */
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:650px;
+  min-height:76px;
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  z-index:30;
+  padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+}
+
+.nav-item {
+  flex:1;
+  text-align:center;
+  text-decoration:none;
+  color:var(--muted);
+  font-size:10px;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+}
+
+.nav-item b {
+  display:block;
+  font-size:21px;
+}
+
+.nav-item.active {
+  color:var(--primary);
+}
+
+/* THEME MENU */
+
+.overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:#0009;
+  align-items:flex-end;
+  justify-content:center;
+}
+
+.overlay.show {
+  display:flex;
+}
+
+.menu {
+  width:100%;
+  max-width:650px;
+  padding:25px 20px 35px;
+  background:var(--surface);
+  border-radius:25px 25px 0 0;
+}
+
+.menu h3 {
+  margin-bottom:15px;
+}
+
+.menu p {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.theme-options {
+  display:flex;
+  gap:10px;
+  margin-top:17px;
+}
+
+.theme-options button {
+  flex:1;
+  padding:15px 5px;
+  border-radius:13px;
+  border:1px solid var(--border);
+  background:var(--surface2);
+  color:var(--text);
+}
+
+.menu-close {
+  margin-top:15px;
+  width:100%;
+  padding:14px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  color:var(--text);
+}
+
+.footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.9;
+  padding:25px 10px;
+}
+
+.footer strong {
+  color:var(--primary);
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">G</div>
+    <div>
+      <h1>GENE<span>SIX</span></h1>
+      <small>CONNECTÉS SANS LIMITES</small>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="icon-btn" onclick="openTheme()" aria-label="Changer de thème">◐</button>
+    <button class="icon-btn" onclick="location.href='parametres.html'" aria-label="Paramètres">⚙</button>
+  </div>
+</header>
+
+<section class="heading">
+  <h2>Discussions</h2>
+  <p>Vos conversations, toujours à portée de main.</p>
+</section>
+
+<div class="search">
+  <span>⌕</span>
+  <input type="search" id="searchInput"
+  placeholder="Rechercher une discussion..." autocomplete="off">
+</div>
+
+<section class="status-section">
+  <div class="section-title">
+    <h3>Statuts</h3>
+    <a href="statut.html">Voir tout →</a>
+  </div>
+
+  <div class="status-empty" onclick="location.href='statut.html'">
+    <div class="status-add">＋</div>
+    <div>
+      <strong style="color:var(--text)">Ajouter un statut</strong>
+      <p style="margin-top:5px">Partagez une photo ou une pensée.</p>
+    </div>
+  </div>
+</section>
+
+<div class="filters">
+  <button class="filter active" data-filter="all">Toutes</button>
+  <button class="filter" data-filter="unread">Non lues</button>
+  <button class="filter" data-filter="groups">Groupes</button>
+  <button class="filter" data-filter="pinned">Épinglées</button>
+</div>
+
+<div class="list-header">
+  <h3>Messages</h3>
+  <span id="chatCount">0 discussion</span>
+</div>
+
+<div class="chat-list" id="chatList">
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    Connexion à GENESIX...
+  </div>
+</div>
+
+<div class="empty" id="empty">
+  <div class="empty-icon">✉</div>
+  <h3 id="emptyTitle">Aucune discussion</h3>
+  <p id="emptyDescription">
+    Vous n'avez pas encore de conversation.
+    Commencez à discuter avec vos amis sur GENESIX.
+  </p>
+  <button onclick="location.href='nouvelle-discussion.html'">
+    ＋ Nouvelle discussion
+  </button>
+</div>
+
+<div class="footer">
+  GENESIX © 2026<br>
+  Kinshasa · RDC
+</div>
+
+</div>
+
+<button class="fab"
+onclick="location.href='nouvelle-discussion.html'"
+aria-label="Nouvelle discussion">＋</button>
+
+<!-- BARRE DE NAVIGATION : CINQ BOUTONS -->
+
+<nav class="bottom-nav">
+
+  <a class="nav-item active" href="discussions.html">
+    <b>💬</b>
+    Messages
+  </a>
+
+  <a class="nav-item" href="statut.html">
+    <b>◉</b>
+    Statuts
+  </a>
+
+  <a class="nav-item" href="appels.html">
+    <b>☎</b>
+    Appels
+  </a>
+
+  <a class="nav-item" href="contacts.html">
+    <b>♧</b>
+    Contacts
+  </a>
+
+  <a class="nav-item" href="profil.html">
+    <b>◎</b>
+    Profil
+  </a>
+
+</nav>
+
+<!-- THEMES -->
+
+<div class="overlay" id="themeOverlay">
+  <div class="menu">
+    <h3>Personnaliser GENESIX</h3>
+    <p>Choisissez votre apparence préférée.</p>
+
+    <div class="theme-options">
+      <button onclick="changeTheme('dark')">🌌<br>Bleu nuit</button>
+      <button onclick="changeTheme('white')">☀️<br>Blanc</button>
+      <button onclick="changeTheme('black')">🌑<br>Noir</button>
+    </div>
+
+    <button class="menu-close" onclick="closeTheme()">Fermer</button>
+  </div>
+</div>
+
+<script>
+function changeTheme(theme) {
+  document.body.classList.remove('white','black');
+
+  if(theme === 'white') document.body.classList.add('white');
+  if(theme === 'black') document.body.classList.add('black');
+
+  localStorage.setItem('genesix_theme',theme);
+  closeTheme();
+}
+
+(function(){
+  const theme = localStorage.getItem('genesix_theme') || 'dark';
+  if(theme === 'white') document.body.classList.add('white');
+  if(theme === 'black') document.body.classList.add('black');
+})();
+
+function openTheme() {
+  document.getElementById('themeOverlay').classList.add('show');
+}
+
+function closeTheme() {
+  document.getElementById('themeOverlay').classList.remove('show');
+}
+
+document.getElementById('themeOverlay').addEventListener('click', e => {
+  if(e.target.id === 'themeOverlay') closeTheme();
+});
+</script>
+
+<!-- FIREBASE -->
+
+<script type="module">
+import {
+  auth, db, ref, onValue, onAuthStateChanged, get
+} from "./assets/js/firebase.js";
+
+const chatList = document.getElementById("chatList");
+const loading = document.getElementById("loading");
+const empty = document.getElementById("empty");
+const emptyTitle = document.getElementById("emptyTitle");
+const emptyDescription = document.getElementById("emptyDescription");
+const chatCount = document.getElementById("chatCount");
+const searchInput = document.getElementById("searchInput");
+
+let allChats = [];
+let filter = "all";
+let currentUser = null;
+let stopListening = null;
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+function timeFormat(timestamp) {
+  if(!timestamp) return "";
+
+  const date = new Date(Number(timestamp));
+  if(isNaN(date.getTime())) return "";
+
+  const now = new Date();
+
+  if(date.toDateString() === now.toDateString()) {
+    return date.toLocaleTimeString("fr-FR",{
+      hour:"2-digit",
+      minute:"2-digit"
+    });
+  }
+
+  return date.toLocaleDateString("fr-FR");
+}
+
+function render() {
+  const query = searchInput.value.trim().toLowerCase();
+
+  let chats = allChats.filter(chat => {
+    const matchesSearch =
+      chat.name.toLowerCase().includes(query) ||
+      chat.lastMessage.toLowerCase().includes(query);
+
+    const matchesFilter =
+      filter === "all" ||
+      (filter === "unread" && chat.unread > 0) ||
+      (filter === "groups" && chat.type === "group") ||
+      (filter === "pinned" && chat.pinned);
+
+    return matchesSearch && matchesFilter;
+  });
+
+  chats.sort((a,b) => {
+    if(a.pinned !== b.pinned) {
+      return Number(b.pinned)-Number(a.pinned);
+    }
+    return b.lastMessageAt-a.lastMessageAt;
+  });
+
+  chatList.innerHTML = "";
+
+  chatCount.textContent =
+    chats.length + (chats.length > 1 ? " discussions" : " discussion");
+
+  if(chats.length === 0) {
+    empty.style.display = "block";
+
+    emptyTitle.textContent = query
+      ? "Aucun résultat"
+      : filter === "all"
+        ? "Aucune discussion"
+        : "Aucune discussion ici";
+
+    emptyDescription.textContent = query
+      ? "Aucune conversation ne correspond à votre recherche."
+      : "Vos conversations apparaîtront ici dès que vous commencerez à échanger des messages.";
+
+    return;
+  }
+
+  empty.style.display = "none";
+
+  chats.forEach(chat => {
+    const item = document.createElement("div");
+    item.className = "chat";
+
+    const avatar = chat.photo ||
+      "https://ui-avatars.com/api/?name=" +
+      encodeURIComponent(chat.name) +
+      "&background=087bff&color=fff";
+
+    item.innerHTML = `
+      <div class="avatar-wrap">
+        <img class="avatar" src="${safe(avatar)}" alt="">
+      </div>
+
+      <div class="chat-info">
+        <div class="chat-top">
+          <span class="chat-name">${safe(chat.name)}</span>
+          <span class="time">${safe(timeFormat(chat.lastMessageAt))}</span>
+        </div>
+
+        <div class="chat-bottom">
+          <span class="message">${safe(chat.lastMessage || "Nouvelle conversation")}</span>
+          <div style="display:flex;gap:7px;align-items:center">
+            ${chat.pinned ? '<span>📌</span>' : ''}
+            ${chat.unread > 0
+              ? `<span class="unread">${chat.unread > 99 ? "99+" : chat.unread}</span>`
+              : ''}
+          </div>
+        </div>
+      </div>
+    `;
+
+    item.querySelector("img").addEventListener("error", e => {
+      e.target.src = "https://ui-avatars.com/api/?name=G&background=087bff&color=fff";
+    });
+
+    item.addEventListener("click", () => {
+      location.href =
+        "conversation.html?conversationId=" +
+        encodeURIComponent(chat.id);
+    });
+
+    chatList.appendChild(item);
+  });
+}
+
+// CHARGER LES CONVERSATIONS
+function loadDiscussions(uid) {
+  loading.style.display = "block";
+  empty.style.display = "none";
+
+  const conversationsRef = ref(db, "userConversations/" + uid);
+
+  stopListening = onValue(conversationsRef, async snapshot => {
+    loading.style.display = "none";
+
+    if(!snapshot.exists()) {
+      allChats = [];
+      render();
+      return;
+    }
+
+    const data = snapshot.val();
+    const entries = Object.entries(data);
+
+    const results = await Promise.all(entries.map(async ([id, value]) => {
+      const chat = value || {};
+
+      if(chat.active === false) return null;
+
+      let name = chat.title || chat.name || "";
+      let photo = chat.photoURL || chat.photo || "";
+      const otherUid = chat.otherUid || "";
+
+      if(chat.type !== "group" && otherUid) {
+        try {
+          const profile = await get(ref(db,"users/" + otherUid));
+
+          if(profile.exists()) {
+            const user = profile.val();
+
+            name = name ||
+              user.displayName ||
+              user.prenom ||
+              user.nom ||
+              user.username ||
+              "";
+
+            photo = photo ||
+              user.photoURL ||
+              user.photo ||
+              "";
+          }
+        } catch(error) {
+          console.error("Erreur profil:",error);
+        }
+      }
+
+      if(!name) return null;
+
+      return {
+        id,
+        name,
+        photo,
+        type:chat.type || "person",
+        lastMessage:chat.lastMessage || "",
+        lastMessageAt:Number(chat.lastMessageAt) || 0,
+        unread:Number(chat.unreadCount) || 0,
+        pinned:chat.pinned === true
+      };
+    }));
+
+    allChats = results.filter(Boolean);
+    render();
+
+  }, error => {
+    loading.style.display = "none";
+    empty.style.display = "block";
+    emptyTitle.textContent = "Erreur de connexion";
+    emptyDescription.textContent =
+      "Impossible de charger vos discussions. Vérifiez votre connexion et les règles Firebase.";
+    console.error(error);
+  });
+}
+
+// AUTHENTIFICATION
+onAuthStateChanged(auth,user => {
+  if(stopListening) {
+    stopListening();
+    stopListening = null;
+  }
+
+  if(!user) {
+    location.replace("login.html");
+    return;
+  }
+
+  currentUser = user;
+  loadDiscussions(user.uid);
+});
+
+// RECHERCHE
+searchInput.addEventListener("input",render);
+
+// FILTRES
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click",() => {
+    document.querySelectorAll(".filter").forEach(b => {
+      b.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    filter = button.dataset.filter;
+    render();
+  });
+});
+</script>
+
+</body>
+</html>

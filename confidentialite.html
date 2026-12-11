@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Confidentialité</title>
+<style>
+:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--border:rgba(0,207,255,.15)}
+body.white{--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef}
+body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:16px;background:var(--surface);display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border)}
+.back{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:22px}
+h1{font-size:18px}small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+main{max-width:650px;margin:auto;padding:20px 15px 40px}
+.group{margin-bottom:22px}
+h2{font-size:11px;color:var(--primary);letter-spacing:1px;margin:0 5px 10px}
+.row{display:flex;align-items:center;gap:12px;padding:15px;background:var(--surface);border-bottom:1px solid var(--border)}
+.row:first-of-type{border-radius:14px 14px 0 0}
+.row:last-of-type{border-radius:0 0 14px 14px;border:0}
+.info{flex:1}.info strong{font-size:13px}.info p{font-size:10px;color:var(--muted);margin-top:5px}
+select{max-width:125px;padding:9px;border-radius:9px;background:var(--surface2);color:var(--text);border:1px solid var(--border);font-size:11px}
+.save{width:100%;padding:15px;background:linear-gradient(135deg,#0077ff,#00cfff);color:white;border:0;border-radius:12px;font-weight:bold}
+.message{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+<button class="back" onclick="location.href='parametres.html'">‹</button>
+<div><h1>Confidentialité</h1><small>PROTÈGE TES INFORMATIONS</small></div>
+</header>
+<main>
+<section class="group">
+<h2>VISIBILITÉ PERSONNELLE</h2>
+<div class="row"><div class="info"><strong>Dernière présence</strong><p>Qui peut voir ta dernière présence ?</p></div>
+<select id="lastSeen"><option value="everyone">Tout le monde</option><option value="contacts">Contacts</option><option value="nobody">Personne</option></select></div>
+<div class="row"><div class="info"><strong>Photo de profil</strong><p>Qui peut voir ta photo ?</p></div>
+<select id="profilePhoto"><option value="everyone">Tout le monde</option><option value="contacts">Contacts</option><option value="nobody">Personne</option></select></div>
+<div class="row"><div class="info"><strong>Informations personnelles</strong><p>Qui peut consulter tes informations ?</p></div>
+<select id="about"><option value="everyone">Tout le monde</option><option value="contacts">Contacts</option><option value="nobody">Personne</option></select></div>
+</section>
+
+<section class="group">
+<h2>ACTIVITÉ</h2>
+<div class="row"><div class="info"><strong>Confirmation de lecture</strong><p>Autoriser les confirmations de lecture.</p></div>
+<select id="readReceipts"><option value="true">Activées</option><option value="false">Désactivées</option></select></div>
+<div class="row"><div class="info"><strong>Statut en ligne</strong><p>Afficher lorsque tu es en ligne.</p></div>
+<select id="onlineStatus"><option value="everyone">Tout le monde</option><option value="contacts">Contacts</option><option value="nobody">Personne</option></select></div>
+</section>
+
+<p style="font-size:11px;color:var(--muted);line-height:1.6;margin:0 4px 17px">Ces réglages enregistrent tes préférences dans Firebase. Pour garantir la confidentialité, les pages qui affichent les profils, les statuts et la présence doivent également appliquer ces règles.</p>
+<button class="save" id="save">Enregistrer les modifications</button>
+<div class="message" id="message"></div>
+</main>
+
+<script type="module">
+import {auth,db,ref,get,set,onAuthStateChanged} from "./assets/js/firebase.js";
+const ids=["lastSeen","profilePhoto","about","readReceipts","onlineStatus"];
+const message=document.getElementById("message");
+let uid=null;
+const theme=localStorage.getItem("genesix_theme")||"dark";
+if(theme==="white")document.body.classList.add("white");
+if(theme==="black")document.body.classList.add("black");
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.replace("login.html");return}
+ uid=user.uid;
+ try{
+  const snap=await get(ref(db,"users/"+uid+"/privacy"));
+  const data=snap.val()||{};
+  ids.forEach(id=>{
+   if(data[id]!==undefined)document.getElementById(id).value=String(data[id]);
+  });
+ }catch(e){message.textContent="Erreur de chargement des préférences."}
+});
+
+document.getElementById("save").addEventListener("click",async()=>{
+ if(!uid)return;
+ const data={};
+ ids.forEach(id=>{
+  const value=document.getElementById(id).value;
+  data[id]=id==="readReceipts"?(value==="true"):value;
+ });
+ try{
+  await set(ref(db,"users/"+uid+"/privacy"),data);
+  message.textContent="Tes paramètres de confidentialité ont été enregistrés.";
+ }catch(e){
+  message.textContent="Échec de l'enregistrement. Vérifie Firebase.";
+ }
+});
+</script>
+</body>
+</html>

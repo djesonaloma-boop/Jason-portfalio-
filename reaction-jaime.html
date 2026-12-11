@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Réactions</title>
+<style>
+:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--border:rgba(0,207,255,.15)}
+body.white{--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef}
+body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{padding:16px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px}
+button{cursor:pointer}
+.back{width:40px;height:40px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);font-size:22px}
+h1{font-size:17px}header small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+main{max-width:650px;margin:auto;padding:18px 15px}
+.summary{padding:20px;border-radius:17px;background:linear-gradient(135deg,#35132d,#111c36);border:1px solid rgba(255,80,130,.2);margin-bottom:20px}
+.summary strong{font-size:28px;color:#ff7197}
+.summary p{font-size:11px;color:#d5c5d3;margin-top:6px}
+.filters{display:flex;gap:8px;margin-bottom:15px}
+.filters button{flex:1;padding:11px 5px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font-size:11px}
+.filters button.active{background:var(--primary);color:#00121d}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-size:20px}
+.details{flex:1;min-width:0}.details strong{font-size:13px}.details p{font-size:11px;color:var(--muted);margin-top:5px}
+.reaction{font-size:21px}
+.empty{text-align:center;padding:45px 15px;color:var(--muted);font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+<button class="back" onclick="location.href='parametres.html'">‹</button>
+<div><h1>Réactions et mentions J'aime</h1><small>TES INTERACTIONS GENESIX</small></div>
+</header>
+<main>
+<div class="summary">
+<strong id="total">0</strong>
+<p>Réactions reçues enregistrées dans ton compte</p>
+</div>
+<div class="filters">
+<button class="active" data-filter="all">Toutes</button>
+<button data-filter="like">J'aime ❤️</button>
+<button data-filter="other">Autres</button>
+</div>
+<div id="list"><div class="empty">Chargement des réactions...</div></div>
+</main>
+
+<script type="module">
+import {auth,db,ref,onValue,onAuthStateChanged} from "./assets/js/firebase.js";
+const list=document.getElementById("list");
+const total=document.getElementById("total");
+let records=[];
+let filter="all";
+const theme=localStorage.getItem("genesix_theme")||"dark";
+if(theme==="white")document.body.classList.add("white");
+if(theme==="black")document.body.classList.add("black");
+
+function render(){
+ const filtered=records.filter(x=>{
+  if(filter==="like")return (x.reaction||"like")==="like";
+  if(filter==="other")return (x.reaction||"like")!=="like";
+  return true;
+ });
+ total.textContent=records.length;
+ if(!filtered.length){
+  list.innerHTML='<div class="empty">❤️<br><br>Aucune réaction enregistrée pour le moment.</div>';
+  return;
+ }
+ list.innerHTML="";
+ filtered.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).forEach(item=>{
+  const date=item.createdAt?new Date(item.createdAt).toLocaleString("fr-FR"):"Date inconnue";
+  const card=document.createElement("div");
+  card.className="card";
+  const avatar=document.createElement("div");
+  avatar.className="avatar";
+  avatar.textContent="👤";
+  const details=document.createElement("div");
+  details.className="details";
+  const name=document.createElement("strong");
+  name.textContent=item.senderName||item.fromName||"Utilisateur GENESIX";
+  const description=document.createElement("p");
+  description.textContent=(item.statusText||"Ton statut")+" · "+date;
+  details.append(name,description);
+  const emoji=document.createElement("span");
+  emoji.className="reaction";
+  emoji.textContent=item.reaction==="like"||!item.reaction?"❤️":item.reaction;
+  card.append(avatar,details,emoji);
+  list.appendChild(card);
+ });
+}
+
+document.querySelectorAll(".filters button").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  filter=btn.dataset.filter;
+  render();
+ });
+});
+
+onAuthStateChanged(auth,user=>{
+ if(!user){location.replace("login.html");return}
+ onValue(ref(db,"statusReactions/"+user.uid),snap=>{
+  records=[];
+  if(snap.exists()){
+   const data=snap.val();
+   Object.entries(data).forEach(([id,value])=>{
+    if(value&&typeof value==="object")records.push({id,...value});
+   });
+  }
+  render();
+ },error=>{
+  list.textContent="Impossible de charger les réactions. Vérifie les règles Firebase.";
+ });
+});
+</script>
+</body>
+</html>

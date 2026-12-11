@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Appels</title>
+<style>
+:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--border:rgba(0,207,255,.15)}
+body.white{--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef}
+body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+.app{max-width:650px;margin:auto;padding-bottom:95px}
+header{position:sticky;top:0;z-index:5;background:var(--surface);padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#006dff,#00d4ff);display:grid;place-items:center;color:white;font-size:25px;font-weight:bold}
+h1{font-size:21px;letter-spacing:1px}h1 span{color:var(--primary)}small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:4px}
+button{cursor:pointer;font-family:inherit}.icon-btn{width:42px;height:42px;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:13px;font-size:20px}
+.heading{padding:25px 18px 18px}.heading h2{font-size:26px}.heading p{font-size:12px;color:var(--muted);margin-top:7px}
+.filters{display:flex;gap:9px;padding:0 18px 20px;overflow-x:auto;scrollbar-width:none}
+.filter{padding:10px 16px;border-radius:22px;background:var(--surface);border:1px solid var(--border);color:var(--muted);white-space:nowrap;font-size:12px}
+.filter.active{background:linear-gradient(135deg,#0077ff,#00cfff);color:white;border:0}
+.call{display:flex;align-items:center;gap:13px;padding:15px 18px;border-bottom:1px solid var(--border)}
+.avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--surface2)}
+.details{flex:1;min-width:0}.details strong{font-size:14px}.details p{font-size:11px;color:var(--muted);margin-top:7px}
+.call-type{font-size:11px;color:var(--muted);margin-left:4px}
+.missed{color:#ff526b!important}
+.call-btn{width:42px;height:42px;border-radius:13px;border:1px solid var(--border);background:var(--surface2);color:var(--primary);font-size:19px}
+.empty{text-align:center;padding:60px 25px;color:var(--muted);font-size:13px;line-height:1.8}
+.empty b{display:block;font-size:38px;margin-bottom:12px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:650px;min-height:76px;background:var(--surface);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;z-index:10;padding:10px 3px calc(10px + env(safe-area-inset-bottom))}
+.nav-item{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}.nav-item b{font-size:21px}.nav-item.active{color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">G</div><div><h1>GENE<span>SIX</span></h1><small>CONNECTÉS SANS LIMITES</small></div></div><button class="icon-btn" onclick="location.href='parametres.html'">⚙</button></header>
+<section class="heading"><h2>Appels</h2><p>Retrouvez vos appels vocaux et vidéo.</p></section>
+<div class="filters">
+ <button class="filter active" data-filter="all">Tous</button>
+ <button class="filter" data-filter="missed">Manqués</button>
+ <button class="filter" data-filter="incoming">Reçus</button>
+ <button class="filter" data-filter="outgoing">Émis</button>
+</div>
+<div id="callList"><div class="empty">Chargement de votre historique...</div></div>
+</div>
+<nav class="bottom-nav">
+<a class="nav-item" href="discussions.html"><b>💬</b>Messages</a>
+<a class="nav-item" href="statut.html"><b>◉</b>Statuts</a>
+<a class="nav-item active" href="appels.html"><b>☎</b>Appels</a>
+<a class="nav-item" href="contacts.html"><b>♧</b>Contacts</a>
+<a class="nav-item" href="profil.html"><b>◎</b>Profil</a>
+</nav>
+<script>
+const t=localStorage.getItem("genesix_theme")||"dark";if(t==="white")document.body.classList.add("white");if(t==="black")document.body.classList.add("black");
+</script>
+<script type="module">
+import {auth,db,ref,onValue,onAuthStateChanged,get} from "./assets/js/firebase.js";
+const list=document.getElementById("callList");let calls=[];let filter="all";let me=null;
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function dateLabel(ts){if(!ts)return "";const d=new Date(Number(ts));if(isNaN(d))return "";return d.toLocaleDateString("fr-FR")+" · "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}
+function render(){
+ const data=calls.filter(c=>filter==="all"||c.status===filter);
+ list.innerHTML="";
+ if(!data.length){list.innerHTML='<div class="empty"><b>☎</b>Aucun appel dans cette catégorie.</div>';return}
+ data.forEach(c=>{
+  const missed=c.status==="missed";
+  const direction=c.status==="outgoing"?"↗":c.status==="incoming"?"↙":"↙";
+  const type=c.type==="video"?"▣ Appel vidéo":"☎ Appel vocal";
+  const row=document.createElement("div");row.className="call";
+  row.innerHTML=`
+   <img class="avatar" src="${esc(c.photo||"https://ui-avatars.com/api/?name=G&background=087bff&color=fff")}">
+   <div class="details">
+    <strong class="${missed?"missed":""}">${esc(c.name||"Utilisateur GENESIX")}</strong>
+    <p class="${missed?"missed":""}">${direction} ${missed?"Appel manqué":c.status==="outgoing"?"Appel émis":"Appel reçu"} <span class="call-type">· ${type}</span></p>
+    <p>${esc(dateLabel(c.createdAt))}</p>
+   </div>
+   <button class="call-btn" title="Ouvrir la conversation" onclick="location.href='conversation.html?uid=${encodeURIComponent(c.otherUid||"")}'">${c.type==="video"?"▣":"☎"}</button>`;
+  list.appendChild(row);
+ });
+}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;render()}));
+onAuthStateChanged(auth,user=>{
+ if(!user){location.replace("login.html");return}
+ me=user;
+ onValue(ref(db,"userCalls/"+user.uid),async snap=>{
+  calls=[];
+  if(snap.exists()){
+   const raw=snap.val();
+   for(const [id,c] of Object.entries(raw)){
+    if(!c)continue;
+    calls.push({id,...c});
+   }
+   calls.sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));
+  }
+  const missing=[...new Set(calls.filter(c=>!c.name&&c.otherUid).map(c=>c.otherUid))];
+  await Promise.all(missing.map(async uid=>{
+   try{const p=await get(ref(db,"users/"+uid));if(p.exists()){const v=p.val();calls.forEach(c=>{if(c.otherUid===uid){c.name=c.name||v.displayName||[v.prenom,v.nom].filter(Boolean).join(" ")||v.nom;c.photo=c.photo||v.photoURL||v.photo}})}}catch(e){}
+  }));
+  render();
+ },err=>{console.error(err);list.innerHTML='<div class="empty">Impossible de charger les appels. Vérifiez les règles Firebase.</div>'});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Boostage de statut</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050914;color:#eef7ff;font-family:Arial,sans-serif}
+header{padding:17px;background:#091426;border-bottom:1px solid #18334d;display:flex;gap:12px;align-items:center}
+.back{font-size:25px;color:#00d4ff;text-decoration:none}
+main{max-width:600px;margin:auto;padding:18px 14px 40px}
+.hero{text-align:center;padding:24px 10px}
+.rocket{font-size:48px}
+h1{font-size:25px;margin:10px 0}
+p{color:#9bb0c6;font-size:13px;line-height:1.6}
+.card{background:#0c1b2d;border:1px solid #1d3b57;border-radius:18px;padding:17px;margin:14px 0}
+label{display:block;font-size:13px;margin:13px 0 7px;color:#c5d9ed}
+input,select,textarea{width:100%;padding:13px;background:#071323;border:1px solid #29445e;border-radius:11px;color:white;font-size:14px;outline:none}
+textarea{min-height:90px;resize:vertical}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plan{border:1px solid #254561;border-radius:13px;padding:14px;background:#0a1727;cursor:pointer}
+.plan.active{border-color:#00d4ff;background:#09243a;box-shadow:0 0 15px #00cfff22}
+.plan strong{display:block;margin-bottom:7px;color:#00d4ff}
+.plan small{color:#9bb0c6}
+button.primary{width:100%;padding:15px;background:linear-gradient(90deg,#0077ff,#00cfff);color:#00111d;border:0;border-radius:13px;font-weight:bold;font-size:15px;margin-top:15px}
+.info{font-size:11px;color:#829bb3;margin-top:12px}
+#result{font-size:13px;line-height:1.5;margin-top:12px}
+</style>
+</head>
+<body>
+<header><a class="back" href="profil.html">‹</a><strong>🚀 Boostage de statut</strong></header>
+<main>
+<section class="hero">
+<div class="rocket">🚀</div>
+<h1>Fais briller ton statut</h1>
+<p>Prépare une demande de promotion pour donner davantage de visibilité à ton statut GENESIX.</p>
+</section>
+
+<div class="card">
+<h3>Choisis une formule</h3>
+<div class="plans">
+<div class="plan active" data-plan="24 heures" data-price="1000">
+<strong>24 heures</strong><b>1 000 FC</b><br><small>Promotion courte</small>
+</div>
+<div class="plan" data-plan="3 jours" data-price="2500">
+<strong>3 jours</strong><b>2 500 FC</b><br><small>Visibilité prolongée</small>
+</div>
+<div class="plan" data-plan="7 jours" data-price="5000">
+<strong>7 jours</strong><b>5 000 FC</b><br><small>Promotion d'une semaine</small>
+</div>
+<div class="plan" data-plan="Personnalisée" data-price="0">
+<strong>Personnalisée</strong><b>Sur demande</b><br><small>Étude de la demande</small>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Informations du statut</h3>
+<label>Identifiant ou description du statut</label>
+<input id="statusInfo" maxlength="300" placeholder="Décris le statut à promouvoir">
+<label>Formule sélectionnée</label>
+<input id="selectedPlan" readonly value="24 heures">
+<label>Montant indicatif</label>
+<input id="price" readonly value="1 000 FC">
+<label>Moyen de paiement souhaité</label>
+<select id="payment">
+<option value="Orange Money">Orange Money</option>
+<option value="Airtel Money">Airtel Money</option>
+<option value="M-Pesa">M-Pesa</option>
+<option value="À confirmer">À confirmer</option>
+</select>
+<label>Numéro de paiement (facultatif)</label>
+<input id="phone" type="tel" placeholder="+243...">
+<button class="primary" id="submit">Envoyer ma demande</button>
+<div class="info">Une demande n'est pas un paiement. Le boost ne sera actif qu'après vérification et validation par le service GENESIX.</div>
+<div id="result"></div>
+</div>
+</main>
+
+<script type="module">
+import {auth,db,ref,push,set,onAuthStateChanged} from "./assets/js/firebase.js";
+
+let user=null,plan="24 heures",price=1000;
+const result=document.getElementById("result");
+onAuthStateChanged(auth,u=>{user=u||null});
+
+document.querySelectorAll(".plan").forEach(el=>{
+ el.addEventListener("click",()=>{
+  document.querySelectorAll(".plan").forEach(p=>p.classList.remove("active"));
+  el.classList.add("active");
+  plan=el.dataset.plan;
+  price=Number(el.dataset.price);
+  document.getElementById("selectedPlan").value=plan;
+  document.getElementById("price").value=price?price.toLocaleString("fr-FR")+" FC":"Sur demande";
+ });
+});
+
+document.getElementById("submit").addEventListener("click",async()=>{
+ if(!user){result.textContent="Connecte-toi à ton compte GENESIX avant d'envoyer une demande.";return}
+ const statusInfo=document.getElementById("statusInfo").value.trim();
+ if(!statusInfo){result.textContent="Décris le statut que tu souhaites promouvoir.";return}
+ const btn=document.getElementById("submit");
+ btn.disabled=true;
+ result.textContent="Envoi de la demande…";
+ try{
+  const request=push(ref(db,"boostRequests/"+user.uid));
+  await set(request,{
+   plan,price,statusInfo,
+   paymentMethod:document.getElementById("payment").value,
+   paymentPhone:document.getElementById("phone").value.trim(),
+   status:"pending",
+   createdAt:Date.now()
+  });
+  result.textContent="Ta demande a été envoyée. Elle est en attente de vérification. Aucun boost n'est activé automatiquement.";
+ }catch(e){
+  console.error(e);
+  result.textContent="Erreur lors de l'envoi. Vérifie ta connexion et les règles Firebase.";
+ }finally{btn.disabled=false}
+});
+</script>
+</body>
+</html>

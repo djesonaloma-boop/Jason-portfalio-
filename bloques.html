@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Contacts bloqués</title>
+
+<style>
+:root{
+ --bg:#050914;
+ --surface:#0b1425;
+ --surface2:#101e34;
+ --text:#f4f8ff;
+ --muted:#8293ad;
+ --primary:#00cfff;
+ --border:rgba(0,207,255,.16);
+ --danger:#ff526d;
+}
+body.white{
+ --bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;
+ --text:#142033;--muted:#77849a;--primary:#087bdb;
+ --border:#e0e6ef;--danger:#e53950;
+}
+body.black{
+ --bg:#000;--surface:#101010;--surface2:#1b1b1b;
+ --text:#fff;--muted:#999;--primary:#00cfff;
+ --border:#292929;--danger:#ff526d;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+button,input{font-family:inherit}
+button{cursor:pointer}
+.app{max-width:650px;margin:auto;padding-bottom:35px}
+header{
+ position:sticky;top:0;z-index:5;background:var(--surface);
+ border-bottom:1px solid var(--border);padding:15px 17px;
+ display:flex;align-items:center;gap:13px
+}
+.back{
+ width:42px;height:42px;border-radius:13px;
+ border:1px solid var(--border);background:var(--surface2);
+ color:var(--text);font-size:23px
+}
+.header-title{flex:1}
+.header-title h1{font-size:18px}
+.header-title p{font-size:10px;color:var(--muted);margin-top:5px}
+.hero{padding:24px 18px 15px}
+.hero-icon{
+ width:58px;height:58px;border-radius:18px;
+ background:rgba(255,82,109,.12);border:1px solid rgba(255,82,109,.25);
+ display:grid;place-items:center;font-size:27px;margin-bottom:15px
+}
+.hero h2{font-size:25px}
+.hero p{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
+.info{
+ margin:10px 18px 20px;padding:14px;
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:14px;font-size:11px;line-height:1.7;color:var(--muted)
+}
+.info strong{color:var(--primary)}
+.add-section{margin:0 18px 22px}
+.add-section h3,.list-section h3{
+ font-size:12px;color:var(--primary);letter-spacing:1px;
+ text-transform:uppercase;margin:0 0 11px 3px
+}
+.add-box{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:17px;padding:15px
+}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}
+.field input{
+ width:100%;padding:14px;border-radius:11px;
+ border:1px solid var(--border);background:var(--surface2);
+ color:var(--text);outline:none;font-size:13px
+}
+.field input:focus{border-color:var(--primary)}
+.add-btn{
+ width:100%;padding:14px;border:0;border-radius:11px;
+ background:linear-gradient(135deg,#006dff,#00cfff);
+ color:white;font-size:13px;font-weight:bold
+}
+.list-section{margin:0 18px}
+.list-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.count{
+ padding:5px 10px;border-radius:20px;background:var(--surface2);
+ color:var(--primary);font-size:11px
+}
+.contact{
+ display:flex;align-items:center;gap:12px;padding:13px;
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:15px;margin-bottom:9px
+}
+.avatar{
+ width:47px;height:47px;border-radius:50%;
+ background:var(--surface2);display:grid;place-items:center;
+ color:var(--primary);font-size:18px;font-weight:bold;flex-shrink:0
+}
+.details{flex:1;min-width:0}
+.details strong{font-size:13px;display:block;overflow-wrap:anywhere}
+.details p{font-size:10px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.unblock{
+ border:1px solid rgba(255,82,109,.35);
+ background:rgba(255,82,109,.09);color:var(--danger);
+ padding:9px 11px;border-radius:10px;font-size:11px
+}
+.empty{
+ text-align:center;padding:35px 18px;background:var(--surface);
+ border:1px solid var(--border);border-radius:16px
+}
+.empty-icon{font-size:36px;margin-bottom:12px}
+.empty h3{font-size:15px}
+.empty p{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px}
+.loading{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+.footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:10px;line-height:1.8}
+.footer strong{color:var(--primary)}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+ <button class="back" onclick="history.back()" aria-label="Retour">‹</button>
+ <div class="header-title">
+  <h1>Contacts bloqués</h1>
+  <p>Confidentialité et sécurité GENESIX</p>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="hero-icon">🚫</div>
+ <h2>Contacts bloqués</h2>
+ <p>Gérez les personnes que vous avez bloquées. Les contacts ajoutés ici ne doivent plus pouvoir vous contacter lorsque les fonctions de blocage sont appliquées dans les conversations.</p>
+</section>
+
+<div class="info">
+ <strong>À savoir :</strong> ajouter une personne à cette liste enregistre le blocage dans votre compte. Pour empêcher réellement les messages, appels et interactions, les règles Firebase et les pages de conversation doivent également vérifier cette liste.
+</div>
+
+<section class="add-section">
+ <h3>Ajouter un contact à bloquer</h3>
+ <div class="add-box">
+  <div class="field">
+   <label for="uidInput">Identifiant GENESIX (UID)</label>
+   <input id="uidInput" type="text" placeholder="Coller l'identifiant de l'utilisateur">
+  </div>
+  <div class="field">
+   <label for="nameInput">Nom du contact (facultatif)</label>
+   <input id="nameInput" type="text" placeholder="Nom ou pseudo">
+  </div>
+  <button class="add-btn" id="addBtn">🚫 Bloquer ce contact</button>
+ </div>
+</section>
+
+<section class="list-section">
+ <div class="list-header">
+  <h3>Ma liste de blocage</h3>
+  <span class="count" id="count">0 contact</span>
+ </div>
+ <div id="blockedList">
+  <div class="loading">Chargement de votre liste...</div>
+ </div>
+</section>
+
+<div class="footer">
+ GENESIX © 2026<br>
+ Créé par <strong>Jason Aloma 🇨🇩</strong><br>
+ Kinshasa · RDC
+</div>
+
+</div>
+
+<script>
+(function(){
+ const theme=localStorage.getItem("genesix_theme")||"dark";
+ if(theme==="white")document.body.classList.add("white");
+ if(theme==="black")document.body.classList.add("black");
+})();
+</script>
+
+<script type="module">
+import {
+ auth,db,ref,get,set,remove,onValue,onAuthStateChanged
+} from "./assets/js/firebase.js";
+
+const $=id=>document.getElementById(id);
+let currentUser=null;
+let blockedData={};
+let unsubscribe=null;
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[char]));
+}
+
+function renderList(){
+ const container=$("blockedList");
+ const entries=Object.entries(blockedData||{});
+
+ $("count").textContent=entries.length+
+  (entries.length>1?" contacts":" contact");
+
+ if(!entries.length){
+  container.innerHTML=`
+   <div class="empty">
+    <div class="empty-icon">🛡️</div>
+    <h3>Aucun contact bloqué</h3>
+    <p>Les personnes que vous bloquerez apparaîtront ici.</p>
+   </div>`;
+  return;
+ }
+
+ container.innerHTML="";
+
+ entries.forEach(([uid,data])=>{
+  const name=typeof data==="string"?data:(data?.name||data?.displayName||"Contact GENESIX");
+  const initial=name.trim().charAt(0).toUpperCase()||"G";
+
+  const card=document.createElement("div");
+  card.className="contact";
+  card.innerHTML=`
+   <div class="avatar">${escapeHTML(initial)}</div>
+   <div class="details">
+    <strong>${escapeHTML(name)}</strong>
+    <p>UID : ${escapeHTML(uid)}</p>
+   </div>
+   <button class="unblock" type="button">Débloquer</button>
+  `;
+
+  card.querySelector("button").addEventListener("click",()=>unblockContact(uid,name));
+  container.appendChild(card);
+ });
+}
+
+async function unblockContact(uid,name){
+ if(!confirm("Voulez-vous débloquer "+name+" ?"))return;
+
+ try{
+  await remove(ref(db,"users/"+currentUser.uid+"/blockedUsers/"+uid));
+  alert("Contact débloqué.");
+ }catch(error){
+  console.error(error);
+  alert("Impossible de débloquer ce contact. Vérifiez les règles Firebase.");
+ }
+}
+
+$("addBtn").addEventListener("click",async()=>{
+ if(!currentUser)return;
+
+ const uid=$("uidInput").value.trim();
+ const name=$("nameInput").value.trim();
+
+ if(!uid){
+  alert("Veuillez saisir l'identifiant GENESIX du contact.");
+  return;
+ }
+
+ if(uid===currentUser.uid){
+  alert("Vous ne pouvez pas vous bloquer vous-même.");
+  return;
+ }
+
+ if(!/^[a-zA-Z0-9_-]{5,128}$/.test(uid)){
+  alert("L'identifiant saisi ne semble pas valide.");
+  return;
+ }
+
+ if(blockedData[uid]){
+  alert("Ce contact est déjà bloqué.");
+  return;
+ }
+
+ const button=$("addBtn");
+ button.disabled=true;
+ button.textContent="Blocage en cours...";
+
+ try{
+  const userSnap=await get(ref(db,"users/"+uid));
+  if(!userSnap.exists()){
+   alert("Aucun compte GENESIX trouvé avec cet identifiant.");
+   return;
+  }
+
+  const profile=userSnap.val()||{};
+  const contactName=name||
+   profile.displayName||
+   [profile.prenom,profile.nom].filter(Boolean).join(" ")||
+   profile.username||
+   "Contact GENESIX";
+
+  await set(ref(db,"users/"+currentUser.uid+"/blockedUsers/"+uid),{
+   name:contactName,
+   blockedAt:Date.now()
+  });
+
+  $("uidInput").value="";
+  $("nameInput").value="";
+  alert("Contact ajouté à votre liste de blocage.");
+ }catch(error){
+  console.error(error);
+  alert("Erreur : "+(error.message||"Impossible de bloquer ce contact."));
+ }finally{
+  button.disabled=false;
+  button.textContent="🚫 Bloquer ce contact";
+ }
+});
+
+onAuthStateChanged(auth,user=>{
+ if(!user){
+  location.replace("login.html");
+  return;
+ }
+
+ currentUser=user;
+
+ if(unsubscribe)unsubscribe();
+
+ const blockedRef=ref(db,"users/"+user.uid+"/blockedUsers");
+
+ unsubscribe=onValue(blockedRef,snapshot=>{
+  blockedData=snapshot.exists()?snapshot.val():{};
+  renderList();
+ },error=>{
+  console.error(error);
+  $("blockedList").innerHTML=
+   '<div class="empty"><h3>Chargement impossible</h3><p>Vérifiez les règles d’accès Firebase.</p></div>';
+ });
+});
+</script>
+
+</body>
+</html>

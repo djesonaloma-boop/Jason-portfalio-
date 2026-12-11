@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Paramètres</title>
+
+<style>
+:root{
+--bg:#050914;
+--surface:#0b1425;
+--surface2:#101e34;
+--text:#f4f8ff;
+--muted:#8293ad;
+--primary:#00cfff;
+--border:rgba(0,207,255,.15);
+}
+body.white{
+--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;
+--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef;
+}
+body.black{
+--bg:#000;--surface:#101010;--surface2:#1b1b1b;
+--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+.app{max-width:650px;margin:auto;padding-bottom:100px}
+header{
+position:sticky;top:0;z-index:10;background:var(--surface);
+padding:15px 18px;display:flex;align-items:center;
+justify-content:space-between;border-bottom:1px solid var(--border)
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+width:43px;height:43px;border-radius:14px;
+background:linear-gradient(135deg,#006dff,#00d4ff);
+display:grid;place-items:center;color:white;font-size:24px;font-weight:bold
+}
+h1{font-size:21px;letter-spacing:1px}
+h1 span{color:var(--primary)}
+small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:4px}
+.icon-btn{
+width:42px;height:42px;border:1px solid var(--border);
+background:var(--surface2);color:var(--text);border-radius:13px;font-size:21px
+}
+.heading{padding:25px 18px 18px}
+.heading h2{font-size:27px}
+.heading p{font-size:12px;color:var(--muted);margin-top:7px}
+.account{
+margin:0 18px 22px;padding:17px;background:var(--surface);
+border:1px solid var(--border);border-radius:18px;
+display:flex;align-items:center;gap:13px
+}
+.avatar{width:57px;height:57px;border-radius:50%;object-fit:cover;background:var(--surface2)}
+.account-info{flex:1;min-width:0}
+.account-info strong{font-size:14px}
+.account-info p{font-size:11px;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+.edit-profile{
+border:1px solid var(--border);background:var(--surface2);
+color:var(--primary);padding:10px;border-radius:10px;font-size:11px
+}
+.group{margin:0 18px 22px}
+.group h3{
+font-size:11px;color:var(--primary);margin:0 0 10px 5px;
+text-transform:uppercase;letter-spacing:1.3px
+}
+.item{
+width:100%;padding:14px;background:var(--surface);
+border:1px solid var(--border);border-radius:14px;color:var(--text);
+display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:8px;
+}
+button.item{appearance:none}
+.item:active{transform:scale(.985)}
+.symbol{
+width:39px;height:39px;border-radius:12px;background:var(--surface2);
+display:grid;place-items:center;font-size:19px;flex-shrink:0
+}
+.label{flex:1;min-width:0}
+.label strong{font-size:13px}
+.label p{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.5}
+.arrow{color:var(--muted);font-size:21px}
+.danger{color:#ff647c}
+.switch{
+width:43px;height:24px;border-radius:30px;background:#39465a;
+position:relative;flex-shrink:0;transition:.2s
+}
+.switch:after{
+content:"";position:absolute;width:18px;height:18px;
+border-radius:50%;background:white;left:3px;top:3px;transition:.2s
+}
+.switch.on{background:var(--primary)}
+.switch.on:after{left:22px}
+.footer{text-align:center;color:var(--muted);font-size:10px;padding:20px;line-height:1.9}
+.footer strong{color:var(--primary)}
+.modal{
+display:none;position:fixed;inset:0;background:#000b;z-index:30;
+align-items:flex-end;justify-content:center
+}
+.modal.show{display:flex}
+.panel{
+width:100%;max-width:650px;max-height:85vh;overflow:auto;
+background:var(--surface);border-radius:23px 23px 0 0;
+padding:23px 18px 35px
+}
+.panel h3{margin-bottom:9px;font-size:19px}
+.panel>p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:17px}
+.theme-options{display:flex;gap:9px}
+.theme-options button{
+flex:1;padding:15px 5px;border-radius:12px;
+border:1px solid var(--border);background:var(--surface2);color:var(--text)
+}
+.close{
+width:100%;padding:14px;margin-top:15px;background:var(--surface2);
+color:var(--text);border:1px solid var(--border);border-radius:12px
+}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;margin-bottom:7px}
+.field input,.field textarea,.field select{
+width:100%;padding:14px;border-radius:12px;
+border:1px solid var(--border);background:var(--surface2);
+color:var(--text);outline:none;font-size:13px
+}
+.field textarea{min-height:110px;resize:vertical}
+.primary-btn{
+width:100%;padding:15px;border:0;border-radius:12px;
+background:linear-gradient(135deg,#0077ff,#00cfff);
+color:white;font-weight:bold;font-size:13px
+}
+.notice{
+padding:13px;border-radius:12px;background:var(--surface2);
+border:1px solid var(--border);font-size:11px;color:var(--muted);
+line-height:1.6;margin-bottom:15px
+}
+.bottom-nav{
+position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+width:100%;max-width:650px;height:75px;background:var(--surface);
+border-top:1px solid var(--border);display:flex;
+justify-content:space-around;align-items:center;z-index:20;
+padding-bottom:env(safe-area-inset-bottom)
+}
+.nav-item{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:10px}
+.nav-item b{display:block;font-size:21px;margin-bottom:5px}
+.nav-item.active{color:var(--primary)}
+.item:focus-visible,button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+ <div class="brand">
+  <div class="logo">G</div>
+  <div>
+   <h1>GENE<span>SIX</span></h1>
+   <small>CONNECTÉS SANS LIMITES</small>
+  </div>
+ </div>
+ <button class="icon-btn" onclick="go('discussions.html')" aria-label="Retour">←</button>
+</header>
+
+<section class="heading">
+ <h2>Paramètres</h2>
+ <p>Gérez votre compte et personnalisez GENESIX.</p>
+</section>
+
+<div class="account">
+ <img id="accountPhoto" class="avatar"
+ src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff"
+ alt="Photo de profil">
+ <div class="account-info">
+  <strong id="accountName">Mon compte</strong>
+  <p id="accountEmail">Chargement du compte...</p>
+ </div>
+ <button class="edit-profile" onclick="go('parametres-profil.html')">Modifier</button>
+</div>
+
+<section class="group">
+ <h3>Intelligence artificielle</h3>
+
+ <button class="item" onclick="go('assistant.html')">
+  <span class="symbol">🤖</span>
+  <span class="label"><strong>Assistant IA GENESIX</strong>
+  <p>Discuter avec votre assistant intelligent</p></span>
+  <span class="arrow">›</span>
+ </button>
+
+ <div class="item" onclick="toggleSetting('aiSuggestions')">
+  <span class="symbol">✨</span>
+  <span class="label"><strong>Suggestions intelligentes</strong>
+  <p>Recevoir des suggestions de réponses</p></span>
+  <span class="switch" id="aiSuggestions"></span>
+ </div>
+
+ <div class="item" onclick="toggleSetting('aiWriting')">
+  <span class="symbol">✍️</span>
+  <span class="label"><strong>Aide à la rédaction</strong>
+  <p>Activer les propositions de textes</p></span>
+  <span class="switch" id="aiWriting"></span>
+ </div>
+
+ <button class="item" onclick="go('assistant.html')">
+  <span class="symbol">⚙️</span>
+  <span class="label"><strong>Paramètres de l'assistant IA</strong>
+  <p>Accéder à l'assistant GENESIX</p></span>
+  <span class="arrow">›</span>
+ </button>
+</section>
+
+<section class="group">
+ <h3>Statuts et visibilité</h3>
+
+ <button class="item" onclick="go('statut.html')">
+  <span class="symbol">◉</span>
+  <span class="label"><strong>Mes statuts</strong>
+  <p>Publier, consulter et gérer vos statuts</p></span>
+  <span class="arrow">›</span>
+ </button>
+
+ <button class="item" onclick="go('boostage-statut.html')">
+  <span class="symbol">🚀</span>
+  <span class="label"><strong>Boostage des statuts</strong>
+  <p>Découvrir les options pour augmenter la visibilité</p></span>
+  <span class="arrow">›</span>
+ </button>
+
+ <button class="item" onclick="go('qui-peut-voir-mes-statuts.html')">
+  <span class="symbol">👁️</span>
+  <span class="label"><strong>Qui peut voir mes statuts ?</strong>
+  <p>Choisir les personnes autorisées à voir vos publications</p></span>
+  <span class="arrow">›</span>
+ </button>
+
+ <button class="item" onclick="go('reaction-jaime.html')">
+  <span class="symbol">❤️</span>
+  <span class="label"><strong>Réactions et mentions J'aime</strong>
+  <p>Gérer les interactions avec vos statuts</p></span>
+  <span class="arrow">›</span>
+ </button>
+</section>
+
+<section class="group">
+ <h3>Notifications</h3>
+
+ <button class="item" onclick="go('notifications.html')">
+  <span class="symbol">🔔</span>
+  <span class="label"><strong>Centre de notifications</strong>
+  <p>Consulter vos notifications</p></span>
+  <span class="arrow">›</span>
+ </button>
+
+ <div class="item" onclick="toggleSetting('notifications')">
+  <span class="symbol">🔔</span>
+  <span class="label"><strong>Notifications</strong>
+  <p>Activer les préférences de notifications</p></span>
+  <span class="switch" id="notifications"></span>
+ </div>
+
+ <div class="item" onclick="toggleSetting('messageSounds')">
+  <span class="symbol">🔊</span>
+  <span class="label"><strong>Sons des messages</strong>
+  <p>Activer les sons de notification</p></span>
+  <span class="switch" id="messageSounds"></span>
+ </div>
+
+ <div class="item" onclick="toggleSetting('vibration')">
+  <span class="symbol">📳</span>
+  <span class="label"><strong>Vibrations</strong>
+  <p>Activer les vibrations si disponibles</p></span>
+  <span class="switch" id="vibration"></span>
+ </div>
+</section>
+
+<section class="group">
+ <h3>Compte et confidentialité</h3>
+
+ <button class="item" onclick="go('profil.html')">
+  <span class="symbol">👤</span>
+  <span class="label"><strong>Mon profil</strong>
+  <p>Nom, photo et informations personnelles</p></span>
+  <span class="arrow">›</span>
+ </button>
+
+ <button class="item" onclick="go('parametres-profil.html')">
+  <span class="symbol">📝</span>
+  <span class="label"><strong>Modifier mon profil</strong>
+  <p>Modifier vos informations personnelles</p></span>
+  <span class="arrow">›</span>
+ </button>
+
+ <button class="item" onclick="go('confidentialite.html')">
+  <span class="symbol">🔒</span>
+  <span class="label"><strong>Confidentialité</strong>
+  <p>Dernière présence, photo et statut</p></span>
+  <span class="arrow">›</span>
+ </button>
+
+ <button class="item" onclick="go('securite-comptes.html')">
+  <span class="symbol">🛡️</span>
+  <span class="label"><strong>Sécurité du compte</strong>
+  <p>Options de protection de votre compte</p></span>
+  <span class="arrow">›</span>
+ </button>
+
+ <button class="item" onclick="go('appareils-connectes.html')">
+  <span class="symbol">📱</span>
+  <span class="label"><strong>Appareils connectés</strong>
+  <p>Consulter les appareils associés au compte</p></span>
+  <span class="arrow">›</span>
+ </button>
+
+ <button class="item" onclick="go('bloques.html')">
+  <span class="symbol">🚫</span>
+  <span class="label"><strong>Contacts bloqués</strong>
+  <p>Gérer les personnes bloquées</p></span>
+  <span class="arrow">›</span>
+ </button>
+</section>
+
+<section class="group">
+ <h3>Personnalisation</h3>
+
+ <button class="item" onclick="openThemes()">
+  <span class="symbol">🎨</span>
+  <span class="label"><strong>Apparence et thèmes</strong>
+  <p>Bleu nuit, blanc ou noir</p></span>
+  <span class="arrow">›</span>
+ </button>
+
+ <button class="item" onclick="openLanguage()">
+  <span class="symbol">🌍</span>
+  <span class="label"><strong>Langue de l'application</strong>
+  <p>Choisir la langue de GENESIX</p></span>
+  <span class="arrow">›</span>
+ </button>
+
+ <button class="item" onclick="openFont()">
+  <span class="symbol">🔠</span>
+  <span class="label"><strong>Taille du texte</strong>
+  <p>Adapter la lecture à votre écran</p></span>
+  <span class="arrow">›</span>
+ </button>
+</section>
+
+<section class="group">
+ <h3>Stockage et données</h3>
+
+ <button class="item" onclick="go('stockage.html')">
+  <span class="symbol">💾</span>
+  <span class="label"><strong>Stockage et médias</strong>
+  <p>Gérer les photos, vidéos et fichiers</p></span>
+  <span class="arrow">›</span>
+ </button>
+
+ <div class="item" onclick="toggleSetting('autoDownload')">
+  <span class="symbol">⬇️</span>
+  <span class="label"><strong>Téléchargement automatique</strong>
+  <p>Préférence de téléchargement des médias</p></span>
+  <span class="switch" id="autoDownload"></span>
+ </div>
+
+ <button class="item" onclick="clearSearchHistory()">
+  <span class="symbol">🧹</span>
+  <span class="label"><strong>Effacer l'historique de recherche</strong>
+  <p>Supprimer les recherches enregistrées sur cet appareil</p></span>
+  <span class="arrow">›</span>
+ </button>
+</section>
+
+<section class="group">
+ <h3>Support et assistance</h3>
+
+ <button class="item" onclick="openSupport()">
+  <span class="symbol">✉️</span>
+  <span class="label"><strong>Envoyer un message au support</strong>
+  <p>Écrire directement à l'équipe GENESIX</p></span>
+  <span class="arrow">›</span>
+ </button>
+
+ <button class="item" onclick="go('aide.html')">
+  <span class="symbol">❓</span>
+  <span class="label"><strong>Centre d'aide</strong>
+  <p>Consulter les réponses aux questions fréquentes</p></span>
+  <span class="arrow">›</span>
+ </button>
+
+ <button class="item" onclick="go('signiale.html')">
+  <span class="symbol">⚠️</span>
+  <span class="label"><strong>Signaler un problème</strong>
+  <p>Faire un signalement à notre équipe</p></span>
+  <span class="arrow">›</span>
+ </button>
+
+ <button class="item" onclick="go('a-propos-de-genesix.html')">
+  <span class="symbol">ℹ️</span>
+  <span class="label"><strong>À propos de GENESIX</strong>
+  <p>Version, informations et conditions</p></span>
+  <span class="arrow">›</span>
+ </button>
+</section>
+
+<section class="group">
+ <h3>Session</h3>
+ <button class="item danger" id="logoutBtn">
+  <span class="symbol">↪</span>
+  <span class="label"><strong>Se déconnecter</strong>
+  <p>Fermer votre session sur cet appareil</p></span>
+  <span class="arrow">›</span>
+ </button>
+</section>
+
+<div class="footer">
+ GENESIX © 2026<br>
+ Créé par <strong>Jason Aloma 🇨🇩</strong><br>
+ Kinshasa · RDC
+</div>
+</div>
+
+<nav class="bottom-nav">
+ <a class="nav-item" href="discussions.html"><b>💬</b>Messages</a>
+ <a class="nav-item" href="statut.html"><b>◉</b>Statuts</a>
+ <a class="nav-item" href="appels.html"><b>☎</b>Appels</a>
+ <a class="nav-item" href="contacts.html"><b>♧</b>Contacts</a>
+ <a class="nav-item active" href="parametres.html"><b>⚙</b>Paramètres</a>
+</nav>
+
+<div class="modal" id="themeModal">
+ <div class="panel">
+  <h3>Choisir un thème</h3>
+  <p>Personnalisez les couleurs de votre application.</p>
+  <div class="theme-options">
+   <button onclick="setTheme('dark')">🌌<br>Bleu nuit</button>
+   <button onclick="setTheme('white')">☀️<br>Blanc</button>
+   <button onclick="setTheme('black')">🌑<br>Noir</button>
+  </div>
+  <button class="close" onclick="closeModal('themeModal')">Fermer</button>
+ </div>
+</div>
+
+<div class="modal" id="languageModal">
+ <div class="panel">
+  <h3>Langue de GENESIX</h3>
+  <p>Votre choix sera enregistré sur cet appareil. La traduction complète nécessite les fichiers de langue de l'application.</p>
+  <div class="field">
+   <select id="languageSelect">
+    <option value="fr">Français</option>
+    <option value="en">English</option>
+    <option value="ln">Lingala</option>
+    <option value="sw">Kiswahili</option>
+    <option value="pt">Português</option>
+   </select>
+  </div>
+  <button class="primary-btn" onclick="saveLanguage()">Enregistrer</button>
+  <button class="close" onclick="closeModal('languageModal')">Fermer</button>
+ </div>
+</div>
+
+<div class="modal" id="fontModal">
+ <div class="panel">
+  <h3>Taille du texte</h3>
+  <p>Choisissez la taille de texte de l'application.</p>
+  <div class="field">
+   <select id="fontSelect">
+    <option value="13px">Petit</option>
+    <option value="15px">Normal</option>
+    <option value="17px">Grand</option>
+    <option value="19px">Très grand</option>
+   </select>
+  </div>
+  <button class="primary-btn" onclick="saveFont()">Appliquer</button>
+  <button class="close" onclick="closeModal('fontModal')">Fermer</button>
+ </div>
+</div>
+
+<div class="modal" id="supportModal">
+ <div class="panel">
+  <h3>Contacter le support GENESIX</h3>
+  <p>Expliquez-nous votre problème ou envoyez votre demande à notre équipe.</p>
+  <div class="notice">Votre message sera associé à votre compte GENESIX. Ne partagez jamais votre mot de passe ni vos codes de vérification.</div>
+  <form id="supportForm">
+   <div class="field">
+    <label for="supportSubject">Sujet</label>
+    <select id="supportSubject" required>
+     <option value="">Choisir un sujet</option>
+     <option>Problème de compte</option>
+     <option>Problème de connexion</option>
+     <option>Problème de messages</option>
+     <option>Problème de statut</option>
+     <option>Suggestion d'amélioration</option>
+     <option>Autre demande</option>
+    </select>
+   </div>
+   <div class="field">
+    <label for="supportMessage">Votre message</label>
+    <textarea id="supportMessage" placeholder="Écrivez votre message ici..." required minlength="5"></textarea>
+   </div>
+   <button class="primary-btn" id="sendSupport" type="submit">Envoyer au support</button>
+  </form>
+  <button class="close" onclick="closeModal('supportModal')">Fermer</button>
+ </div>
+</div>
+
+<script>
+function go(page){
+ location.href=page;
+}
+
+function setTheme(t){
+ document.body.classList.remove("white","black");
+ if(t==="white")document.body.classList.add("white");
+ if(t==="black")document.body.classList.add("black");
+ localStorage.setItem("genesix_theme",t);
+ closeModal("themeModal");
+}
+function openThemes(){document.getElementById("themeModal").classList.add("show")}
+function openLanguage(){document.getElementById("languageModal").classList.add("show")}
+function openFont(){document.getElementById("fontModal").classList.add("show")}
+function openSupport(){document.getElementById("supportModal").classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+
+document.querySelectorAll(".modal").forEach(modal=>{
+ modal.addEventListener("click",e=>{
+  if(e.target===modal)modal.classList.remove("show");
+ });
+});
+
+function toggleSetting(id){
+ const el=document.getElementById(id);
+ const on=!el.classList.contains("on");
+ el.classList.toggle("on",on);
+ localStorage.setItem("genesix_setting_"+id,on?"true":"false");
+}
+
+function loadSettings(){
+ ["aiSuggestions","aiWriting","notifications","messageSounds","vibration","autoDownload"].forEach(id=>{
+  const on=localStorage.getItem("genesix_setting_"+id);
+  document.getElementById(id).classList.toggle("on",on==="true");
+ });
+}
+
+function saveLanguage(){
+ localStorage.setItem("genesix_language",document.getElementById("languageSelect").value);
+ alert("Langue enregistrée. Les traductions seront appliquées lorsque les fichiers de langue seront disponibles.");
+ closeModal("languageModal");
+}
+function saveFont(){
+ const size=document.getElementById("fontSelect").value;
+ localStorage.setItem("genesix_font_size",size);
+ document.documentElement.style.fontSize=size;
+ closeModal("fontModal");
+}
+function clearSearchHistory(){
+ if(!confirm("Effacer l'historique de recherche enregistré sur cet appareil ?"))return;
+ localStorage.removeItem("genesix_search_history");
+ alert("Historique local effacé.");
+}
+
+(function(){
+ const t=localStorage.getItem("genesix_theme")||"dark";
+ if(t==="white")document.body.classList.add("white");
+ if(t==="black")document.body.classList.add("black");
+ loadSettings();
+
+ const lang=localStorage.getItem("genesix_language");
+ if(lang)document.getElementById("languageSelect").value=lang;
+
+ const font=localStorage.getItem("genesix_font_size");
+ if(font){
+  document.documentElement.style.fontSize=font;
+  document.getElementById("fontSelect").value=font;
+ }
+})();
+</script>
+
+<script type="module">
+import {
+ auth,db,ref,get,onAuthStateChanged,signOut,push,set
+} from "./assets/js/firebase.js";
+
+const $=id=>document.getElementById(id);
+let currentUser=null;
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.replace("login.html");
+  return;
+ }
+ currentUser=user;
+ $("accountEmail").textContent=user.email||user.phoneNumber||"Compte GENESIX";
+
+ try{
+  const snap=await get(ref(db,"users/"+user.uid));
+  const p=snap.exists()?snap.val():{};
+  $("accountName").textContent=
+   p.displayName||[p.prenom,p.nom].filter(Boolean).join(" ")||"Mon compte";
+
+  $("accountPhoto").src=p.photoURL||p.photo||
+   "https://ui-avatars.com/api/?name=G&background=087bff&color=fff";
+ }catch(e){
+  console.error("Erreur profil:",e);
+ }
+});
+
+$("supportForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ if(!currentUser){
+  alert("Vous devez être connecté pour envoyer un message.");
+  return;
+ }
+
+ const subject=$("supportSubject").value;
+ const message=$("supportMessage").value.trim();
+
+ if(!subject||message.length<5){
+  alert("Veuillez choisir un sujet et écrire un message.");
+  return;
+ }
+
+ const button=$("sendSupport");
+ button.disabled=true;
+ button.textContent="Envoi en cours...";
+
+ try{
+  const messageRef=push(ref(db,"supportMessages/"+currentUser.uid));
+
+  await set(messageRef,{
+   uid:currentUser.uid,
+   email:currentUser.email||"",
+   subject,
+   message,
+   status:"nouveau",
+   createdAt:Date.now()
+  });
+
+  $("supportMessage").value="";
+  $("supportSubject").value="";
+  closeModal("supportModal");
+  alert("Votre message a été envoyé au support GENESIX.");
+ }catch(error){
+  console.error(error);
+  alert("Impossible d'envoyer le message. Vérifiez votre connexion et les règles Firebase.");
+ }finally{
+  button.disabled=false;
+  button.textContent="Envoyer au support";
+ }
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+ if(!confirm("Voulez-vous vraiment vous déconnecter de GENESIX ?"))return;
+ try{
+  await signOut(auth);
+  location.replace("login.html");
+ }catch(e){
+  alert("Erreur de déconnexion : "+e.message);
+ }
+});
+</script>
+
+</body>
+</html>

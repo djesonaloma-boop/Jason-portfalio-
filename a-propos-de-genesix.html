@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>À propos de GENESIX</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#050914;
+ color:#edf7ff;
+ font-family:Arial,sans-serif;
+}
+header{
+ height:65px;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:0 16px;
+ background:#091426;
+ border-bottom:1px solid #193651;
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+.back{
+ text-decoration:none;
+ color:#00d4ff;
+ font-size:27px;
+}
+.logo{font-size:19px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#00d4ff}
+main{max-width:700px;margin:auto;padding:17px 14px 45px}
+.hero{
+ position:relative;
+ overflow:hidden;
+ text-align:center;
+ padding:35px 18px;
+ border-radius:22px;
+ background:linear-gradient(145deg,#102d50,#071323 75%);
+ border:1px solid #1c4568;
+}
+.hero:before{
+ content:"";
+ position:absolute;
+ width:200px;height:200px;
+ background:#00bfff20;
+ filter:blur(55px);
+ border-radius:50%;
+ top:-90px;left:calc(50% - 100px);
+}
+.brand-icon{
+ position:relative;
+ width:100px;height:100px;
+ margin:auto;
+ display:grid;
+ place-items:center;
+ border-radius:30px;
+ background:linear-gradient(135deg,#0077ff,#00d4ff);
+ box-shadow:0 0 45px #00cfff45;
+ font-size:40px;
+ font-weight:bold;
+ color:white;
+}
+h1{font-size:28px;margin:19px 0 8px}
+.hero p{font-size:13px;color:#a8c1d9;line-height:1.7}
+.version{
+ display:inline-block;
+ margin-top:10px;
+ padding:7px 13px;
+ border:1px solid #24577a;
+ border-radius:30px;
+ color:#00d4ff;
+ font-size:11px;
+}
+.section-title{font-size:18px;margin:27px 2px 13px}
+.card{
+ background:#0c1b2d;
+ border:1px solid #1d3b57;
+ border-radius:17px;
+ padding:17px;
+ margin:13px 0;
+}
+.card h3{font-size:15px;margin:0 0 10px}
+.card p{
+ color:#96aec5;
+ font-size:13px;
+ line-height:1.8;
+ margin:8px 0;
+}
+.feature{
+ display:flex;
+ align-items:flex-start;
+ gap:13px;
+ padding:13px 0;
+ border-bottom:1px solid #1b354d;
+}
+.feature:last-child{border:0}
+.feature-icon{font-size:25px}
+.feature strong{font-size:13px}
+.feature small{
+ display:block;
+ color:#8da7bf;
+ font-size:11px;
+ line-height:1.6;
+ margin-top:5px;
+}
+.creator{
+ text-align:center;
+ background:linear-gradient(145deg,#142c43,#0a1728);
+ border:1px solid #31516b;
+ border-radius:18px;
+ padding:22px 15px;
+}
+.flag{font-size:32px}
+.creator h2{font-size:20px;margin:12px 0 5px}
+.creator p{font-size:12px;color:#9bb2c8;line-height:1.7}
+.creator-name{color:#00d4ff;font-weight:bold}
+.values{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.value{
+ background:#102238;
+ border:1px solid #25435f;
+ border-radius:13px;
+ padding:14px;
+}
+.value span{font-size:23px}
+.value strong{display:block;font-size:12px;margin-top:8px}
+.value small{display:block;font-size:10px;color:#8da7bf;margin-top:5px}
+.info-row{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:12px 0;
+ border-bottom:1px solid #1c354d;
+ font-size:12px;
+}
+.info-row:last-child{border:0}
+.info-row span{color:#8da7bf}
+.info-row strong{text-align:right}
+footer{
+ text-align:center;
+ color:#7089a2;
+ font-size:11px;
+ line-height:1.8;
+ padding:25px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="back" href="parametres.html">‹</a>
+<div class="logo">GENE<span>SIX</span></div>
+</header>
+
+<main>
+
+<section class="hero">
+<div class="brand-icon">G</div>
+<h1>GENESIX</h1>
+<p>
+Connecter les personnes, rapprocher les communautés
+et simplifier la communication.
+</p>
+<div class="version">APPLICATION DE COMMUNICATION</div>
+</section>
+
+<h2 class="section-title">Notre histoire</h2>
+
+<div class="card">
+<h3>🌍 Bienvenue dans GENESIX</h3>
+<p>
+GENESIX est un projet d'application de communication imaginé
+pour permettre aux utilisateurs de discuter, partager leurs
+moments et rester connectés avec leurs proches.
+</p>
+<p>
+Notre ambition est de proposer une expérience moderne,
+accessible et agréable, avec une identité technologique
+conçue en République démocratique du Congo.
+</p>
+</div>
+
+<h2 class="section-title">Nos fonctionnalités</h2>
+
+<div class="card">
+<div class="feature">
+<div class="feature-icon">💬</div>
+<div>
+<strong>Discussions privées</strong>
+<small>Échanger des messages et communiquer avec ses contacts.</small>
+</div>
+</div>
+
+<div class="feature">
+<div class="feature-icon">⭕</div>
+<div>
+<strong>Statuts</strong>
+<small>Partager des photos, vidéos et moments avec ses contacts.</small>
+</div>
+</div>
+
+<div class="feature">
+<div class="feature-icon">📞</div>
+<div>
+<strong>Appels</strong>
+<small>Une interface dédiée aux appels vocaux et vidéo, selon les services activés.</small>
+</div>
+</div>
+
+<div class="feature">
+<div class="feature-icon">👥</div>
+<div>
+<strong>Contacts et communautés</strong>
+<small>Retrouver des utilisateurs et échanger dans des groupes.</small>
+</div>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🔔</div>
+<div>
+<strong>Notifications</strong>
+<small>Suivre les alertes, les activités et les informations importantes.</small>
+</div>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🔐</div>
+<div>
+<strong>Confidentialité et sécurité</strong>
+<small>Des paramètres pour mieux gérer son compte et ses informations personnelles.</small>
+</div>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🤖</div>
+<div>
+<strong>Assistant GENESIX</strong>
+<small>Une interface dédiée à l'assistance intelligente, sous réserve de connexion à un service IA.</small>
+</div>
+</div>
+</div>
+
+<h2 class="section-title">Nos valeurs</h2>
+
+<div class="values">
+<div class="value">
+<span>🌍</span>
+<strong>Connexion</strong>
+<small>Rapprocher les personnes.</small>
+</div>
+<div class="value">
+<span>💡</span>
+<strong>Innovation</strong>
+<small>Imaginer de nouvelles expériences.</small>
+</div>
+<div class="value">
+<span>🔒</span>
+<strong>Respect</strong>
+<small>Protéger la vie privée.</small>
+</div>
+<div class="value">
+<span>🚀</span>
+<strong>Ambition</strong>
+<small>Construire une technologie moderne.</small>
+</div>
+</div>
+
+<h2 class="section-title">Le créateur</h2>
+
+<div class="creator">
+<div class="flag">🇨🇩</div>
+<h2>Jason Aloma</h2>
+<p>
+<span class="creator-name">Créé par Jason Aloma, un développeur congolais 🇨🇩</span>
+<br>
+Un projet porté depuis Kinshasa, en République démocratique du Congo.
+</p>
+<p>
+GENESIX représente une ambition : participer à la création
+de solutions numériques modernes conçues en Afrique.
+</p>
+</div>
+
+<h2 class="section-title">Informations sur l'application</h2>
+
+<div class="card">
+<div class="info-row">
+<span>Nom</span>
+<strong>GENESIX</strong>
+</div>
+<div class="info-row">
+<span>Catégorie</span>
+<strong>Communication</strong>
+</div>
+<div class="info-row">
+<span>Créateur</span>
+<strong>Jason Aloma 🇨🇩</strong>
+</div>
+<div class="info-row">
+<span>Ville d'origine du projet</span>
+<strong>Kinshasa</strong>
+</div>
+<div class="info-row">
+<span>Pays</span>
+<strong>RDC 🇨🇩</strong>
+</div>
+<div class="info-row">
+<span>Année</span>
+<strong>2026</strong>
+</div>
+</div>
+
+<div class="card">
+<h3>❤️ Merci de faire partie de GENESIX</h3>
+<p>
+Chaque utilisateur contribue à faire grandir cette communauté.
+Merci de nous accompagner dans cette aventure numérique.
+</p>
+</div>
+
+<footer>
+GENESIX © 2026<br>
+Créé par Jason Aloma 🇨🇩<br>
+Kinshasa · République démocratique du Congo
+</footer>
+
+</main>
+</body>
+</html>

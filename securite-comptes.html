@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Sécurité du compte</title>
+<style>
+:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--border:rgba(0,207,255,.15)}
+body.white{--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef}
+body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{padding:16px;background:var(--surface);display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border)}
+.back{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:22px}
+h1{font-size:18px}header small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+main{max-width:650px;margin:auto;padding:20px 15px}
+.hero{padding:22px;background:linear-gradient(135deg,#08294a,#101e34);border:1px solid var(--border);border-radius:17px;margin-bottom:20px}
+.hero span{font-size:32px}.hero h2{font-size:17px;margin-top:10px}.hero p{font-size:11px;color:#c4d5e9;line-height:1.6;margin-top:7px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
+.card strong{font-size:13px}.card p{font-size:11px;color:var(--muted);line-height:1.6;margin-top:7px}
+.btn{width:100%;padding:14px;border:0;border-radius:11px;background:linear-gradient(135deg,#0077ff,#00cfff);color:white;font-weight:bold;margin-top:14px}
+.secondary{width:100%;padding:14px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text);margin-top:10px}
+#message{font-size:12px;color:var(--muted);text-align:center;margin-top:13px}
+</style>
+</head>
+<body>
+<header>
+<button class="back" onclick="location.href='parametres.html'">‹</button>
+<div><h1>Sécurité du compte</h1><small>PROTECTION GENESIX</small></div>
+</header>
+<main>
+<div class="hero">
+<span>🛡️</span>
+<h2>Protège ton compte GENESIX</h2>
+<p>Consulte les informations de sécurité et utilise les outils disponibles pour protéger ton accès.</p>
+</div>
+
+<div class="card">
+<strong>📧 Adresse e-mail</strong>
+<p id="email">Chargement...</p>
+<p id="verification"></p>
+</div>
+
+<div class="card">
+<strong>🔑 Mot de passe</strong>
+<p>Tu peux demander un lien sécurisé de réinitialisation du mot de passe envoyé à ton adresse e-mail.</p>
+<button class="btn" id="reset">Réinitialiser mon mot de passe</button>
+</div>
+
+<div class="card">
+<strong>🔐 Conseils de sécurité</strong>
+<p>• Utilise un mot de passe unique et difficile à deviner.</p>
+<p>• Ne partage jamais tes codes de connexion.</p>
+<p>• Déconnecte-toi des appareils que tu ne reconnais pas.</p>
+<p>• Ne communique jamais ton mot de passe au support.</p>
+</div>
+
+<button class="secondary" onclick="location.href='appareils-connectes.html'">📱 Voir mes appareils connectés</button>
+<div id="message"></div>
+</main>
+
+<script type="module">
+import {auth,onAuthStateChanged,sendPasswordResetEmail,sendEmailVerification} from "./assets/js/firebase.js";
+const message=document.getElementById("message");
+const theme=localStorage.getItem("genesix_theme")||"dark";
+if(theme==="white")document.body.classList.add("white");
+if(theme==="black")document.body.classList.add("black");
+let currentUser=null;
+
+onAuthStateChanged(auth,user=>{
+ if(!user){location.replace("login.html");return}
+ currentUser=user;
+ document.getElementById("email").textContent=user.email||"Aucune adresse e-mail associée";
+ document.getElementById("verification").textContent=
+ user.emailVerified?"Adresse e-mail vérifiée.":"Adresse e-mail non vérifiée.";
+});
+
+document.getElementById("reset").addEventListener("click",async()=>{
+ if(!currentUser||!currentUser.email){
+  message.textContent="Aucune adresse e-mail disponible pour cette opération.";
+  return;
+ }
+ try{
+  await sendPasswordResetEmail(auth,currentUser.email);
+  message.textContent="Un lien de réinitialisation a été envoyé à ton adresse e-mail.";
+ }catch(e){
+  console.error(e);
+  message.textContent="Impossible d'envoyer le lien. Vérifie ton adresse et réessaie.";
+ }
+});
+</script>
+</body>
+</html>

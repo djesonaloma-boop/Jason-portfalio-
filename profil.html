@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Mon profil</title>
+
+<style>
+:root{
+--bg:#050914;--surface:#0b1425;--surface2:#101e34;
+--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;
+--border:rgba(0,207,255,.15)
+}
+body.white{--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef}
+body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+.app{max-width:650px;margin:auto;padding-bottom:100px}
+
+header{
+height:75px;background:var(--surface);border-bottom:1px solid var(--border);
+display:flex;align-items:center;justify-content:space-between;
+padding:0 14px;position:sticky;top:0;z-index:10
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+width:43px;height:43px;border-radius:14px;
+background:linear-gradient(135deg,#006dff,#00d4ff);
+display:grid;place-items:center;color:white;font-size:25px;font-weight:bold
+}
+h1{font-size:20px;letter-spacing:1px}
+h1 span{color:var(--primary)}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.3px;margin-top:4px}
+.header-actions{display:flex;gap:8px}
+.icon-btn{
+height:42px;width:42px;border:1px solid var(--border);
+background:var(--surface2);color:var(--text);border-radius:13px;
+font-size:19px;position:relative
+}
+.dot{
+position:absolute;right:7px;top:6px;width:8px;height:8px;
+border-radius:50%;background:#ff4d6d;border:1px solid var(--surface)
+}
+
+.cover{
+height:165px;
+background:linear-gradient(120deg,#002b76,#006dff,#00cfff);
+position:relative;overflow:hidden
+}
+.cover:before{
+content:"";position:absolute;width:250px;height:250px;
+border:1px solid #ffffff30;border-radius:50%;
+right:-65px;top:-115px;box-shadow:0 0 0 30px #ffffff0d,0 0 0 65px #ffffff08
+}
+.cover:after{
+content:"GENESIX";position:absolute;left:20px;bottom:18px;
+font-size:29px;font-weight:bold;letter-spacing:5px;color:#ffffff30
+}
+
+.profile-card{
+position:relative;margin:-53px 15px 16px;padding:16px;
+background:var(--surface);border:1px solid var(--border);
+border-radius:20px;text-align:center
+}
+.avatar{
+width:110px;height:110px;border-radius:50%;object-fit:cover;
+border:5px solid var(--surface);margin-top:-68px;
+background:var(--surface2)
+}
+.name{font-size:23px;margin-top:12px}
+.member{font-size:10px;color:var(--primary);margin-top:7px}
+.bio{font-size:13px;color:var(--muted);line-height:1.6;margin:13px auto}
+.location{font-size:11px;color:var(--muted)}
+.profile-actions{display:flex;gap:9px;margin-top:17px}
+.action-btn{
+flex:1;padding:11px 5px;border:1px solid var(--border);
+border-radius:11px;background:var(--surface2);color:var(--text);
+font-size:11px
+}
+.action-btn span{display:block;font-size:19px;margin-bottom:5px}
+.action-btn.highlight{
+background:linear-gradient(120deg,#006dff,#00cfff);
+color:white;border:0;font-weight:bold
+}
+
+.section{
+margin:15px;background:var(--surface);
+border:1px solid var(--border);border-radius:17px;padding:16px
+}
+.section-title{
+display:flex;justify-content:space-between;align-items:center;
+margin-bottom:14px
+}
+.section-title h3{font-size:14px}
+.section-title span{font-size:10px;color:var(--primary)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info{
+background:var(--surface2);border:1px solid var(--border);
+border-radius:12px;padding:12px;min-width:0
+}
+.info .emoji{font-size:19px;margin-bottom:8px}
+.info label{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.info strong{font-size:12px;overflow-wrap:anywhere}
+
+.feature{
+display:flex;align-items:center;gap:12px;padding:13px 0;
+border-bottom:1px solid var(--border);text-decoration:none;color:var(--text)
+}
+.feature:last-child{border-bottom:0}
+.feature-icon{
+width:42px;height:42px;flex-shrink:0;border-radius:13px;
+background:var(--surface2);display:grid;place-items:center;font-size:20px
+}
+.feature-content{flex:1;min-width:0}
+.feature-content strong{font-size:12px;display:block}
+.feature-content small{font-size:10px;color:var(--muted);display:block;margin-top:5px;line-height:1.5}
+.arrow{color:var(--muted);font-size:18px}
+
+.boost{
+background:linear-gradient(120deg,#17245b,#075bb3,#00a6c9);
+border:0;color:white
+}
+.boost h3{font-size:16px;margin-bottom:7px}
+.boost p{font-size:11px;line-height:1.6;color:#e1f7ff}
+.boost button{
+margin-top:13px;padding:11px 15px;background:white;color:#0063b7;
+border:0;border-radius:10px;font-weight:bold;font-size:11px
+}
+
+.footer{text-align:center;padding:20px;color:var(--muted);font-size:10px;line-height:1.8}
+.footer strong{color:var(--primary)}
+
+.bottom-nav{
+position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+width:100%;max-width:650px;min-height:76px;background:var(--surface);
+border-top:1px solid var(--border);display:flex;justify-content:space-around;
+align-items:center;z-index:10;padding:10px 3px calc(10px + env(safe-area-inset-bottom))
+}
+.nav-item{
+flex:1;text-align:center;text-decoration:none;color:var(--muted);
+font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px
+}
+.nav-item b{font-size:21px}
+.nav-item.active{color:var(--primary)}
+
+@media(max-width:370px){
+.info-grid{grid-template-columns:1fr}
+.name{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+ <div class="brand">
+  <div class="logo">G</div>
+  <div>
+   <h1>GENE<span>SIX</span></h1>
+   <small>MON ESPACE PERSONNEL</small>
+  </div>
+ </div>
+
+ <div class="header-actions">
+  <button class="icon-btn" onclick="location.href='boostage-statut.html'" title="Booster mes statuts">🚀</button>
+  <button class="icon-btn" onclick="location.href='notifications.html'" title="Notifications">
+   🔔<span class="dot" id="notificationDot"></span>
+  </button>
+  <button class="icon-btn" onclick="location.href='parametres-profil.html'" title="Paramètres">⚙</button>
+ </div>
+</header>
+
+<div class="cover"></div>
+
+<section class="profile-card">
+ <img id="photoPreview" class="avatar"
+ src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff"
+ alt="Photo de profil">
+
+ <h2 class="name" id="profileName">Mon profil</h2>
+ <p class="member">✦ MEMBRE GENESIX</p>
+
+ <p class="bio" id="profileBio">Bienvenue sur mon espace personnel GENESIX.</p>
+ <p class="location">📍 <span id="profileCity">Ville non renseignée</span></p>
+
+ <div class="profile-actions">
+  <button class="action-btn" onclick="location.href='parametres-profil.html'">
+   <span>✏️</span>Modifier
+  </button>
+  <button class="action-btn highlight" onclick="location.href='boostage-statut.html'">
+   <span>🚀</span>Booster statut
+  </button>
+  <button class="action-btn" onclick="location.href='notifications.html'">
+   <span>🔔</span>Notifications
+  </button>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-title">
+  <h3>👤 À propos de moi</h3>
+  <span>MES INFORMATIONS</span>
+ </div>
+ <div class="info-grid">
+  <div class="info"><div class="emoji">🎂</div><label>Anniversaire</label><strong id="birthday">Non renseigné</strong></div>
+  <div class="info"><div class="emoji">🌍</div><label>Pays</label><strong id="country">Non renseigné</strong></div>
+  <div class="info"><div class="emoji">🏙️</div><label>Ville</label><strong id="city">Non renseignée</strong></div>
+  <div class="info"><div class="emoji">👤</div><label>Sexe</label><strong id="sex">Non renseigné</strong></div>
+  <div class="info"><div class="emoji">💼</div><label>Profession</label><strong id="job">Non renseignée</strong></div>
+  <div class="info"><div class="emoji">🎓</div><label>Études</label><strong id="education">Non renseignées</strong></div>
+  <div class="info"><div class="emoji">❤️</div><label>Situation</label><strong id="relationship">Non renseignée</strong></div>
+  <div class="info"><div class="emoji">🗣️</div><label>Langues</label><strong id="languages">Non renseignées</strong></div>
+  <div class="info"><div class="emoji">🎨</div><label>Centres d'intérêt</label><strong id="interests">Non renseignés</strong></div>
+  <div class="info"><div class="emoji">📅</div><label>Membre depuis</label><strong id="joined">Membre GENESIX</strong></div>
+ </div>
+</section>
+
+<section class="section boost">
+ <h3>🚀 Boostage de statut GENESIX</h3>
+ <p>Donne plus de visibilité à tes statuts et découvre les possibilités de promotion sur GENESIX.</p>
+ <button onclick="location.href='boostage-statut.html'">Découvrir le boostage →</button>
+</section>
+
+<section class="section">
+ <div class="section-title">
+  <h3>✨ Mon espace personnel</h3>
+  <span>RACCOURCIS</span>
+ </div>
+
+ <a class="feature" href="notifications.html">
+  <div class="feature-icon">🔔</div>
+  <div class="feature-content"><strong>Mes notifications</strong><small>Anniversaires, nouveaux messages et informations importantes.</small></div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="feature" href="statut.html">
+  <div class="feature-icon">◉</div>
+  <div class="feature-content"><strong>Mes statuts</strong><small>Publier et consulter les statuts de tes contacts.</small></div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="feature" href="favoris.html">
+  <div class="feature-icon">⭐</div>
+  <div class="feature-content"><strong>Mes favoris</strong><small>Retrouver tes contenus et contacts favoris.</small></div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="feature" href="contacts.html">
+  <div class="feature-icon">👥</div>
+  <div class="feature-content"><strong>Mes contacts</strong><small>Retrouver les personnes sur GENESIX.</small></div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="feature" href="securites.html">
+  <div class="feature-icon">🛡️</div>
+  <div class="feature-content"><strong>Sécurité et confidentialité</strong><small>Protéger mon compte et mes informations personnelles.</small></div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="feature" href="parametres-profil.html">
+  <div class="feature-icon">⚙️</div>
+  <div class="feature-content"><strong>Paramètres de mon profil</strong><small>Modifier mes informations et gérer ma visibilité.</small></div>
+  <span class="arrow">›</span>
+ </a>
+</section>
+
+<div class="footer">
+ <strong>GENESIX</strong> · CONNECTÉS SANS LIMITES<br>
+ Créé par Jason Aloma 🇨🇩<br>
+ Kinshasa · RDC
+</div>
+
+</div>
+
+<nav class="bottom-nav">
+ <a class="nav-item" href="discussions.html"><b>💬</b>Messages</a>
+ <a class="nav-item" href="statut.html"><b>◉</b>Statuts</a>
+ <a class="nav-item" href="appels.html"><b>☎</b>Appels</a>
+ <a class="nav-item" href="contacts.html"><b>♧</b>Contacts</a>
+ <a class="nav-item active" href="profil.html"><b>◎</b>Profil</a>
+</nav>
+
+<script>
+const theme=localStorage.getItem("genesix_theme")||"dark";
+if(["white","black"].includes(theme))document.body.classList.add(theme);
+</script>
+
+<script type="module">
+import {auth,db,ref,get,onAuthStateChanged} from "./assets/js/firebase.js";
+
+const $=id=>document.getElementById(id);
+
+function put(id,value){
+ $(id).textContent=value||"Non renseigné";
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.replace("login.html");return}
+ try{
+  const snap=await get(ref(db,"users/"+user.uid));
+  const p=snap.exists()?snap.val():{};
+
+  const fullName=p.displayName||
+   [p.prenom,p.nom].filter(Boolean).join(" ")||
+   "Utilisateur GENESIX";
+
+  $("profileName").textContent=fullName;
+  $("profileBio").textContent=p.bio||"Bienvenue sur mon espace personnel GENESIX.";
+  $("profileCity").textContent=p.ville||"Ville non renseignée";
+
+  $("photoPreview").src=p.photoURL||p.photo||
+   "https://ui-avatars.com/api/?name=G&background=087bff&color=fff";
+
+  put("birthday",p.dateNaissance||p.naissance);
+  put("country",p.pays);
+  put("city",p.ville);
+  put("sex",p.sexe);
+  put("job",p.profession);
+  put("education",p.etudes);
+  put("relationship",p.situation);
+  put("languages",p.langues);
+  put("interests",p.centresInteret);
+
+  $("joined").textContent=p.createdAt?
+   new Date(p.createdAt).toLocaleDateString("fr-FR"):
+   "Membre GENESIX";
+
+  // Le point rouge est un indicateur visuel provisoire.
+  // Il sera relié au vrai système de notifications.
+ }catch(e){
+  console.error("Chargement du profil :",e);
+ }
+});
+</script>
+</body>
+</html>

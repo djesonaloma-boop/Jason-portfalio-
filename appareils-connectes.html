@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Appareils connectés</title>
+<style>
+:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--border:rgba(0,207,255,.15)}
+body.white{--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef}
+body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{padding:16px;background:var(--surface);display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border)}
+.back{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:22px}
+h1{font-size:18px}header small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+main{max-width:650px;margin:auto;padding:20px 15px}
+.info{padding:16px;border-radius:15px;background:var(--surface);border:1px solid var(--border);font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:18px}
+.device{display:flex;gap:13px;align-items:center;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:15px;margin-bottom:11px}
+.icon{width:45px;height:45px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;font-size:22px}
+.details{flex:1;min-width:0}.details strong{font-size:13px}.details p{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5}
+.badge{font-size:9px;color:#00d4a0;margin-top:7px;display:inline-block}
+.empty{text-align:center;padding:35px 12px;color:var(--muted);font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+<button class="back" onclick="location.href='parametres.html'">‹</button>
+<div><h1>Appareils connectés</h1><small>SESSIONS DE TON COMPTE</small></div>
+</header>
+<main>
+<div class="info">
+📱 Ici sont affichés les appareils dont les informations de session ont été enregistrées dans ta base de données GENESIX. Cette liste ne détecte pas automatiquement tous les appareils connectés à Firebase Authentication.
+</div>
+<div id="devices"><div class="empty">Chargement des appareils...</div></div>
+</main>
+
+<script type="module">
+import {auth,db,ref,onValue,onAuthStateChanged} from "./assets/js/firebase.js";
+const container=document.getElementById("devices");
+const theme=localStorage.getItem("genesix_theme")||"dark";
+if(theme==="white")document.body.classList.add("white");
+if(theme==="black")document.body.classList.add("black");
+
+function display(data){
+ container.innerHTML="";
+ const entries=data?Object.entries(data):[];
+ if(!entries.length){
+  container.innerHTML='<div class="empty">📱<br><br>Aucun appareil enregistré dans ton compte pour le moment.</div>';
+  return;
+ }
+ entries.forEach(([id,item])=>{
+  const card=document.createElement("div");
+  card.className="device";
+  const icon=document.createElement("div");
+  icon.className="icon";
+  icon.textContent=(item.type||"").toLowerCase().includes("ordinateur")?"💻":"📱";
+  const details=document.createElement("div");
+  details.className="details";
+  const title=document.createElement("strong");
+  title.textContent=item.name||item.deviceName||"Appareil GENESIX";
+  const description=document.createElement("p");
+  const date=item.lastActive?new Date(item.lastActive).toLocaleString("fr-FR"):"Date non renseignée";
+  description.textContent=(item.browser||item.type||"Appareil")+" · Dernière activité : "+date;
+  const badge=document.createElement("span");
+  badge.className="badge";
+  badge.textContent=item.current?"● Appareil actuel":"● Appareil enregistré";
+  details.append(title,description,badge);
+  card.append(icon,details);
+  container.append(card);
+ });
+}
+
+onAuthStateChanged(auth,user=>{
+ if(!user){location.replace("login.html");return}
+ onValue(ref(db,"users/"+user.uid+"/devices"),snap=>{
+  display(snap.val());
+ },error=>{
+  container.textContent="Impossible de charger les appareils. Vérifie les règles Firebase.";
+ });
+});
+</script>
+</body>
+</html>

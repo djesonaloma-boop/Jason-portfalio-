@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Paramètres du profil</title>
+
+<style>
+:root{
+--bg:#050914;
+--surface:#0b1425;
+--surface2:#101e34;
+--text:#f4f8ff;
+--muted:#8293ad;
+--primary:#00cfff;
+--border:rgba(0,207,255,.16);
+--danger:#ff536b;
+}
+body.white{
+--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;
+--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef;
+}
+body.black{
+--bg:#000;--surface:#101010;--surface2:#1b1b1b;
+--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+.app{max-width:650px;margin:auto;padding-bottom:45px}
+
+header{
+height:72px;background:var(--surface);
+border-bottom:1px solid var(--border);
+display:flex;align-items:center;gap:13px;
+padding:0 15px;position:sticky;top:0;z-index:10;
+}
+.back{
+height:42px;width:42px;border:1px solid var(--border);
+border-radius:13px;background:var(--surface2);
+color:var(--text);font-size:23px;
+}
+.header-title h1{font-size:17px}
+.header-title p{font-size:9px;color:var(--muted);margin-top:5px;letter-spacing:1px}
+
+.hero{
+margin:16px;padding:19px;border-radius:18px;
+background:linear-gradient(120deg,#003b91,#006dff,#00bce9);
+color:white;position:relative;overflow:hidden;
+}
+.hero h2{font-size:19px;margin-bottom:8px}
+.hero p{font-size:12px;line-height:1.6;color:#e4f7ff}
+.hero-icon{font-size:32px;margin-bottom:10px}
+
+.section{
+margin:15px;background:var(--surface);
+border:1px solid var(--border);
+border-radius:17px;padding:17px;
+}
+.section-title{
+display:flex;align-items:center;justify-content:space-between;
+margin-bottom:8px;
+}
+.section-title h3{font-size:14px}
+.section-title span{font-size:10px;color:var(--primary)}
+.description{
+font-size:11px;color:var(--muted);
+line-height:1.6;margin-bottom:15px;
+}
+.field{margin-bottom:14px}
+.field label{
+display:block;font-size:11px;
+color:var(--muted);margin-bottom:7px;
+}
+.field input,.field textarea,.field select{
+width:100%;padding:13px;
+background:var(--surface2);
+border:1px solid var(--border);
+border-radius:11px;color:var(--text);
+outline:none;font-size:13px;
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+border-color:var(--primary);
+}
+.field textarea{min-height:85px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted)}
+.field select option{background:var(--surface2);color:var(--text)}
+.two-columns{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.photo-preview{
+width:85px;height:85px;border-radius:50%;
+object-fit:cover;border:3px solid var(--primary);
+background:var(--surface2);display:block;margin:0 auto 13px;
+}
+.cover-preview{
+height:100px;border-radius:12px;
+background:linear-gradient(120deg,#003b91,#006dff,#00cfff);
+background-size:cover;background-position:center;
+margin-bottom:12px;
+}
+.setting{
+display:flex;align-items:center;justify-content:space-between;
+gap:12px;padding:13px 0;border-bottom:1px solid var(--border);
+}
+.setting:last-child{border-bottom:0}
+.setting strong{font-size:12px;display:block}
+.setting small{
+font-size:10px;color:var(--muted);
+display:block;margin-top:5px;line-height:1.5;
+}
+.switch{position:relative;width:45px;height:25px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.track{
+position:absolute;inset:0;border-radius:20px;
+background:#536176;transition:.2s;
+}
+.track:before{
+content:"";position:absolute;left:3px;top:3px;
+width:19px;height:19px;border-radius:50%;
+background:white;transition:.2s;
+}
+.switch input:checked+.track{background:#008edb}
+.switch input:checked+.track:before{transform:translateX(20px)}
+
+.primary{
+width:calc(100% - 30px);margin:5px 15px 0;
+padding:15px;border:0;border-radius:12px;
+background:linear-gradient(120deg,#006dff,#00cfff);
+color:white;font-weight:bold;font-size:14px;
+}
+.primary:disabled{opacity:.6;cursor:wait}
+.secondary{
+width:100%;padding:12px;border-radius:11px;
+border:1px solid var(--border);background:var(--surface2);
+color:var(--text);font-size:12px;
+}
+.message{
+text-align:center;padding:13px 20px;
+font-size:12px;color:var(--muted);line-height:1.5;
+}
+.danger{
+color:var(--danger);background:transparent;
+border:1px solid var(--danger);border-radius:10px;
+padding:12px;width:100%;font-size:12px;
+}
+.note{
+padding:12px;border-radius:11px;background:var(--surface2);
+color:var(--muted);font-size:10px;line-height:1.6;
+}
+.footer{text-align:center;color:var(--muted);font-size:10px;padding:20px}
+@media(max-width:380px){.two-columns{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+ <button class="back" onclick="location.href='profil.html'">‹</button>
+ <div class="header-title">
+  <h1>Paramètres du profil</h1>
+  <p>PERSONNALISATION DE MON COMPTE</p>
+ </div>
+</header>
+
+<div class="hero">
+ <div class="hero-icon">⚙️</div>
+ <h2>Personnalise ton profil</h2>
+ <p>Renseigne tes informations personnelles, personnalise tes photos et décide comment les autres membres peuvent te découvrir sur GENESIX.</p>
+</div>
+
+<!-- IDENTITÉ -->
+<section class="section">
+ <div class="section-title">
+  <h3>👤 Mon identité</h3>
+  <span>01</span>
+ </div>
+ <p class="description">Les informations principales de ton compte.</p>
+
+ <div class="two-columns">
+  <div class="field">
+   <label>Prénom</label>
+   <input id="prenom" maxlength="50" placeholder="Ton prénom">
+  </div>
+  <div class="field">
+   <label>Nom</label>
+   <input id="nom" maxlength="50" placeholder="Ton nom">
+  </div>
+ </div>
+
+ <div class="field">
+  <label>Nom d'utilisateur</label>
+  <input id="username" maxlength="30" placeholder="Exemple : jasonaloma">
+ </div>
+
+ <div class="field">
+  <label>Adresse email</label>
+  <input id="email" type="email" disabled>
+ </div>
+
+ <div class="field">
+  <label>Numéro de téléphone</label>
+  <input id="telephone" type="tel" placeholder="+243...">
+ </div>
+</section>
+
+<!-- PHOTOS -->
+<section class="section">
+ <div class="section-title">
+  <h3>📸 Mes photos</h3>
+  <span>02</span>
+ </div>
+ <p class="description">Personnalise l'apparence de ton espace personnel.</p>
+
+ <img id="photoPreview" class="photo-preview"
+ src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff"
+ alt="Photo de profil">
+
+ <div class="field">
+  <label>URL de ma photo de profil</label>
+  <input id="photoURL" type="url" placeholder="https://...">
+ </div>
+
+ <div class="cover-preview" id="coverPreview"></div>
+ <div class="field">
+  <label>URL de ma photo de couverture</label>
+  <input id="coverURL" type="url" placeholder="https://...">
+ </div>
+
+ <div class="note">
+  Utilise une adresse d'image accessible publiquement. Pour envoyer directement une photo depuis ton téléphone et la conserver en ligne, il faudra connecter Firebase Storage.
+ </div>
+</section>
+
+<!-- INFORMATIONS PERSONNELLES -->
+<section class="section">
+ <div class="section-title">
+  <h3>🎂 Informations personnelles</h3>
+  <span>03</span>
+ </div>
+ <p class="description">Complète les informations que tu souhaites ajouter à ton profil.</p>
+
+ <div class="field">
+  <label>Date de naissance</label>
+  <input id="dateNaissance" type="date">
+ </div>
+
+ <div class="field">
+  <label>Sexe</label>
+  <select id="sexe">
+   <option value="">Non renseigné</option>
+   <option value="Homme">Homme</option>
+   <option value="Femme">Femme</option>
+   <option value="Autre">Autre</option>
+   <option value="Je préfère ne pas préciser">Je préfère ne pas préciser</option>
+  </select>
+ </div>
+
+ <div class="two-columns">
+  <div class="field">
+   <label>Pays</label>
+   <input id="pays" placeholder="Exemple : RDC">
+  </div>
+  <div class="field">
+   <label>Ville</label>
+   <input id="ville" placeholder="Exemple : Kinshasa">
+  </div>
+ </div>
+
+ <div class="field">
+  <label>Adresse / quartier (facultatif)</label>
+  <input id="adresse" maxlength="120" placeholder="Ton quartier ou ta commune">
+ </div>
+
+ <div class="field">
+  <label>Profession</label>
+  <input id="profession" maxlength="100" placeholder="Exemple : Développeur web">
+ </div>
+
+ <div class="field">
+  <label>Établissement / lieu de travail</label>
+  <input id="etablissement" maxlength="120" placeholder="École, université ou entreprise">
+ </div>
+
+ <div class="field">
+  <label>Niveau d'études</label>
+  <select id="etudes">
+   <option value="">Non renseigné</option>
+   <option>Primaire</option>
+   <option>Secondaire</option>
+   <option>Université</option>
+   <option>Formation professionnelle</option>
+   <option>Autodidacte</option>
+   <option>Autre</option>
+  </select>
+ </div>
+</section>
+
+<!-- PRÉSENTATION -->
+<section class="section">
+ <div class="section-title">
+  <h3>✨ Ma présentation</h3>
+  <span>04</span>
+ </div>
+ <p class="description">Permets aux autres membres de mieux te connaître.</p>
+
+ <div class="field">
+  <label>À propos de moi</label>
+  <textarea id="bio" maxlength="300" placeholder="Raconte quelque chose sur toi..."></textarea>
+ </div>
+
+ <div class="field">
+  <label>Mes centres d'intérêt</label>
+  <textarea id="centresInteret" maxlength="200" placeholder="Musique, sport, technologie, voyage..."></textarea>
+ </div>
+
+ <div class="field">
+  <label>Mes langues</label>
+  <input id="langues" maxlength="150" placeholder="Français, anglais, swahili...">
+ </div>
+
+ <div class="field">
+  <label>Ma situation personnelle (facultatif)</label>
+  <select id="situation">
+   <option value="">Je ne souhaite pas préciser</option>
+   <option>Célibataire</option>
+   <option>En couple</option>
+   <option>Marié(e)</option>
+   <option>Autre</option>
+  </select>
+ </div>
+
+ <div class="field">
+  <label>Mon site web (facultatif)</label>
+  <input id="siteWeb" type="url" placeholder="https://monsite.com">
+ </div>
+</section>
+
+<!-- VISIBILITÉ -->
+<section class="section">
+ <div class="section-title">
+  <h3>🔐 Confidentialité du profil</h3>
+  <span>05</span>
+ </div>
+ <p class="description">Ces préférences sont enregistrées dans ton compte. Les autres pages devront les respecter pour appliquer réellement la visibilité choisie.</p>
+
+ <div class="setting">
+  <div><strong>Profil visible</strong><small>Autoriser les membres à consulter ton profil.</small></div>
+  <label class="switch"><input type="checkbox" id="profileVisible" checked><span class="track"></span></label>
+ </div>
+
+ <div class="setting">
+  <div><strong>Afficher ma photo</strong><small>Autoriser l'affichage de ma photo.</small></div>
+  <label class="switch"><input type="checkbox" id="showPhoto" checked><span class="track"></span></label>
+ </div>
+
+ <div class="setting">
+  <div><strong>Afficher ma biographie</strong><small>Rendre ma présentation visible.</small></div>
+  <label class="switch"><input type="checkbox" id="showBio" checked><span class="track"></span></label>
+ </div>
+
+ <div class="setting">
+  <div><strong>Afficher ma ville</strong><small>Montrer ma ville sur mon profil.</small></div>
+  <label class="switch"><input type="checkbox" id="showCity" checked><span class="track"></span></label>
+ </div>
+
+ <div class="setting">
+  <div><strong>Afficher ma date de naissance</strong><small>Partager ma date de naissance.</small></div>
+  <label class="switch"><input type="checkbox" id="showBirthday"><span class="track"></span></label>
+ </div>
+
+ <div class="setting">
+  <div><strong>Afficher mon numéro</strong><small>Autoriser l'affichage de mon numéro.</small></div>
+  <label class="switch"><input type="checkbox" id="showPhone"><span class="track"></span></label>
+ </div>
+
+ <div class="setting">
+  <div><strong>Afficher mon email</strong><small>Autoriser l'affichage de mon email.</small></div>
+  <label class="switch"><input type="checkbox" id="showEmail"><span class="track"></span></label>
+ </div>
+</section>
+
+<!-- DÉCOUVERTE -->
+<section class="section">
+ <div class="section-title">
+  <h3>🔎 Découverte et contacts</h3>
+  <span>06</span>
+ </div>
+ <p class="description">Configure la manière dont les membres peuvent te retrouver.</p>
+
+ <div class="setting">
+  <div><strong>Recherche par numéro</strong><small>Permettre aux membres de te retrouver par numéro.</small></div>
+  <label class="switch"><input type="checkbox" id="searchPhone" checked><span class="track"></span></label>
+ </div>
+
+ <div class="setting">
+  <div><strong>Demandes de contact</strong><small>Autoriser les autres à t'envoyer une demande.</small></div>
+  <label class="switch"><input type="checkbox" id="contactRequests" checked><span class="track"></span></label>
+ </div>
+
+ <div class="field">
+  <label>Qui peut voir mon profil ?</label>
+  <select id="audience">
+   <option value="everyone">Tous les membres</option>
+   <option value="contacts">Mes contacts uniquement</option>
+   <option value="nobody">Personne</option>
+  </select>
+ </div>
+</section>
+
+<!-- ANNIVERSAIRES -->
+<section class="section">
+ <div class="section-title">
+  <h3>🎉 Anniversaires et rappels</h3>
+  <span>07</span>
+ </div>
+ <p class="description">Configure tes préférences pour les rappels et les événements personnels.</p>
+
+ <div class="setting">
+  <div><strong>Rappel de mon anniversaire</strong><small>Recevoir un rappel de mon anniversaire.</small></div>
+  <label class="switch"><input type="checkbox" id="birthdayReminder" checked><span class="track"></span></label>
+ </div>
+
+ <div class="setting">
+  <div><strong>Anniversaires de mes contacts</strong><small>Être informé des anniversaires des contacts.</small></div>
+  <label class="switch"><input type="checkbox" id="contactBirthdays" checked><span class="track"></span></label>
+ </div>
+
+ <div class="setting">
+  <div><strong>Informations importantes</strong><small>Recevoir des rappels concernant mon compte.</small></div>
+  <label class="switch"><input type="checkbox" id="importantReminders" checked><span class="track"></span></label>
+ </div>
+</section>
+
+<button class="primary" id="saveBtn">💾 Enregistrer toutes mes modifications</button>
+<p class="message" id="message">Tes informations seront enregistrées dans ton compte GENESIX.</p>
+
+<div class="section">
+ <button class="secondary" onclick="location.href='profil.html'">← Retour à mon profil</button>
+</div>
+
+<div class="footer">GENESIX · Créé par Jason Aloma 🇨🇩<br>Kinshasa · RDC</div>
+
+</div>
+
+<script>
+const theme=localStorage.getItem("genesix_theme")||"dark";
+if(["white","black"].includes(theme))document.body.classList.add(theme);
+
+const photoInput=document.getElementById("photoURL");
+const coverInput=document.getElementById("coverURL");
+
+photoInput.addEventListener("input",()=>{
+ const url=photoInput.value.trim();
+ if(/^https?:\/\//i.test(url)){
+  document.getElementById("photoPreview").src=url;
+ }
+});
+
+coverInput.addEventListener("input",()=>{
+ const url=coverInput.value.trim();
+ if(/^https?:\/\//i.test(url)){
+  document.getElementById("coverPreview").style.backgroundImage=`url("${url}")`;
+ }
+});
+</script>
+
+<script type="module">
+import {
+ auth,db,ref,get,update,onAuthStateChanged
+} from "./assets/js/firebase.js";
+
+const $=id=>document.getElementById(id);
+const message=$("message");
+let currentUser=null;
+let originalProfile={};
+
+const fields=[
+"prenom","nom","username","telephone","photoURL","coverURL",
+"dateNaissance","sexe","pays","ville","adresse","profession",
+"etablissement","etudes","bio","centresInteret","langues",
+"situation","siteWeb"
+];
+
+const switches=[
+"profileVisible","showPhoto","showBio","showCity","showBirthday",
+"showPhone","showEmail","searchPhone","contactRequests",
+"birthdayReminder","contactBirthdays","importantReminders"
+];
+
+function say(text,color){
+ message.textContent=text;
+ message.style.color=color||"var(--muted)";
+}
+
+function render(profile){
+ originalProfile=profile||{};
+
+ fields.forEach(id=>{
+  const value=originalProfile[id];
+  $(id).value=value==null?"":value;
+ });
+
+ $("email").value=currentUser?.email||originalProfile.email||"";
+
+ const photo=originalProfile.photoURL||originalProfile.photo||"";
+ $("photoPreview").src=photo||
+ "https://ui-avatars.com/api/?name=G&background=087bff&color=fff";
+
+ const cover=originalProfile.coverURL||"";
+ $("coverPreview").style.backgroundImage=cover?
+ `url("${cover}")`:
+ "linear-gradient(120deg,#003b91,#006dff,#00cfff)";
+
+ const settings=originalProfile.profileSettings||{};
+
+ switches.forEach(id=>{
+  const defaults=[
+   "profileVisible","showPhoto","showBio","showCity",
+   "searchPhone","contactRequests","birthdayReminder",
+   "contactBirthdays","importantReminders"
+  ];
+  $(id).checked=settings[id]===undefined?
+   defaults.includes(id):
+   settings[id]===true;
+ });
+
+ $("audience").value=settings.audience||"everyone";
+}
+
+function collectProfile(){
+ const data={};
+ fields.forEach(id=>{
+  data[id]=$(id).value.trim();
+ });
+
+ data.username=data.username.replace(/^@/,"");
+ data.displayName=[data.prenom,data.nom].filter(Boolean).join(" ");
+ data.email=currentUser.email||originalProfile.email||"";
+
+ return data;
+}
+
+function collectSettings(){
+ const settings={};
+ switches.forEach(id=>settings[id]=$(id).checked);
+ settings.audience=$("audience").value;
+ return settings;
+}
+
+function validURL(value){
+ return !value||/^https?:\/\/\S+$/i.test(value);
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.replace("login.html");
+  return;
+ }
+
+ currentUser=user;
+
+ try{
+  const snapshot=await get(ref(db,"users/"+user.uid));
+  render(snapshot.exists()?snapshot.val():{
+   email:user.email||"",
+   telephone:user.phoneNumber||""
+  });
+  if(!snapshot.exists())$("telephone").value=user.phoneNumber||"";
+ }catch(error){
+  say("Impossible de charger ton profil : "+error.message,"#ff536b");
+ }
+});
+
+$("saveBtn").addEventListener("click",async()=>{
+ if(!currentUser)return;
+
+ const data=collectProfile();
+
+ if(!data.prenom||!data.nom){
+  say("Veuillez renseigner votre prénom et votre nom.","#ff536b");
+  return;
+ }
+
+ if(data.username&&!/^[a-zA-Z0-9._]{3,30}$/.test(data.username)){
+  say("Le nom d'utilisateur doit contenir 3 à 30 caractères : lettres, chiffres, points ou tirets bas.","#ff536b");
+  return;
+ }
+
+ if(!validURL(data.photoURL)||!validURL(data.coverURL)||!validURL(data.siteWeb)){
+  say("Vérifiez les adresses URL. Elles doivent commencer par https:// ou http://.","#ff536b");
+  return;
+ }
+
+ if(data.dateNaissance){
+  const birth=new Date(data.dateNaissance+"T00:00:00");
+  const today=new Date();
+  if(Number.isNaN(birth.getTime())||birth>today){
+   say("La date de naissance n'est pas valide.","#ff536b");
+   return;
+  }
+ }
+
+ $("saveBtn").disabled=true;
+ $("saveBtn").textContent="Enregistrement en cours...";
+ say("Enregistrement de tes informations...");
+
+ try{
+  const updates={
+   ...data,
+   profileSettings:collectSettings(),
+   updatedAt:Date.now()
+  };
+
+  await update(ref(db,"users/"+currentUser.uid),updates);
+
+  originalProfile={...originalProfile,...updates};
+
+  $("saveBtn").textContent="✓ Modifications enregistrées";
+  say("Ton profil GENESIX a été mis à jour avec succès.","#00cfff");
+ }catch(error){
+  say("Erreur Firebase : "+error.message,"#ff536b");
+  $("saveBtn").textContent="💾 Enregistrer toutes mes modifications";
+ }finally{
+  $("saveBtn").disabled=false;
+ }
+});
+</script>
+</body>
+</html>

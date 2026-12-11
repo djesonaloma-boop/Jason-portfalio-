@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Contacts</title>
+<style>
+:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--border:rgba(0,207,255,.15)}
+body.white{--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef}
+body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+.app{max-width:650px;margin:auto;padding-bottom:95px}
+header{position:sticky;top:0;z-index:5;background:var(--surface);padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#006dff,#00d4ff);display:grid;place-items:center;color:white;font-size:25px;font-weight:bold}
+h1{font-size:21px;letter-spacing:1px}h1 span{color:var(--primary)}small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:4px}
+button{cursor:pointer;font-family:inherit}.icon-btn{width:42px;height:42px;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:13px;font-size:20px}
+.heading{padding:25px 18px 18px}.heading h2{font-size:26px}.heading p{font-size:12px;color:var(--muted);margin-top:7px}
+.search{margin:0 18px 17px;padding:0 14px;height:49px;border:1px solid var(--border);border-radius:14px;background:var(--surface);display:flex;align-items:center;gap:10px}
+.search span{color:var(--primary);font-size:20px}.search input{width:100%;height:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:13px}
+.search input::placeholder{color:var(--muted)}
+.results-title{padding:5px 18px 12px;font-size:13px;display:flex;justify-content:space-between}.results-title span{color:var(--muted);font-size:11px}
+.contact{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--border)}
+.avatar{width:51px;height:51px;border-radius:50%;object-fit:cover;background:var(--surface2)}
+.details{flex:1;min-width:0}.details strong{font-size:14px}.details p{font-size:11px;color:var(--muted);margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.open{border:1px solid var(--border);background:var(--surface2);color:var(--primary);border-radius:11px;padding:10px 12px;font-size:12px}
+.empty{text-align:center;padding:55px 25px;color:var(--muted);font-size:13px;line-height:1.8}
+.empty b{display:block;font-size:38px;margin-bottom:12px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:650px;min-height:76px;background:var(--surface);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;z-index:10;padding:10px 3px calc(10px + env(safe-area-inset-bottom))}
+.nav-item{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}.nav-item b{font-size:21px}.nav-item.active{color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">G</div><div><h1>GENE<span>SIX</span></h1><small>CONNECTÉS SANS LIMITES</small></div></div><button class="icon-btn" onclick="location.href='parametres.html'">⚙</button></header>
+<section class="heading"><h2>Contacts</h2><p>Retrouvez les personnes qui utilisent GENESIX.</p></section>
+<div class="search"><span>⌕</span><input id="search" type="search" placeholder="Nom, prénom ou numéro de téléphone..."></div>
+<div class="results-title"><strong>Membres GENESIX</strong><span id="count">0 membre</span></div>
+<div id="list"><div class="empty">Chargement des membres...</div></div>
+</div>
+<nav class="bottom-nav">
+<a class="nav-item" href="discussions.html"><b>💬</b>Messages</a>
+<a class="nav-item" href="statut.html"><b>◉</b>Statuts</a>
+<a class="nav-item" href="appels.html"><b>☎</b>Appels</a>
+<a class="nav-item active" href="contacts.html"><b>♧</b>Contacts</a>
+<a class="nav-item" href="profil.html"><b>◎</b>Profil</a>
+</nav>
+<script>
+const t=localStorage.getItem("genesix_theme")||"dark";if(t==="white")document.body.classList.add("white");if(t==="black")document.body.classList.add("black");
+</script>
+<script type="module">
+import {auth,db,ref,onValue,onAuthStateChanged} from "./assets/js/firebase.js";
+const list=document.getElementById("list"),search=document.getElementById("search"),count=document.getElementById("count");
+let users=[],myUid=null;
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const rows=users.filter(u=>{
+  const name=[u.prenom,u.nom,u.displayName].filter(Boolean).join(" ").toLowerCase();
+  return name.includes(q)||String(u.telephone||u.phone||"").toLowerCase().includes(q);
+ });
+ count.textContent=rows.length+(rows.length>1?" membres":" membre");
+ list.innerHTML="";
+ if(!rows.length){list.innerHTML='<div class="empty"><b>♧</b>Aucun membre trouvé.</div>';return}
+ rows.forEach(u=>{
+  const name=u.displayName||[u.prenom,u.nom].filter(Boolean).join(" ")||u.nom||"Membre GENESIX";
+  const phone=u.telephone||u.phone||"Numéro non renseigné";
+  const photo=u.photoURL||u.photo||"https://ui-avatars.com/api/?name=G&background=087bff&color=fff";
+  const row=document.createElement("div");row.className="contact";
+  row.innerHTML=`<img class="avatar" src="${esc(photo)}"><div class="details"><strong>${esc(name)}</strong><p>${esc(phone)}</p></div><button class="open">Message</button>`;
+  row.querySelector("button").addEventListener("click",()=>location.href="nouvelle-discussion.html?uid="+encodeURIComponent(u.uid));
+  list.appendChild(row);
+ });
+}
+search.addEventListener("input",render);
+onAuthStateChanged(auth,user=>{
+ if(!user){location.replace("login.html");return}
+ myUid=user.uid;
+ onValue(ref(db,"users"),snap=>{
+  users=[];
+  if(snap.exists()){
+   Object.entries(snap.val()).forEach(([uid,v])=>{
+    if(uid!==myUid&&v&&v.active!==false)users.push({uid,...v});
+   });
+  }
+  render();
+ },err=>{console.error(err);list.innerHTML='<div class="empty">Impossible de charger les membres. Vérifiez les règles Firebase.</div>'});
+});
+</script>
+</body>
+</html>

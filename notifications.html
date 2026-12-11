@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Notifications</title>
+
+<style>
+:root{
+--bg:#050914;
+--surface:#0b1425;
+--surface2:#101e34;
+--text:#f4f8ff;
+--muted:#8293ad;
+--primary:#00cfff;
+--border:rgba(0,207,255,.15);
+--danger:#ff526c;
+}
+body.white{
+--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;
+--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef;
+}
+body.black{
+--bg:#000;--surface:#101010;--surface2:#1b1b1b;
+--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+.app{max-width:650px;margin:auto;padding-bottom:95px}
+
+header{
+height:72px;background:var(--surface);
+border-bottom:1px solid var(--border);
+display:flex;align-items:center;gap:12px;
+padding:0 15px;position:sticky;top:0;z-index:10;
+}
+.back{
+width:42px;height:42px;border:1px solid var(--border);
+border-radius:13px;background:var(--surface2);
+color:var(--text);font-size:23px;
+}
+.header-title{flex:1}
+.header-title h1{font-size:18px}
+.header-title p{font-size:9px;color:var(--muted);margin-top:5px;letter-spacing:1px}
+.header-count{
+min-width:28px;height:28px;padding:0 8px;
+border-radius:20px;background:var(--primary);
+color:#001323;display:grid;place-items:center;
+font-size:11px;font-weight:bold;
+}
+
+.hero{
+margin:16px;padding:19px;border-radius:18px;
+background:linear-gradient(120deg,#003b91,#006dff,#00bce9);
+color:white;position:relative;overflow:hidden;
+}
+.hero-icon{font-size:29px;margin-bottom:10px}
+.hero h2{font-size:19px;margin-bottom:7px}
+.hero p{font-size:11px;line-height:1.6;color:#e4f7ff}
+.hero-stats{display:flex;gap:12px;margin-top:16px}
+.stat{
+flex:1;padding:11px;border:1px solid #ffffff35;
+background:#ffffff15;border-radius:12px;
+}
+.stat strong{font-size:19px;display:block}
+.stat small{font-size:9px;color:#e4f7ff;display:block;margin-top:4px}
+
+.toolbar{
+margin:15px;display:flex;justify-content:space-between;
+align-items:center;gap:10px;
+}
+.toolbar h3{font-size:14px}
+.text-button{
+border:0;background:transparent;color:var(--primary);
+font-size:11px;font-weight:bold;
+}
+.filters{
+display:flex;gap:8px;overflow-x:auto;
+padding:2px 15px 13px;scrollbar-width:none;
+}
+.filters::-webkit-scrollbar{display:none}
+.filter{
+white-space:nowrap;padding:9px 13px;
+border:1px solid var(--border);
+border-radius:30px;background:var(--surface);
+color:var(--muted);font-size:11px;
+}
+.filter.active{
+background:var(--primary);color:#001323;
+border-color:var(--primary);font-weight:bold;
+}
+
+.day-title{
+padding:13px 17px 8px;
+font-size:11px;color:var(--muted);
+font-weight:bold;letter-spacing:.5px;
+}
+.notification{
+margin:8px 15px;padding:13px;
+background:var(--surface);border:1px solid var(--border);
+border-radius:15px;display:flex;gap:11px;
+position:relative;align-items:flex-start;
+}
+.notification.unread{
+border-left:3px solid var(--primary);
+background:var(--surface);
+}
+.n-icon{
+width:43px;height:43px;flex-shrink:0;
+border-radius:13px;background:var(--surface2);
+display:grid;place-items:center;font-size:21px;
+}
+.n-content{flex:1;min-width:0}
+.n-top{display:flex;justify-content:space-between;gap:8px}
+.n-title{font-size:12px;font-weight:bold;line-height:1.5}
+.n-time{font-size:9px;color:var(--muted);white-space:nowrap}
+.n-message{
+font-size:11px;color:var(--muted);
+line-height:1.6;margin-top:5px;overflow-wrap:anywhere;
+}
+.n-actions{display:flex;gap:13px;margin-top:9px}
+.n-actions button{
+border:0;background:transparent;color:var(--primary);
+font-size:10px;font-weight:bold;
+}
+.unread-dot{
+width:7px;height:7px;border-radius:50%;
+background:var(--primary);position:absolute;
+right:12px;bottom:13px;
+}
+
+.empty{
+margin:25px 15px;padding:35px 20px;
+background:var(--surface);border:1px solid var(--border);
+border-radius:17px;text-align:center;
+}
+.empty-icon{font-size:42px;margin-bottom:13px}
+.empty h3{font-size:15px;margin-bottom:8px}
+.empty p{font-size:11px;color:var(--muted);line-height:1.6}
+
+.loading{
+padding:35px 15px;text-align:center;
+color:var(--muted);font-size:12px;
+}
+.error{
+margin:15px;padding:14px;border-radius:12px;
+background:#ff526c18;color:var(--danger);
+font-size:11px;line-height:1.6;
+}
+.bottom-nav{
+position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+width:100%;max-width:650px;min-height:76px;
+background:var(--surface);border-top:1px solid var(--border);
+display:flex;justify-content:space-around;align-items:center;
+z-index:10;padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+}
+.nav-item{
+flex:1;text-align:center;text-decoration:none;
+color:var(--muted);font-size:10px;
+display:flex;flex-direction:column;align-items:center;gap:5px;
+}
+.nav-item b{font-size:21px}
+.nav-item.active{color:var(--primary)}
+.footer{text-align:center;color:var(--muted);font-size:10px;padding:20px}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+ <button class="back" onclick="location.href='profil.html'">‹</button>
+ <div class="header-title">
+  <h1>Notifications</h1>
+  <p>TES ACTUALITÉS GENESIX</p>
+ </div>
+ <div class="header-count" id="headerCount">0</div>
+</header>
+
+<section class="hero">
+ <div class="hero-icon">🔔</div>
+ <h2>Centre de notifications</h2>
+ <p>Retrouve ici les nouvelles activités, les anniversaires de tes contacts, les messages et les informations importantes de ton compte.</p>
+ <div class="hero-stats">
+  <div class="stat">
+   <strong id="totalCount">0</strong>
+   <small>Total des notifications</small>
+  </div>
+  <div class="stat">
+   <strong id="unreadCount">0</strong>
+   <small>Non lues</small>
+  </div>
+ </div>
+</section>
+
+<div class="toolbar">
+ <h3>Mes notifications</h3>
+ <button class="text-button" id="markAllBtn">Tout marquer comme lu</button>
+</div>
+
+<div class="filters">
+ <button class="filter active" data-filter="all">Toutes</button>
+ <button class="filter" data-filter="unread">Non lues</button>
+ <button class="filter" data-filter="birthday">🎂 Anniversaires</button>
+ <button class="filter" data-filter="message">💬 Messages</button>
+ <button class="filter" data-filter="contact">👥 Contacts</button>
+ <button class="filter" data-filter="reaction">❤️ Réactions</button>
+ <button class="filter" data-filter="call">☎ Appels</button>
+ <button class="filter" data-filter="system">⚙ Système</button>
+</div>
+
+<div id="notificationList">
+ <div class="loading">Chargement des notifications...</div>
+</div>
+
+<div class="footer">
+ GENESIX · CONNECTÉS SANS LIMITES<br>
+ Créé par Jason Aloma 🇨🇩 · Kinshasa RDC
+</div>
+
+</div>
+
+<nav class="bottom-nav">
+ <a class="nav-item" href="discussions.html"><b>💬</b>Messages</a>
+ <a class="nav-item" href="statut.html"><b>◉</b>Statuts</a>
+ <a class="nav-item" href="appels.html"><b>☎</b>Appels</a>
+ <a class="nav-item" href="contacts.html"><b>♧</b>Contacts</a>
+ <a class="nav-item active" href="profil.html"><b>◎</b>Profil</a>
+</nav>
+
+<script>
+const theme=localStorage.getItem("genesix_theme")||"dark";
+if(["white","black"].includes(theme))document.body.classList.add(theme);
+</script>
+
+<script type="module">
+import {
+ auth,db,ref,get,onValue,update,onAuthStateChanged
+} from "./assets/js/firebase.js";
+
+const $=id=>document.getElementById(id);
+
+let uid=null;
+let notifications={};
+let activeFilter="all";
+let unsubscribe=null;
+
+const typeInfo={
+ birthday:{icon:"🎂",label:"Anniversaire",category:"birthday"},
+ message:{icon:"💬",label:"Message",category:"message"},
+ contact:{icon:"👥",label:"Contact",category:"contact"},
+ contact_request:{icon:"👥",label:"Demande de contact",category:"contact"},
+ reaction:{icon:"❤️",label:"Réaction",category:"reaction"},
+ like:{icon:"❤️",label:"J'aime",category:"reaction"},
+ call:{icon:"☎",label:"Appel",category:"call"},
+ missed_call:{icon:"📞",label:"Appel manqué",category:"call"},
+ status:{icon:"◉",label:"Statut",category:"system"},
+ boost:{icon:"🚀",label:"Boostage",category:"system"},
+ security:{icon:"🛡️",label:"Sécurité",category:"system"},
+ system:{icon:"⚙️",label:"Information GENESIX",category:"system"}
+};
+
+function getType(item){
+ const type=String(item.type||"system").toLowerCase();
+ return typeInfo[type]||typeInfo.system;
+}
+
+function timestamp(item){
+ const value=Number(item.createdAt||item.timestamp||0);
+ if(!value)return null;
+ return new Date(value);
+}
+
+function formatTime(item){
+ const date=timestamp(item);
+ if(!date||Number.isNaN(date.getTime()))return "";
+ return date.toLocaleDateString("fr-FR",{
+  day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"
+ });
+}
+
+function escapeText(value){
+ return String(value??"");
+}
+
+function unread(item){
+ return item.read!==true&&item.lu!==true;
+}
+
+function updateCounters(){
+ const list=Object.values(notifications);
+ const unreadTotal=list.filter(unread).length;
+
+ $("totalCount").textContent=list.length;
+ $("unreadCount").textContent=unreadTotal;
+ $("headerCount").textContent=unreadTotal;
+ $("markAllBtn").style.visibility=unreadTotal?"visible":"hidden";
+}
+
+function safeInternalLink(link){
+ if(typeof link!=="string")return null;
+ if(!/^[a-zA-Z0-9_-]+\.html(?:#[a-zA-Z0-9_-]+)?$/.test(link))return null;
+ return link;
+}
+
+function createNotificationCard(id,item){
+ const info=getType(item);
+ const card=document.createElement("article");
+ card.className="notification"+(unread(item)?" unread":"");
+
+ const icon=document.createElement("div");
+ icon.className="n-icon";
+ icon.textContent=item.icon||info.icon;
+
+ const content=document.createElement("div");
+ content.className="n-content";
+
+ const top=document.createElement("div");
+ top.className="n-top";
+
+ const title=document.createElement("div");
+ title.className="n-title";
+ title.textContent=escapeText(item.title||info.label);
+
+ const time=document.createElement("div");
+ time.className="n-time";
+ time.textContent=formatTime(item);
+
+ top.append(title,time);
+
+ const message=document.createElement("div");
+ message.className="n-message";
+ message.textContent=escapeText(item.message||item.body||"Nouvelle notification.");
+
+ content.append(top,message);
+
+ const actions=document.createElement("div");
+ actions.className="n-actions";
+
+ if(unread(item)){
+  const readButton=document.createElement("button");
+  readButton.textContent="Marquer comme lu";
+  readButton.addEventListener("click",()=>markRead(id));
+  actions.append(readButton);
+ }
+
+ const link=safeInternalLink(item.link);
+ if(link){
+  const openButton=document.createElement("button");
+  openButton.textContent="Voir";
+  openButton.addEventListener("click",async()=>{
+   if(unread(item))await markRead(id);
+   location.href=link;
+  });
+  actions.append(openButton);
+ }
+
+ if(actions.children.length)content.append(actions);
+
+ card.append(icon,content);
+
+ if(unread(item)){
+  const dot=document.createElement("span");
+  dot.className="unread-dot";
+  card.append(dot);
+ }
+
+ return card;
+}
+
+function render(){
+ updateCounters();
+
+ const container=$("notificationList");
+ container.replaceChildren();
+
+ const entries=Object.entries(notifications).sort((a,b)=>{
+  const ta=Number(a[1].createdAt||a[1].timestamp||0);
+  const tb=Number(b[1].createdAt||b[1].timestamp||0);
+  return tb-ta;
+ });
+
+ const filtered=entries.filter(([id,item])=>{
+  if(activeFilter==="unread")return unread(item);
+  if(activeFilter==="all")return true;
+  return getType(item).category===activeFilter;
+ });
+
+ if(!filtered.length){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  const icon=document.createElement("div");
+  icon.className="empty-icon";
+  icon.textContent=activeFilter==="birthday"?"🎂":"🔔";
+  const title=document.createElement("h3");
+  title.textContent=activeFilter==="all"?
+   "Aucune notification pour le moment":
+   "Aucune notification dans cette catégorie";
+  const description=document.createElement("p");
+  description.textContent="Quand tu recevras une nouvelle activité sur GENESIX, elle apparaîtra ici.";
+  empty.append(icon,title,description);
+  container.append(empty);
+  return;
+ }
+
+ let previousDay="";
+ filtered.forEach(([id,item])=>{
+  const date=timestamp(item);
+  const day=date&&!Number.isNaN(date.getTime())?
+   date.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}):
+   "Autres notifications";
+
+  if(day!==previousDay){
+   const heading=document.createElement("div");
+   heading.className="day-title";
+   heading.textContent=day.toUpperCase();
+   container.append(heading);
+   previousDay=day;
+  }
+
+  container.append(createNotificationCard(id,item));
+ });
+}
+
+async function markRead(id){
+ if(!uid)return;
+ try{
+  await update(ref(db,"notifications/"+uid+"/"+id),{
+   read:true,
+   lu:true,
+   readAt:Date.now()
+  });
+ }catch(error){
+  console.error(error);
+  alert("Impossible de mettre cette notification à jour.");
+ }
+}
+
+$("markAllBtn").addEventListener("click",async()=>{
+ if(!uid)return;
+
+ const ids=Object.entries(notifications)
+  .filter(([id,item])=>unread(item))
+  .map(([id])=>id);
+
+ if(!ids.length)return;
+
+ $("markAllBtn").disabled=true;
+ $("markAllBtn").textContent="Mise à jour...";
+
+ try{
+  const changes={};
+  ids.forEach(id=>{
+   changes["notifications/"+uid+"/"+id+"/read"]=true;
+   changes["notifications/"+uid+"/"+id+"/lu"]=true;
+   changes["notifications/"+uid+"/"+id+"/readAt"]=Date.now();
+  });
+
+  await update(ref(db),changes);
+ }catch(error){
+  alert("Erreur : "+error.message);
+ }finally{
+  $("markAllBtn").disabled=false;
+  $("markAllBtn").textContent="Tout marquer comme lu";
+ }
+});
+
+document.querySelectorAll(".filter").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  activeFilter=button.dataset.filter;
+  render();
+ });
+});
+
+onAuthStateChanged(auth,user=>{
+ if(!user){
+  location.replace("login.html");
+  return;
+ }
+
+ uid=user.uid;
+
+ if(unsubscribe)unsubscribe();
+
+ const notificationRef=ref(db,"notifications/"+uid);
+
+ unsubscribe=onValue(notificationRef,snapshot=>{
+  notifications=snapshot.exists()?snapshot.val():{};
+  if(!notifications||typeof notifications!=="object")notifications={};
+  render();
+ },error=>{
+  $("notificationList").innerHTML="";
+  const errorBox=document.createElement("div");
+  errorBox.className="error";
+  errorBox.textContent="Impossible de charger les notifications : "+error.message;
+  $("notificationList").append(errorBox);
+ });
+});
+</script>
+</body>
+</html>
