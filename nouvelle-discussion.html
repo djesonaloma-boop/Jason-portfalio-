@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5,101 +6,349 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#050914">
 <title>GENESIX — Nouvelle discussion</title>
+
 <style>
-:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--border:rgba(0,207,255,.15)}
-body.white{--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef}
-body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929}
+:root{
+--bg:#050914;--surface:#0b1425;--surface2:#101e34;
+--text:#f4f8ff;--muted:#8293ad;
+--primary:#00cfff;--border:rgba(0,207,255,.15)
+}
+body.white{
+--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;
+--text:#142033;--muted:#77849a;
+--primary:#087bdb;--border:#e0e6ef
+}
+body.black{
+--bg:#000;--surface:#101010;--surface2:#1b1b1b;
+--text:#fff;--muted:#999;--primary:#00cfff;
+--border:#292929
+}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
 .app{max-width:650px;margin:auto;padding-bottom:40px}
-header{position:sticky;top:0;z-index:5;background:var(--surface);padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+header{
+position:sticky;top:0;z-index:5;background:var(--surface);
+padding:14px 16px;display:flex;align-items:center;
+gap:12px;border-bottom:1px solid var(--border)
+}
 button{cursor:pointer;font-family:inherit}
-.back{width:42px;height:42px;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:13px;font-size:22px;display:grid;place-items:center}
-header h1{font-size:18px}header p{font-size:11px;color:var(--muted);margin-top:4px}
-.search{margin:18px;padding:0 14px;height:49px;border:1px solid var(--border);border-radius:14px;background:var(--surface);display:flex;align-items:center;gap:10px}
-.search span{color:var(--primary);font-size:20px;display:flex}.search input{width:100%;height:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:14px}
+.back{
+width:42px;height:42px;border:1px solid var(--border);
+background:var(--surface2);color:var(--text);
+border-radius:13px;font-size:22px;display:grid;place-items:center
+}
+header h1{font-size:18px}
+header p{font-size:11px;color:var(--muted);margin-top:4px}
+.search{
+margin:18px;padding:0 14px;height:49px;
+border:1px solid var(--border);border-radius:14px;
+background:var(--surface);display:flex;align-items:center;gap:10px
+}
+.search span{color:var(--primary);font-size:20px}
+.search input{
+width:100%;height:100%;border:0;outline:0;
+background:transparent;color:var(--text);font-size:14px
+}
 .search input::placeholder{color:var(--muted)}
-.results-title{padding:0 18px 10px;font-size:13px;display:flex;justify-content:space-between}.results-title span{color:var(--muted);font-size:11px}
-.contact{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--border);cursor:pointer}
+.results-title{
+padding:0 18px 10px;font-size:13px;
+display:flex;justify-content:space-between
+}
+.results-title span{color:var(--muted);font-size:11px}
+.contact{
+display:flex;align-items:center;gap:12px;padding:13px 18px;
+border-bottom:1px solid var(--border);cursor:pointer
+}
 .contact:active{background:var(--surface2)}
-.avatar{width:51px;height:51px;border-radius:50%;object-fit:cover;background:var(--surface2)}
-.details{flex:1;min-width:0}.details strong{font-size:14px}.details p{font-size:11px;color:var(--muted);margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.go{color:var(--primary);display:flex;font-size:20px}
-.empty{text-align:center;padding:55px 25px;color:var(--muted);font-size:13px;line-height:1.8}
+.avatar{
+width:51px;height:51px;border-radius:50%;
+object-fit:cover;background:var(--surface2)
+}
+.details{flex:1;min-width:0}
+.details strong{font-size:14px}
+.details p{
+font-size:11px;color:var(--muted);margin-top:6px;
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+.go{color:var(--primary);font-size:20px}
+.empty{
+text-align:center;padding:55px 25px;
+color:var(--muted);font-size:13px;line-height:1.8
+}
 .empty b{display:block;font-size:38px;margin-bottom:12px}
+.spinner{
+width:25px;height:25px;border:3px solid var(--border);
+border-top-color:var(--primary);border-radius:50%;
+animation:spin .8s linear infinite;margin:0 auto 14px
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.retry{
+margin-top:15px;padding:11px 20px;border:0;
+border-radius:12px;background:linear-gradient(135deg,#0077ff,#00cfff);
+color:white;font-weight:bold
+}
+.contact.loading{opacity:.6;pointer-events:none}
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <header>
-  <button class="back" onclick="history.length>1?history.back():location.href='discussions.html'" aria-label="Retour">‹</button>
-  <div><h1>Nouvelle discussion</h1><p>Choisissez un ami pour discuter 💬</p></div>
+<button class="back" id="back" aria-label="Retour">‹</button>
+<div>
+<h1>Nouvelle discussion</h1>
+<p>Choisissez un ami pour discuter 💬</p>
+</div>
 </header>
-<div class="search"><span>⌕</span><input id="search" type="search" placeholder="Rechercher un ami..." autocomplete="off"></div>
-<div class="results-title"><strong>Membres GENESIX</strong><span id="count">0 membre</span></div>
-<div id="list"><div class="empty">Chargement des amis...</div></div>
+
+<div class="search">
+<span>⌕</span>
+<input id="search" type="search"
+placeholder="Rechercher un ami..." autocomplete="off">
+</div>
+
+<div class="results-title">
+<strong>Membres GENESIX</strong>
+<span id="count">Chargement...</span>
+</div>
+
+<div id="list">
+<div class="empty">
+<div class="spinner"></div>
+Chargement des membres...
+</div>
+</div>
+
 </div>
 
 <script>
-const t=localStorage.getItem("genesix_theme")||"dark";
-if(t==="white")document.body.classList.add("white");
-if(t==="black")document.body.classList.add("black");
+const theme=localStorage.getItem("genesix_theme")||"dark";
+if(theme==="white")document.body.classList.add("white");
+if(theme==="black")document.body.classList.add("black");
 </script>
+
 <script type="module">
-import {auth,db,ref,get,onValue,onAuthStateChanged} from "./assets/js/firebase.js";
+import {
+auth,db,ref,get,onValue,onAuthStateChanged
+} from "./assets/js/firebase.js";
 
-const list=document.getElementById("list"),search=document.getElementById("search"),count=document.getElementById("count");
-let users=[],myUid=null,blocked={};
+const $=id=>document.getElementById(id);
+const list=$("list");
+const search=$("search");
+const count=$("count");
 
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function open(uid){location.href="conversation.html?uid="+encodeURIComponent(uid)}
+let users=[];
+let myUid=null;
+let blocked={};
+let unsubscribe=null;
+let loadingTimer=null;
+let opening=false;
+
+function esc(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function withTimeout(promise,ms=12000){
+return Promise.race([
+promise,
+new Promise((_,reject)=>setTimeout(
+()=>reject(new Error("Délai dépassé")),ms
+))
+]);
+}
+
+function openConversation(uid){
+if(opening||!uid||uid===myUid)return;
+opening=true;
+location.href="conversation.html?uid="+encodeURIComponent(uid);
+}
+
+$("back").onclick=()=>{
+location.href="discussions.html";
+};
 
 function render(){
- const q=search.value.trim().toLowerCase();
- const rows=users.filter(u=>{
-  if(blocked[u.uid])return false;
-  const name=[u.prenom,u.nom,u.displayName].filter(Boolean).join(" ").toLowerCase();
-  return name.includes(q)||String(u.telephone||u.phone||"").toLowerCase().includes(q);
- });
- count.textContent=rows.length+(rows.length>1?" membres":" membre");
- list.innerHTML="";
- if(!rows.length){list.innerHTML='<div class="empty"><b>👥</b>Aucun ami trouvé.</div>';return}
- rows.forEach(u=>{
-  const name=u.displayName||[u.prenom,u.nom].filter(Boolean).join(" ")||"Membre GENESIX";
-  const photo=u.photoURL||u.photo||"https://ui-avatars.com/api/?name="+encodeURIComponent(name)+"&background=087bff&color=fff";
-  const row=document.createElement("div");row.className="contact";
-  row.innerHTML=`<img class="avatar" src="${esc(photo)}" alt=""><div class="details"><strong>${esc(name)}</strong><p>${esc(u.bio||u.ville||"Disponible sur GENESIX")}</p></div><span class="go">${window.GxIcon?GxIcon("message",22):"💬"}</span>`;
-  row.addEventListener("click",()=>open(u.uid));
-  list.appendChild(row);
- });
+const q=search.value.trim().toLowerCase();
+
+const rows=users.filter(u=>{
+if(blocked[u.uid])return false;
+
+const name=[
+u.displayName,u.prenom,u.nom,u.postnom
+].filter(Boolean).join(" ").toLowerCase();
+
+return name.includes(q)||
+String(u.telephone||u.phone||"").toLowerCase().includes(q);
+});
+
+count.textContent=rows.length+
+(rows.length>1?" membres":" membre");
+
+list.innerHTML="";
+
+if(!rows.length){
+list.innerHTML=`
+<div class="empty">
+<b>👥</b>
+Aucun membre trouvé.
+</div>`;
+return;
+}
+
+rows.forEach(u=>{
+const name=u.displayName||
+[u.prenom,u.nom].filter(Boolean).join(" ")||
+"Membre GENESIX";
+
+const photo=u.photoURL||u.photo||
+"https://ui-avatars.com/api/?name="+
+encodeURIComponent(name)+"&background=087bff&color=fff";
+
+const row=document.createElement("div");
+row.className="contact";
+
+const img=document.createElement("img");
+img.className="avatar";
+img.src=photo;
+img.alt="";
+img.onerror=()=>{
+img.src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff";
+};
+
+const details=document.createElement("div");
+details.className="details";
+
+const strong=document.createElement("strong");
+strong.textContent=name;
+
+const sub=document.createElement("p");
+sub.textContent=u.bio||u.ville||"Disponible sur GENESIX";
+
+details.append(strong,sub);
+
+const go=document.createElement("span");
+go.className="go";
+go.textContent="💬";
+
+row.append(img,details,go);
+row.addEventListener("click",()=>openConversation(u.uid));
+
+list.appendChild(row);
+});
 }
 
 search.addEventListener("input",render);
 
-onAuthStateChanged(auth,async user=>{
- if(!user){location.replace("login.html");return}
- myUid=user.uid;
+function showError(message){
+clearTimeout(loadingTimer);
+list.innerHTML=`
+<div class="empty">
+<b>⚠️</b>
+${esc(message)}
+<br>
+<button class="retry" id="retry">Réessayer</button>
+</div>`;
 
- // Raccourci : nouvelle-discussion.html?uid=XXXX ouvre directement la conversation
- const target=new URLSearchParams(location.search).get("uid");
- if(target&&target!==myUid){open(target);return}
+$("retry").onclick=()=>start();
+}
 
- try{
-  const b=await get(ref(db,"users/"+myUid+"/blockedUsers"));
-  blocked=b.exists()?b.val():{};
- }catch(e){}
+async function start(){
+if(!myUid)return;
 
- onValue(ref(db,"users"),snap=>{
-  users=[];
-  if(snap.exists()){
-   Object.entries(snap.val()).forEach(([uid,v])=>{
-    if(uid!==myUid&&v&&v.active!==false&&v.blocked!==true)users.push({uid,...v});
-   });
-  }
-  render();
- },err=>{console.error(err);list.innerHTML='<div class="empty">Impossible de charger les membres. Vérifiez les règles Firebase.</div>'});
+if(unsubscribe){
+unsubscribe();
+unsubscribe=null;
+}
+
+list.innerHTML=`
+<div class="empty">
+<div class="spinner"></div>
+Chargement des membres...
+</div>`;
+
+try{
+const b=await withTimeout(
+get(ref(db,"users/"+myUid+"/blockedUsers"))
+);
+
+blocked=b.exists()?b.val():{};
+}catch(e){
+console.warn("Lecture des blocages :",e);
+blocked={};
+}
+
+const target=new URLSearchParams(location.search).get("uid");
+
+if(target&&target!==myUid){
+openConversation(target);
+return;
+}
+
+const usersRef=ref(db,"users");
+
+let received=false;
+
+loadingTimer=setTimeout(()=>{
+if(!received){
+showError("Le chargement des membres prend trop de temps. Vérifiez votre connexion.");
+}
+},12000);
+
+unsubscribe=onValue(usersRef,snap=>{
+received=true;
+clearTimeout(loadingTimer);
+
+users=[];
+
+if(snap.exists()){
+Object.entries(snap.val()).forEach(([uid,value])=>{
+if(
+uid!==myUid&&
+value&&
+value.active!==false&&
+value.blocked!==true
+){
+users.push({uid,...value});
+}
 });
+}
+
+users.sort((a,b)=>{
+const n1=(a.displayName||a.prenom||"").toLowerCase();
+const n2=(b.displayName||b.prenom||"").toLowerCase();
+return n1.localeCompare(n2);
+});
+
+render();
+
+},error=>{
+console.error("Chargement membres :",error);
+clearTimeout(loadingTimer);
+showError("Impossible de charger les membres. Vérifiez vos autorisations Firebase.");
+});
+
+}
+
+onAuthStateChanged(auth,user=>{
+if(!user){
+location.replace("login.html");
+return;
+}
+
+myUid=user.uid;
+start();
+});
+
+window.addEventListener("pagehide",()=>{
+if(unsubscribe)unsubscribe();
+clearTimeout(loadingTimer);
+});
+
 </script>
+
 <script src="./assets/js/icons.js" defer></script>
 </body>
 </html>
