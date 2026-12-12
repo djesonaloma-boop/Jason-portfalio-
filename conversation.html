@@ -9,135 +9,293 @@
 
 <style>
 :root{
---bg:#050914;--surface:#0b1425;--surface2:#101e34;
---text:#f4f8ff;--muted:#8293ad;
---primary:#00cfff;--border:rgba(0,207,255,.15);
---mine:#0a63d6;--mine-text:#fff;--theirs:#14233b
+--bg:#050914;
+--surface:#0b1425;
+--surface2:#101e34;
+--text:#f4f8ff;
+--muted:#8293ad;
+--primary:#00cfff;
+--border:rgba(0,207,255,.15);
+--mine:#0877e8;
+--theirs:#14233b;
 }
 body.white{
---bg:#eef2f8;--surface:#fff;--surface2:#edf1f7;
---text:#142033;--muted:#77849a;--primary:#087bdb;
---border:#e0e6ef;--mine:#087bdb;--mine-text:#fff;--theirs:#fff
+--bg:#eef2f8;
+--surface:#fff;
+--surface2:#edf1f7;
+--text:#142033;
+--muted:#77849a;
+--primary:#087bdb;
+--border:#e0e6ef;
+--mine:#087bdb;
+--theirs:#fff;
 }
 body.black{
---bg:#000;--surface:#101010;--surface2:#1b1b1b;
---text:#fff;--muted:#999;--primary:#00cfff;
---border:#292929;--mine:#0a63d6;--mine-text:#fff;--theirs:#1b1b1b
+--bg:#000;
+--surface:#101010;
+--surface2:#1b1b1b;
+--text:#fff;
+--muted:#999;
+--primary:#00cfff;
+--border:#292929;
+--mine:#075ebc;
+--theirs:#1b1b1b;
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;height:100dvh}
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+-webkit-tap-highlight-color:transparent;
+}
+html,body{
+width:100%;
+height:100%;
+height:100dvh;
+overflow:hidden;
+}
 body{
-background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif;display:flex;flex-direction:column
+display:flex;
+flex-direction:column;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
 }
-button{cursor:pointer;font-family:inherit}
+button{font-family:inherit;cursor:pointer}
+
+/* HEADER */
 header{
-flex:none;background:var(--surface);
-padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));
-display:flex;align-items:center;gap:10px;
-border-bottom:1px solid var(--border)
+height:66px;
+flex:none;
+display:flex;
+align-items:center;
+gap:11px;
+padding:8px 12px;
+padding-top:calc(8px + env(safe-area-inset-top));
+box-sizing:content-box;
+background:var(--surface);
+border-bottom:1px solid var(--border);
 }
 .back{
-width:40px;height:40px;border:1px solid var(--border);
-background:var(--surface2);color:var(--text);
-border-radius:12px;font-size:22px;display:grid;place-items:center
+width:42px;
+height:42px;
+border:1px solid var(--border);
+border-radius:13px;
+background:var(--surface2);
+color:var(--text);
+font-size:25px;
+flex:none;
 }
 .avatar{
-width:42px;height:42px;border-radius:50%;
-object-fit:cover;background:var(--surface2);flex:none
+width:46px;
+height:46px;
+border-radius:50%;
+object-fit:cover;
+background:var(--surface2);
+flex:none;
 }
-.who{flex:1;min-width:0}
+.who{
+flex:1;
+min-width:0;
+}
 .who strong{
-display:block;font-size:15px;white-space:nowrap;
-overflow:hidden;text-overflow:ellipsis
+display:block;
+font-size:16px;
+overflow:hidden;
+white-space:nowrap;
+text-overflow:ellipsis;
 }
 .who small{
-display:flex;align-items:center;gap:5px;
-font-size:11px;color:var(--muted);margin-top:3px
+display:block;
+font-size:11px;
+color:var(--muted);
+margin-top:5px;
 }
-.dot{width:7px;height:7px;border-radius:50%;background:#00d68f}
+.dot{
+display:inline-block;
+width:7px;
+height:7px;
+border-radius:50%;
+background:#00d68f;
+margin-right:5px;
+}
+
+/* MESSAGES */
 #messages{
-flex:1;overflow-y:auto;padding:14px 12px;
-display:flex;flex-direction:column;gap:4px;
-max-width:650px;width:100%;margin:0 auto;
-overscroll-behavior:contain
+flex:1;
+width:100%;
+max-width:700px;
+margin:auto;
+padding:15px 12px;
+overflow-y:auto;
+overscroll-behavior:contain;
+display:flex;
+flex-direction:column;
+gap:5px;
 }
 .day{
-align-self:center;font-size:11px;color:var(--muted);
-background:var(--surface);border:1px solid var(--border);
-border-radius:12px;padding:4px 11px;margin:10px 0 6px
+align-self:center;
+padding:5px 12px;
+margin:10px 0;
+border:1px solid var(--border);
+border-radius:20px;
+background:var(--surface);
+color:var(--muted);
+font-size:11px;
 }
 .msg{
-max-width:82%;padding:9px 12px 6px;
-border-radius:16px;font-size:14px;line-height:1.45;
-overflow-wrap:anywhere;white-space:pre-wrap;position:relative
+max-width:82%;
+min-width:55px;
+padding:9px 12px 6px;
+border-radius:16px;
+font-size:14px;
+line-height:1.5;
+overflow-wrap:anywhere;
+white-space:pre-wrap;
 }
-.msg.mine{
-align-self:flex-end;background:var(--mine);
-color:var(--mine-text);border-bottom-right-radius:5px
+.mine{
+align-self:flex-end;
+background:var(--mine);
+color:white;
+border-bottom-right-radius:5px;
 }
-.msg.theirs{
-align-self:flex-start;background:var(--theirs);
-border:1px solid var(--border);border-bottom-left-radius:5px
+.theirs{
+align-self:flex-start;
+background:var(--theirs);
+border:1px solid var(--border);
+color:var(--text);
+border-bottom-left-radius:5px;
 }
 .meta{
-display:flex;justify-content:flex-end;align-items:center;
-gap:4px;font-size:10px;opacity:.7;margin-top:3px
+display:flex;
+justify-content:flex-end;
+gap:5px;
+font-size:10px;
+opacity:.7;
+margin-top:4px;
 }
-.notice,.hello{
-align-self:center;text-align:center;color:var(--muted);
-font-size:12px;line-height:1.7;padding:30px 20px
+.notice{
+width:100%;
+margin:auto;
+padding:30px 20px;
+text-align:center;
+color:var(--muted);
+font-size:13px;
+line-height:1.7;
 }
-.hello b{display:block;font-size:40px;margin-bottom:8px}
+.notice b{
+display:block;
+font-size:38px;
+margin-bottom:12px;
+}
 .spinner{
-width:25px;height:25px;border:3px solid var(--border);
-border-top-color:var(--primary);border-radius:50%;
-animation:spin .8s linear infinite;margin:0 auto 14px
+width:30px;
+height:30px;
+border:3px solid var(--border);
+border-top-color:var(--primary);
+border-radius:50%;
+animation:spin .8s linear infinite;
+margin:0 auto 16px;
 }
-@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+.retry{
+margin-top:15px;
+padding:11px 20px;
+background:linear-gradient(135deg,#0077ff,#00cfff);
+color:white;
+border:0;
+border-radius:12px;
+font-weight:bold;
+}
+.hello{
+text-align:center;
+margin:auto;
+padding:30px;
+color:var(--muted);
+font-size:13px;
+line-height:1.8;
+}
+.hello span{
+display:block;
+font-size:42px;
+margin-bottom:12px;
+}
+
+/* COMPOSER */
 .composer{
-flex:none;background:var(--surface);
+flex:none;
+width:100%;
+background:var(--surface);
 border-top:1px solid var(--border);
 padding:9px 10px;
-padding-bottom:calc(9px + env(safe-area-inset-bottom))
+padding-bottom:calc(9px + env(safe-area-inset-bottom));
 }
 .composer-in{
-max-width:650px;margin:auto;display:flex;
-align-items:flex-end;gap:8px
+display:flex;
+align-items:flex-end;
+gap:8px;
+max-width:700px;
+margin:auto;
 }
 .tool{
-width:42px;height:42px;border-radius:50%;
-border:1px solid var(--border);background:var(--surface2);
-color:var(--primary);display:grid;place-items:center;flex:none
+width:46px;
+height:46px;
+flex:none;
+border-radius:50%;
+border:1px solid var(--border);
+background:var(--surface2);
+color:var(--primary);
+font-size:22px;
 }
 textarea{
-flex:1;max-height:120px;min-height:42px;resize:none;
-border:1px solid var(--border);background:var(--surface2);
-color:var(--text);border-radius:21px;
-padding:11px 15px;font-size:14px;font-family:inherit;
-outline:none;line-height:1.35
+flex:1;
+min-width:0;
+min-height:46px;
+max-height:120px;
+resize:none;
+border:1px solid var(--border);
+border-radius:25px;
+outline:none;
+padding:13px 15px;
+background:var(--surface2);
+color:var(--text);
+font-size:15px;
+font-family:inherit;
 }
 textarea::placeholder{color:var(--muted)}
 .send{
-width:42px;height:42px;border-radius:50%;border:0;
+width:46px;
+height:46px;
+flex:none;
+border:0;
+border-radius:50%;
 background:linear-gradient(135deg,#0077ff,#00cfff);
-color:#fff;display:grid;place-items:center;flex:none
+color:white;
+font-size:22px;
 }
-.send:disabled{opacity:.4;cursor:not-allowed}
+.send:disabled{
+opacity:.35;
+}
 .emojis{
-display:none;max-width:650px;margin:0 auto 8px;
-flex-wrap:wrap;gap:4px;background:var(--surface2);
-border:1px solid var(--border);border-radius:14px;padding:8px
+display:none;
+max-width:700px;
+margin:0 auto 8px;
+padding:8px;
+border:1px solid var(--border);
+border-radius:14px;
+background:var(--surface2);
+flex-wrap:wrap;
+gap:4px;
 }
 .emojis.show{display:flex}
 .emojis button{
-border:0;background:transparent;font-size:24px;
-width:40px;height:40px;border-radius:10px
-}
-.error-action{
-margin-top:13px;padding:10px 17px;
-border:0;border-radius:12px;color:#fff;
-background:linear-gradient(135deg,#0077ff,#00cfff)
+width:38px;
+height:38px;
+border:0;
+border-radius:10px;
+background:transparent;
+font-size:23px;
 }
 </style>
 </head>
@@ -145,53 +303,79 @@ background:linear-gradient(135deg,#0077ff,#00cfff)
 <body>
 
 <header>
-<button class="back" id="backBtn" aria-label="Retour">‹</button>
+<button class="back" id="backBtn">‹</button>
 
-<img class="avatar" id="peerPhoto" alt=""
-src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff">
+<img
+class="avatar"
+id="peerPhoto"
+src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff"
+alt=""
+>
 
 <div class="who">
 <strong id="peerName">Conversation</strong>
-<small><span id="peerSub">Connexion...</span></small>
+<small id="peerSub">Initialisation...</small>
 </div>
 </header>
 
 <div id="messages">
-<div class="notice" id="loading">
+<div class="notice">
 <div class="spinner"></div>
-Ouverture de la conversation...
+Démarrage de GENESIX...
 </div>
 </div>
 
 <div class="composer">
+
 <div class="emojis" id="emojis"></div>
 
 <div class="composer-in">
-<button class="tool" id="emojiBtn" type="button">😊</button>
 
-<textarea id="input" rows="1"
+<button class="tool" id="emojiBtn">😊</button>
+
+<textarea
+id="input"
+rows="1"
+maxlength="2000"
 placeholder="Écrire un message..."
-maxlength="2000"></textarea>
+></textarea>
 
-<button class="send" id="sendBtn"
-type="button" disabled>➜</button>
+<button class="send" id="sendBtn" disabled>➜</button>
+
 </div>
 </div>
 
 <script>
 const theme=localStorage.getItem("genesix_theme")||"dark";
+
 if(theme==="white")document.body.classList.add("white");
 if(theme==="black")document.body.classList.add("black");
 </script>
 
 <script type="module">
+
 import {
-auth,db,ref,get,set,update,push,onChildAdded,
-query,orderByKey,limitToLast,increment,
-onAuthStateChanged,conversationIdFor
+auth,
+db,
+ref,
+get,
+set,
+update,
+push,
+onChildAdded,
+query,
+orderByKey,
+limitToLast,
+increment,
+conversationIdFor
 } from "./assets/js/firebase.js";
 
+/* ==================================
+   ELEMENTS
+================================== */
+
 const $=id=>document.getElementById(id);
+
 const box=$("messages");
 const input=$("input");
 const sendBtn=$("sendBtn");
@@ -201,190 +385,208 @@ const params=new URLSearchParams(location.search);
 let me=null;
 let other=null;
 let cid=null;
-let canSend=true;
+
 let initialized=false;
+let canSend=true;
 let sending=false;
-let stopMessages=null;
+
+let unsubscribe=null;
 let seen=new Set();
 let lastDay="";
 let readTimer=null;
-let startupTimer=null;
+let started=false;
+let authTimer=null;
 
-function esc(v){
-return String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
+/* ==================================
+   OUTILS
+================================== */
 
-function withTimeout(promise,ms=10000){
+function timeout(promise,ms=10000){
+
+let timer;
+
 return Promise.race([
 promise,
-new Promise((_,reject)=>setTimeout(
-()=>reject(new Error("Délai de chargement dépassé")),ms
-))
-]);
+new Promise((_,reject)=>{
+timer=setTimeout(()=>{
+reject(new Error("Délai dépassé après "+ms/1000+" secondes"));
+},ms);
+})
+]).finally(()=>clearTimeout(timer));
+
 }
 
-function hhmm(ts){
-return new Date(ts).toLocaleTimeString("fr-FR",{
-hour:"2-digit",minute:"2-digit"
-});
+function errorText(e){
+
+const code=e?.code||"";
+const message=e?.message||"";
+
+console.error("GENESIX ERROR:",code,message,e);
+
+if(code==="PERMISSION_DENIED"){
+return "Accès refusé par Firebase. Vérifiez les autorisations de lecture et d'écriture.";
 }
 
-function dayLabel(ts){
-const d=new Date(ts);
-const n=new Date();
-const y=new Date(Date.now()-864e5);
+if(code==="NETWORK_ERROR"){
+return "Problème de connexion Internet.";
+}
 
-if(d.toDateString()===n.toDateString())return "Aujourd'hui";
-if(d.toDateString()===y.toDateString())return "Hier";
+if(code==="auth/network-request-failed"){
+return "Connexion Internet indisponible.";
+}
 
-return d.toLocaleDateString("fr-FR",{
-day:"numeric",month:"long",year:"numeric"
-});
+if(code==="auth/user-disabled"){
+return "Ce compte a été désactivé.";
+}
+
+if(code==="auth/invalid-user-token"){
+return "Votre session a expiré. Reconnectez-vous.";
+}
+
+return message||"Une erreur inattendue est survenue.";
+}
+
+function showError(message,retry=true){
+
+box.innerHTML="";
+
+const div=document.createElement("div");
+div.className="notice";
+
+const icon=document.createElement("b");
+icon.textContent="⚠️";
+
+const text=document.createElement("div");
+text.textContent=message;
+
+div.append(icon,text);
+
+if(retry){
+
+const button=document.createElement("button");
+button.className="retry";
+button.textContent="Réessayer";
+
+button.onclick=()=>{
+initialize();
+};
+
+div.appendChild(button);
+}
+
+box.appendChild(div);
+
+}
+
+function showLoading(message){
+
+box.innerHTML=`
+<div class="notice">
+<div class="spinner"></div>
+${message}
+</div>
+`;
+
 }
 
 function refreshSend(){
+
 sendBtn.disabled=
-!canSend||!input.value.trim()||sending||!initialized;
+!initialized||
+!canSend||
+sending||
+!input.value.trim();
+
 }
 
-function autosize(){
-input.style.height="auto";
-input.style.height=Math.min(input.scrollHeight,120)+"px";
+function scrollBottom(){
+
+box.scrollTop=box.scrollHeight;
+
 }
 
 function nearBottom(){
-return box.scrollHeight-box.scrollTop-box.clientHeight<140;
+
+return box.scrollHeight-
+box.scrollTop-
+box.clientHeight<150;
+
 }
 
-function scrollDown(){
-box.scrollTop=box.scrollHeight;
+function autosize(){
+
+input.style.height="auto";
+
+input.style.height=
+Math.min(input.scrollHeight,120)+"px";
+
 }
 
-function showNotice(message){
-box.innerHTML="";
-const n=document.createElement("div");
-n.className="notice";
-n.textContent=message;
-box.appendChild(n);
-}
+function formatTime(timestamp){
 
-function showError(message,retry=false){
-box.innerHTML="";
-const n=document.createElement("div");
-n.className="notice";
-n.textContent=message;
-
-if(retry){
-const b=document.createElement("button");
-b.className="error-action";
-b.textContent="Réessayer";
-b.onclick=initialize;
-n.appendChild(document.createElement("br"));
-n.appendChild(b);
-}
-
-box.appendChild(n);
-}
-
-function showHello(name){
-box.innerHTML="";
-const h=document.createElement("div");
-h.className="hello";
-h.innerHTML="<b>👋</b>";
-const p=document.createElement("span");
-p.textContent="Dites bonjour à "+name+" ! Vos messages sont réservés à vous deux.";
-h.appendChild(p);
-box.appendChild(h);
-}
-
-function addMessage(id,m){
-if(!m||seen.has(id))return;
-seen.add(id);
-
-const hello=$("hello");
-if(hello)hello.remove();
-
-const stick=nearBottom()||m.from===me;
-const ts=Number(m.createdAt)||Date.now();
-const label=dayLabel(ts);
-
-if(label!==lastDay){
-lastDay=label;
-const d=document.createElement("div");
-d.className="day";
-d.textContent=label;
-box.appendChild(d);
-}
-
-const mine=m.from===me;
-const el=document.createElement("div");
-el.className="msg "+(mine?"mine":"theirs");
-
-const content=document.createElement("span");
-content.textContent=String(m.text??"");
-
-const meta=document.createElement("div");
-meta.className="meta";
-
-const time=document.createElement("span");
-time.textContent=hhmm(ts);
-meta.appendChild(time);
-
-if(mine){
-const check=document.createElement("span");
-check.textContent="✓";
-meta.appendChild(check);
-}
-
-el.append(content,meta);
-box.appendChild(el);
-
-if(stick)scrollDown();
-
-if(!mine)markRead();
-}
-
-function markRead(){
-if(!me||!cid)return;
-
-clearTimeout(readTimer);
-
-readTimer=setTimeout(async()=>{
-try{
-const r=ref(db,"userConversations/"+me+"/"+cid);
-const s=await withTimeout(get(r),6000);
-
-if(s.exists()&&Number(s.val().unreadCount)>0){
-await withTimeout(update(r,{unreadCount:0}),6000);
-}
-}catch(e){
-console.warn("Lecture des messages :",e);
-}
-},500);
-}
-
-async function loadPeer(){
-const s=await withTimeout(
-get(ref(db,"users/"+other)),10000
+return new Date(timestamp).toLocaleTimeString(
+"fr-FR",
+{hour:"2-digit",minute:"2-digit"}
 );
 
-if(!s.exists()){
-throw new Error("Ce membre n'existe pas ou son profil est inaccessible.");
 }
 
-const p=s.val()||{};
+function formatDay(timestamp){
 
-const name=p.displayName||
+const d=new Date(timestamp);
+const today=new Date();
+const yesterday=new Date(Date.now()-86400000);
+
+if(d.toDateString()===today.toDateString()){
+return "Aujourd'hui";
+}
+
+if(d.toDateString()===yesterday.toDateString()){
+return "Hier";
+}
+
+return d.toLocaleDateString("fr-FR",{
+day:"numeric",
+month:"long",
+year:"numeric"
+});
+
+}
+
+/* ==================================
+   PROFIL DU CONTACT
+================================== */
+
+async function loadPeer(){
+
+const snap=await timeout(
+get(ref(db,"users/"+other)),
+10000
+);
+
+if(!snap.exists()){
+
+throw new Error(
+"Le profil de ce contact est introuvable dans la base de données."
+);
+
+}
+
+const p=snap.val()||{};
+
+const name=
+p.displayName||
 [p.prenom,p.nom].filter(Boolean).join(" ")||
 "Membre GENESIX";
 
 $("peerName").textContent=name;
 
-$("peerPhoto").src=p.photoURL||p.photo||
+$("peerPhoto").src=
+p.photoURL||
+p.photo||
 "https://ui-avatars.com/api/?name="+
-encodeURIComponent(name)+"&background=087bff&color=fff";
+encodeURIComponent(name)+
+"&background=087bff&color=fff";
 
 $("peerPhoto").onerror=()=>{
 $("peerPhoto").src=
@@ -392,96 +594,260 @@ $("peerPhoto").src=
 };
 
 return name;
+
 }
+
+/* ==================================
+   IDENTIFIER LE CONTACT
+================================== */
+
+async function resolveOther(){
+
+const uid=params.get("uid");
+
+if(uid)return uid;
+
+const conversationId=params.get("conversationId");
+
+if(!conversationId){
+
+throw new Error(
+"Aucun contact sélectionné. Retournez dans vos contacts."
+);
+
+}
+
+const snap=await timeout(
+get(ref(db,"userConversations/"+me+"/"+conversationId)),
+8000
+);
+
+if(!snap.exists()){
+
+throw new Error(
+"Cette discussion est introuvable dans votre liste."
+);
+
+}
+
+const data=snap.val()||{};
+
+if(data.otherUid)return data.otherUid;
+
+throw new Error(
+"Impossible de retrouver le membre associé à cette discussion."
+);
+
+}
+
+/* ==================================
+   BLOQUAGES
+================================== */
 
 async function checkBlocks(){
-try{
-const [mine,theirs]=await Promise.all([
-withTimeout(get(ref(db,"users/"+me+"/blockedUsers/"+other)),7000),
-withTimeout(get(ref(db,"users/"+other+"/blockedUsers/"+me)),7000)
-]);
 
-if(mine.exists()){
+try{
+
+const results=await timeout(
+Promise.all([
+get(ref(db,"users/"+me+"/blockedUsers/"+other)),
+get(ref(db,"users/"+other+"/blockedUsers/"+me))
+]),
+8000
+);
+
+if(results[0].exists()){
+
 canSend=false;
+
+input.disabled=true;
+input.placeholder="Contact bloqué";
+
 $("peerSub").textContent="Contact bloqué";
-input.placeholder="Vous avez bloqué ce contact";
-return "Vous avez bloqué ce contact. Débloquez-le pour lui écrire.";
+
+return "Vous avez bloqué ce contact.";
+
 }
 
-if(theirs.exists()){
+if(results[1].exists()){
+
 canSend=false;
-$("peerSub").textContent="Indisponible";
+
+input.disabled=true;
 input.placeholder="Envoi indisponible";
-return "Vous ne pouvez pas écrire à ce contact pour le moment.";
+
+$("peerSub").textContent="Indisponible";
+
+return "Vous ne pouvez pas écrire à ce contact.";
+
 }
 
 }catch(e){
-console.warn("Vérification blocages :",e);
+
+console.warn("Vérification des blocages:",e);
+
 }
 
 return "";
+
 }
 
-async function ensureConversation(){
-const conversationRef=ref(db,"conversations/"+cid);
+/* ==================================
+   CONVERSATION
+================================== */
 
-const snap=await withTimeout(get(conversationRef),10000);
+async function ensureConversation(){
+
+const conversationRef=ref(
+db,"conversations/"+cid
+);
+
+let snap;
+
+try{
+
+snap=await timeout(get(conversationRef),8000);
+
+}catch(e){
+
+console.warn("Lecture conversation:",e);
+
+throw new Error(
+"Impossible de vérifier cette conversation : "+
+errorText(e)
+);
+
+}
 
 if(snap.exists()){
+
 const data=snap.val()||{};
 const members=data.members||{};
 
-if(members[me]===true&&members[other]===true){
+if(
+members[me]===true&&
+members[other]===true
+){
+
 return;
+
 }
 
 throw new Error(
-"Cette conversation existe mais ses membres ne sont pas accessibles. Vérifiez les autorisations Firebase."
+"Les membres de cette conversation ne correspondent pas aux deux comptes."
 );
+
 }
 
-await withTimeout(set(conversationRef,{
+/*
+Création uniquement si la conversation
+n'existe pas. Ne jamais écraser les messages.
+*/
+
+await timeout(
+set(conversationRef,{
 members:{
 [me]:true,
 [other]:true
 },
 createdAt:Date.now()
-}),10000);
-}
-
-async function resolveOther(){
-const direct=params.get("uid");
-
-if(direct)return direct;
-
-const conversationId=params.get("conversationId");
-
-if(!conversationId)return null;
-
-const snap=await withTimeout(
-get(ref(db,"userConversations/"+me+"/"+conversationId)),
-8000
+}),
+10000
 );
 
-if(snap.exists()&&snap.val().otherUid){
-return snap.val().otherUid;
 }
 
-return conversationId.split("_").find(x=>x&&x!==me)||null;
+/* ==================================
+   AFFICHAGE MESSAGES
+================================== */
+
+function addMessage(id,message){
+
+if(!message||seen.has(id))return;
+
+if(
+typeof message.text!=="string"||
+!message.from
+)return;
+
+seen.add(id);
+
+const stick=nearBottom()||message.from===me;
+
+const timestamp=Number(message.createdAt)||Date.now();
+
+const day=formatDay(timestamp);
+
+if(day!==lastDay){
+
+lastDay=day;
+
+const separator=document.createElement("div");
+
+separator.className="day";
+separator.textContent=day;
+
+box.appendChild(separator);
+
+}
+
+const mine=message.from===me;
+
+const bubble=document.createElement("div");
+
+bubble.className="msg "+(mine?"mine":"theirs");
+
+const content=document.createElement("div");
+
+content.textContent=message.text;
+
+const meta=document.createElement("div");
+
+meta.className="meta";
+
+const time=document.createElement("span");
+
+time.textContent=formatTime(timestamp);
+
+meta.appendChild(time);
+
+if(mine){
+
+const check=document.createElement("span");
+
+check.textContent="✓";
+
+meta.appendChild(check);
+
+}
+
+bubble.append(content,meta);
+
+box.appendChild(bubble);
+
+if(stick)scrollBottom();
+
+if(!mine)markRead();
+
 }
 
 function listenMessages(){
-if(stopMessages){
-stopMessages();
-stopMessages=null;
+
+if(unsubscribe){
+
+unsubscribe();
+unsubscribe=null;
+
 }
 
 seen.clear();
 lastDay="";
 
-showNotice("Chargement des messages...");
+showLoading("Connexion aux messages...");
 
-const messagesRef=ref(db,"conversations/"+cid+"/messages");
+const messagesRef=ref(
+db,"conversations/"+cid+"/messages"
+);
 
 const q=query(
 messagesRef,
@@ -489,107 +855,111 @@ orderByKey(),
 limitToLast(300)
 );
 
-let received=false;
+let firstMessage=false;
 
-const timer=setTimeout(()=>{
-if(!received){
-showError("Le chargement des messages prend trop de temps. Vérifiez votre connexion.",true);
-}
-},12000);
+unsubscribe=onChildAdded(
+q,
+snap=>{
 
-stopMessages=onChildAdded(q,snap=>{
-received=true;
-clearTimeout(timer);
+firstMessage=true;
 
-const message=snap.val()||{};
+const loading=box.querySelector(".notice");
 
-if(message.from&&message.text!==undefined){
-addMessage(snap.key,message);
-}
-},error=>{
-clearTimeout(timer);
-console.error("Messages Firebase :",error);
-showError("Impossible de charger les messages. Vérifiez vos autorisations Firebase.",true);
-});
+if(loading)loading.remove();
 
-}
+addMessage(snap.key,snap.val());
 
-async function initialize(){
-if(!me)return;
+},
+error=>{
 
-initialized=false;
-canSend=true;
-refreshSend();
-
-if(stopMessages){
-stopMessages();
-stopMessages=null;
-}
-
-clearTimeout(startupTimer);
-
-showNotice("Ouverture de la conversation...");
-
-$("peerSub").textContent="Connexion...";
-
-try{
-other=await resolveOther();
-
-if(!other||other===me){
-location.replace("nouvelle-discussion.html");
-return;
-}
-
-cid=conversationIdFor(me,other);
-
-const name=await loadPeer();
-
-const blockMessage=await checkBlocks();
-
-await ensureConversation();
-
-if(blockMessage){
-input.disabled=true;
-}else{
-input.disabled=false;
-input.placeholder="Écrire un message...";
-}
-
-initialized=true;
-refreshSend();
-
-showHello(name);
-
-if(blockMessage){
-const n=document.createElement("div");
-n.className="notice";
-n.textContent=blockMessage;
-box.appendChild(n);
-}
-
-if(!blockMessage){
-$("peerSub").innerHTML='<span class="dot"></span> Discussion privée';
-}
-
-listenMessages();
-markRead();
-
-}catch(e){
-console.error("Initialisation conversation :",e);
-initialized=false;
-refreshSend();
+console.error("Firebase messages:",error);
 
 showError(
-e.message||"Impossible d'ouvrir cette conversation.",
-true
+"Erreur de réception : "+errorText(error)
 );
+
 }
+);
+
+/*
+Après quelques secondes sans message,
+afficher l'état vide.
+*/
+
+setTimeout(()=>{
+
+if(!firstMessage&&initialized&&seen.size===0){
+
+box.innerHTML=`
+<div class="hello">
+<span>👋</span>
+Cette conversation est prête.<br>
+Envoyez votre premier message !
+</div>
+`;
+
 }
 
-async function send(){
+},5000);
+
+}
+
+/* ==================================
+   MARQUER LU
+================================== */
+
+function markRead(){
+
+if(!me||!cid)return;
+
+clearTimeout(readTimer);
+
+readTimer=setTimeout(async()=>{
+
+try{
+
+const r=ref(
+db,"userConversations/"+me+"/"+cid
+);
+
+const snap=await timeout(get(r),6000);
+
+if(
+snap.exists()&&
+Number(snap.val().unreadCount)>0
+){
+
+await timeout(
+update(r,{unreadCount:0}),
+6000
+);
+
+}
+
+}catch(e){
+
+console.warn("Marquage lu:",e);
+
+}
+
+},500);
+
+}
+
+/* ==================================
+   ENVOYER MESSAGE
+================================== */
+
+async function sendMessage(){
+
 const text=input.value.trim();
 
-if(!text||!canSend||!initialized||sending)return;
+if(
+!text||
+!initialized||
+!canSend||
+sending
+)return;
 
 sending=true;
 refreshSend();
@@ -597,124 +967,388 @@ refreshSend();
 const now=Date.now();
 
 try{
+
 const messageRef=push(
 ref(db,"conversations/"+cid+"/messages")
 );
 
-await withTimeout(set(messageRef,{
+await timeout(
+set(messageRef,{
 from:me,
-text,
+text:text,
 createdAt:now
-}),12000);
+}),
+12000
+);
 
-// Une fois le message enregistré, vider le champ.
-// Les aperçus sont mis à jour indépendamment.
+/*
+Le message est maintenant enregistré.
+*/
+
 input.value="";
 autosize();
 
-refreshSend();
+const preview=
+text.length>80?
+text.substring(0,80)+"…":
+text;
 
-const preview=text.length>80?
-text.slice(0,80)+"…":text;
+/*
+Mettre à jour l'index de l'expéditeur.
+*/
 
 try{
-await withTimeout(update(
-ref(db,"userConversations/"+me+"/"+cid),{
+
+await timeout(
+update(
+ref(db,"userConversations/"+me+"/"+cid),
+{
 type:"person",
 otherUid:other,
 lastMessage:preview,
 lastMessageAt:now,
 unreadCount:0,
 active:true
-}),8000);
+}
+),
+7000
+);
+
 }catch(e){
-console.warn("Mise à jour aperçu expéditeur :",e);
+
+console.warn("Index expéditeur:",e);
+
 }
 
+/*
+Mettre à jour l'index du destinataire.
+*/
+
 try{
-await withTimeout(update(
-ref(db,"userConversations/"+other+"/"+cid),{
+
+await timeout(
+update(
+ref(db,"userConversations/"+other+"/"+cid),
+{
 type:"person",
 otherUid:me,
 lastMessage:preview,
 lastMessageAt:now,
 unreadCount:increment(1),
 active:true
-}),8000);
+}
+),
+7000
+);
+
 }catch(e){
-console.warn("Mise à jour aperçu destinataire :",e);
+
+console.warn("Index destinataire:",e);
+
 }
 
 }catch(e){
-console.error("Envoi message :",e);
-alert("Impossible d'envoyer le message. Vérifiez votre connexion ou les autorisations Firebase.");
+
+console.error("Envoi message:",e);
+
+alert(
+"Message non envoyé : "+errorText(e)
+);
+
 }
 
 sending=false;
 refreshSend();
+
 }
 
-sendBtn.addEventListener("click",send);
+/* ==================================
+   INITIALISATION
+================================== */
+
+async function initialize(){
+
+if(!me)return;
+
+if(started&&initialized)return;
+
+started=true;
+initialized=false;
+canSend=true;
+
+refreshSend();
+
+if(unsubscribe){
+
+unsubscribe();
+unsubscribe=null;
+
+}
+
+showLoading("Ouverture de la conversation...");
+
+$("peerSub").textContent="Connexion...";
+
+try{
+
+/* 1. Identifier le contact */
+
+other=await resolveOther();
+
+if(!other||other===me){
+
+throw new Error(
+"Le contact sélectionné est invalide."
+);
+
+}
+
+/* 2. Calculer l'identifiant officiel */
+
+cid=conversationIdFor(me,other);
+
+/* 3. Charger son profil */
+
+const name=await loadPeer();
+
+/* 4. Vérifier les blocages */
+
+const blockMessage=await checkBlocks();
+
+/* 5. Vérifier/créer la conversation */
+
+await ensureConversation();
+
+/* 6. Activer la page */
+
+initialized=true;
+
+$("peerSub").innerHTML=
+'<span class="dot"></span> Discussion privée';
+
+if(blockMessage){
+
+input.disabled=true;
+
+}else{
+
+input.disabled=false;
+input.placeholder="Écrire un message...";
+
+}
+
+/* 7. Charger les messages */
+
+listenMessages();
+
+refreshSend();
+
+if(blockMessage){
+
+const warning=document.createElement("div");
+
+warning.className="notice";
+warning.textContent=blockMessage;
+
+box.appendChild(warning);
+
+}
+
+markRead();
+
+}catch(e){
+
+started=false;
+initialized=false;
+
+console.error("Initialisation:",e);
+
+$("peerSub").textContent="Erreur de connexion";
+
+showError(errorText(e),true);
+
+refreshSend();
+
+}
+
+}
+
+/* ==================================
+   AUTHENTIFICATION ROBUSTE
+================================== */
+
+async function startApplication(){
+
+showLoading("Vérification de votre session Firebase...");
+
+try{
+
+/*
+authStateReady attend que Firebase ait
+terminé de restaurer la session persistante.
+*/
+
+if(typeof auth.authStateReady==="function"){
+
+await timeout(auth.authStateReady(),12000);
+
+me=auth.currentUser?.uid||null;
+
+}else{
+
+/*
+Compatibilité si authStateReady n'existe pas.
+*/
+
+me=await timeout(
+new Promise((resolve,reject)=>{
+
+const unsubscribeAuth=
+import("./assets/js/firebase.js").then(module=>{
+
+return module.onAuthStateChanged(
+auth,
+user=>{
+unsubscribeAuthSafe();
+resolve(user?.uid||null);
+}
+);
+
+});
+
+let stopAuth=null;
+
+function unsubscribeAuthSafe(){
+
+if(stopAuth)stopAuth();
+
+}
+
+unsubscribeAuth.then(fn=>{
+stopAuth=fn;
+});
+
+}),
+12000
+);
+
+}
+
+if(!me){
+
+location.replace("login.html");
+
+return;
+
+}
+
+$("peerSub").textContent="Session connectée";
+
+await initialize();
+
+}catch(e){
+
+console.error("Authentification:",e);
+
+$("peerSub").textContent="Connexion impossible";
+
+showError(
+"Impossible de vérifier votre session Firebase : "+
+errorText(e),
+true
+);
+
+}
+
+}
+
+/* ==================================
+   INTERFACE
+================================== */
+
+$("backBtn").addEventListener("click",()=>{
+
+location.href="discussions.html";
+
+});
+
+sendBtn.addEventListener("click",sendMessage);
 
 input.addEventListener("input",()=>{
+
 autosize();
 refreshSend();
+
 });
 
 input.addEventListener("keydown",e=>{
-if(e.key==="Enter"&&!e.shiftKey&&!/Mobi|Android/i.test(navigator.userAgent)){
+
+if(
+e.key==="Enter"&&
+!e.shiftKey&&
+/Mobi|Android/i.test(navigator.userAgent)===false
+){
+
 e.preventDefault();
-send();
+sendMessage();
+
 }
+
 });
 
 const EMOJIS=[
-"😀","😂","😍","🥰","😎","🤔","😢","😡",
-"👍","👏","🙏","🔥","🎉","❤️","💙","😴",
-"🤝","💪","🙌","✨","😅","🤗","😘","👋"
+"😀","😂","😍","🥰","😎","🤔",
+"😢","😡","👍","👏","🙏","🔥",
+"🎉","❤️","💙","😴","🤝","💪",
+"🙌","✨","😅","🤗","😘","👋"
 ];
 
-EMOJIS.forEach(e=>{
-const b=document.createElement("button");
-b.type="button";
-b.textContent=e;
-b.addEventListener("click",()=>{
-input.value+=e;
+EMOJIS.forEach(emoji=>{
+
+const button=document.createElement("button");
+
+button.type="button";
+button.textContent=emoji;
+
+button.addEventListener("click",()=>{
+
+input.value+=emoji;
 input.focus();
+
 autosize();
 refreshSend();
+
 });
-$("emojis").appendChild(b);
+
+$("emojis").appendChild(button);
+
 });
 
 $("emojiBtn").addEventListener("click",()=>{
+
 $("emojis").classList.toggle("show");
+
 });
 
-$("backBtn").addEventListener("click",()=>{
-location.href="discussions.html";
-});
+/* ==================================
+   LANCEMENT
+================================== */
 
-onAuthStateChanged(auth,user=>{
-if(!user){
-location.replace("login.html");
-return;
-}
+sendBtn.disabled=true;
 
-if(me===user.uid&&initialized)return;
-
-me=user.uid;
-initialize();
-});
+startApplication();
 
 window.addEventListener("pagehide",()=>{
-if(stopMessages)stopMessages();
+
+if(unsubscribe)unsubscribe();
+
 clearTimeout(readTimer);
-clearTimeout(startupTimer);
+
 });
 
 </script>
 
 <script src="./assets/js/icons.js" defer></script>
+
 </body>
 </html>
