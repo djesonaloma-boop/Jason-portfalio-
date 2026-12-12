@@ -3,291 +3,226 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#050914">
 <title>GENESIX — Conversation</title>
 <style>
-:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--border:rgba(0,207,255,.15);--mine:#0a63d6;--mine-text:#fff;--theirs:#14233b}
-body.white{--bg:#eef2f8;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef;--mine:#087bdb;--mine-text:#fff;--theirs:#fff}
-body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929;--mine:#0a63d6;--mine-text:#fff;--theirs:#1b1b1b}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;display:flex;flex-direction:column;height:100dvh}
-button{cursor:pointer;font-family:inherit}
-header{flex:none;background:var(--surface);padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
-.back{width:40px;height:40px;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:12px;font-size:22px;display:grid;place-items:center;flex:none}
-.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--surface2);flex:none}
-.who{flex:1;min-width:0}.who strong{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.who small{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);margin-top:3px}
-.head-actions{display:flex;gap:6px}.head-call{width:39px;height:39px;border:1px solid var(--border);background:var(--surface2);color:var(--primary);border-radius:12px;font-size:18px;flex:none}
-#messages{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:4px;max-width:650px;width:100%;margin:0 auto}
-.day{align-self:center;font-size:11px;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:4px 11px;margin:10px 0 6px}
-.msg{max-width:78%;padding:9px 12px 6px;border-radius:16px;font-size:14px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap;position:relative}
-.msg.mine{align-self:flex-end;background:var(--mine);color:var(--mine-text);border-bottom-right-radius:5px}
-.msg.theirs{align-self:flex-start;background:var(--theirs);border:1px solid var(--border);border-bottom-left-radius:5px}
-.meta{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:10px;opacity:.7;margin-top:3px}
-.notice,.hello{align-self:center;text-align:center;color:var(--muted);font-size:12px;line-height:1.7;padding:30px 20px}
-.hello b{display:block;font-size:40px;margin-bottom:8px}
-.composer{flex:none;background:var(--surface);border-top:1px solid var(--border);padding:9px 10px;padding-bottom:calc(9px + env(safe-area-inset-bottom))}
-.composer-in{max-width:650px;margin:auto;display:flex;align-items:flex-end;gap:8px}
-.tool{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--primary);display:grid;place-items:center;flex:none}
-textarea{flex:1;max-height:120px;min-height:42px;resize:none;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:21px;padding:11px 15px;font-size:14px;font-family:inherit;outline:none;line-height:1.35}
-textarea::placeholder{color:var(--muted)}
-.send{width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(135deg,#0077ff,#00cfff);color:#fff;display:grid;place-items:center;flex:none}
-.send:disabled{opacity:.4}
-.emojis{display:none;max-width:650px;margin:0 auto 8px;flex-wrap:wrap;gap:4px;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:8px}
-.emojis.show{display:flex}
-.emojis button{border:0;background:transparent;font-size:24px;width:40px;height:40px;border-radius:10px}
-.emojis button:active{background:var(--surface)}
-.tool:disabled{opacity:.45}.media-preview{max-width:220px;max-height:260px;border-radius:12px;display:block;margin:3px 0}.audio-player{width:220px;max-width:100%;height:38px}
+:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--border:rgba(0,207,255,.15);--mine:#0877e8;--theirs:#14233b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;height:100dvh;overflow:hidden}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button{font-family:inherit;cursor:pointer}
+header{height:66px;flex:none;display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--surface);border-bottom:1px solid var(--border)}
+.back{width:40px;height:40px;border:1px solid var(--border);border-radius:13px;background:var(--surface2);color:var(--text);font-size:24px}
+.avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--surface2)}
+.who{flex:1;min-width:0}.who strong{display:block;font-size:16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.who small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#00d68f;margin-right:5px}
+.iconBtn{width:42px;height:42px;border:0;background:transparent;color:var(--primary);font-size:22px}
+#messages{flex:1;max-width:700px;width:100%;margin:auto;padding:15px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.day{align-self:center;padding:5px 12px;border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--muted);font-size:11px;margin:8px 0}
+.msg{max-width:82%;padding:9px 12px 6px;border-radius:16px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word;position:relative;cursor:pointer}
+.mine{align-self:flex-end;background:var(--mine);color:#fff;border-bottom-right-radius:5px}
+.theirs{align-self:flex-start;background:var(--theirs);border:1px solid var(--border);border-bottom-left-radius:5px}
+.replyBox{font-size:12px;opacity:.8;border-left:3px solid #00cfff;padding-left:8px;margin-bottom:6px}
+.react{position:absolute;bottom:-10px;right:8px;background:#1e293b;border-radius:999px;padding:2px 6px;font-size:13px}
+.meta{display:flex;justify-content:flex-end;gap:5px;font-size:10px;opacity:.8;margin-top:4px}
+.meta .ticks{color:#fff;font-weight:bold}.meta .ticks.read{color:#00ff88}
+.notice{text-align:center;color:var(--muted);padding:30px;font-size:13px}
+#replyBar{display:none;background:#101e34;border-top:1px solid var(--border);padding:8px 12px;font-size:13px;align-items:center;gap:10px}#replyBar.show{display:flex}#replyBar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#replyBar button{background:none;border:0;color:#fff;font-size:18px}
+.composer{flex:none;background:var(--surface);border-top:1px solid var(--border);padding:9px 10px}
+.composer-in{display:flex;align-items:flex-end;gap:8px;max-width:700px;margin:auto}
+textarea{flex:1;min-height:46px;max-height:120px;resize:none;border:1px solid var(--border);border-radius:25px;padding:13px 15px;background:var(--surface2);color:var(--text);font-size:15px;outline:none}
+.send{width:46px;height:46px;border:0;border-radius:50%;background:linear-gradient(135deg,#0077ff,#00cfff);color:#fff;font-size:20px}.send:disabled{opacity:.35}
+/* Menu 3 points + React */
+.menu{position:fixed;top:70px;right:10px;background:#101e34;border:1px solid var(--border);border-radius:14px;display:none;flex-direction:column;z-index:99;overflow:hidden}.menu.show{display:flex}.menu button{padding:13px 18px;background:none;border:0;color:#fff;text-align:left;font-size:14px;border-bottom:1px solid var(--border)}.menu button:last-child{border:0}.menu button.danger{color:#ff5a5a}
+.reactBar{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#101e34;border:1px solid var(--border);border-radius:999px;padding:8px 10px;display:none;gap:6px;z-index:99}.reactBar.show{display:flex}.reactBar button{background:none;border:0;font-size:26px}
+.actionBar{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#101e34;border:1px solid var(--border);border-radius:14px;display:none;gap:4px;padding:8px;z-index:99}.actionBar.show{display:flex}.actionBar button{background:#1e293b;border:0;color:#fff;padding:10px 12px;border-radius:10px;font-size:13px}
 </style>
 </head>
 <body>
 <header>
-  <button class="back" id="backBtn" aria-label="Retour">‹</button>
-  <img class="avatar" id="peerPhoto" alt="" src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff">
-  <div class="who"><strong id="peerName">Conversation</strong><small><span id="peerSub">Discussion privée</span></small></div>
-  <div class="head-actions"><button class="head-call" id="voiceCall" title="Appel vocal">☎</button><button class="head-call" id="videoCall" title="Appel vidéo">▣</button></div>
+<button class="back" id="backBtn">‹</button>
+<img class="avatar" id="peerPhoto" src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff">
+<div class="who"><strong id="peerName">Conversation</strong><small id="peerSub">Connexion...</small></div>
+<button class="iconBtn" id="callBtn">📞</button>
+<button class="iconBtn" id="menuBtn">⋮</button>
 </header>
 
-<div id="messages"><div class="notice" id="loading">Chargement de la conversation...</div></div>
-
-<div class="composer">
-  <div class="emojis" id="emojis"></div>
-  <div class="composer-in">
-    <button class="tool" id="emojiBtn" type="button" aria-label="Emojis">😊</button>
-    <button class="tool" id="photoBtn" type="button" aria-label="Envoyer une photo">▧</button><input id="photoInput" type="file" accept="image/*" hidden>
-    <textarea id="input" rows="1" placeholder="Écrire un message..." maxlength="2000"></textarea>
-    <button class="tool" id="micBtn" type="button" aria-label="Enregistrer un vocal">🎙</button>
-    <button class="send" id="sendBtn" type="button" aria-label="Envoyer" disabled>➜</button>
-  </div>
+<div class="menu" id="menu">
+<button id="mProfil">👤 Voir profil</button>
+<button id="mBloquer">🚫 Bloquer</button>
+<button id="mDebloquer" style="display:none">✅ Débloquer</button>
+<button id="mSupprimer" class="danger">🗑️ Supprimer conversation</button>
 </div>
 
-<script>
-const t=localStorage.getItem("genesix_theme")||"dark";
-if(t==="white")document.body.classList.add("white");
-if(t==="black")document.body.classList.add("black");
-</script>
+<div id="messages"><div class="notice">Chargement...</div></div>
+
+<div id="replyBar"><span>↩️</span><b id="replyText"></b><button id="cancelReply">✕</button></div>
+
+<div class="composer"><div class="composer-in">
+<textarea id="input" rows="1" placeholder="Écrire un message..."></textarea>
+<button class="send" id="sendBtn" disabled>➜</button>
+</div></div>
+
+<div class="reactBar" id="reactBar">
+<button data-r="❤️">❤️</button><button data-r="😂">😂</button><button data-r="😮">😮</button><button data-r="😢">😢</button><button data-r="👍">👍</button><button data-r="🔥">🔥</button>
+</div>
+<div class="actionBar" id="actionBar"><button id="btnReply">↩️ Répondre</button><button id="btnReact">❤️ Réagir</button><button id="btnCopy">📋 Copier</button></div>
+
 <script type="module">
-import {
-  auth,db,ref,get,set,update,push,onValue,onChildAdded,query,orderByKey,limitToLast,
-  increment,onAuthStateChanged,conversationIdFor,uploadUserFile
-} from "./assets/js/firebase.js";
-
+import {auth,db,ref,get,set,update,push,onChildAdded,onValue,query,orderByKey,limitToLast,increment,conversationIdFor,remove} from "./assets/js/firebase.js";
 const $=id=>document.getElementById(id);
-const box=$("messages"),input=$("input"),sendBtn=$("sendBtn");
+const box=$("messages"), input=$("input"), sendBtn=$("sendBtn");
 const params=new URLSearchParams(location.search);
+let me=localStorage.getItem("genesix_uid")||localStorage.getItem("jasonbook_uid")||localStorage.getItem("uid");
+let other=params.get("uid"), cid=null, replyTo=null, selectedMsg=null, selectedKey=null, allMsgs={}, lastDay="", seen=new Set(), peerOnline=false, peerLastSeen=0;
 
-let me=null,other=null,cid=null,canSend=true,lastDay="",seen=new Set(),stop=null;
+// Auth fallback
+try{ if(auth.authStateReady) await auth.authStateReady(); if(auth.currentUser) me=auth.currentUser.uid; }catch(e){}
+if(!me) location.replace("login.html");
+if(!other) { box.innerHTML="<p class='notice'>Aucun contact</p>"; throw new Error("no uid"); }
+cid=conversationIdFor(me,other);
 
-$("backBtn").addEventListener("click",()=>{location.href="discussions.html"});
+// Nom + photo depuis URL (vite)
+const nomUrl=params.get("nom") ? decodeURIComponent(params.get("nom")) : "Membre GENESIX";
+$("peerName").textContent=nomUrl;
+$("peerPhoto").src="https://ui-avatars.com/api/?name="+encodeURIComponent(nomUrl)+"&background=087bff&color=fff";
+// Charger vrai profil
+get(ref(db,"publicProfiles/"+other)).then(s=>{ if(s.exists()){ const p=s.val(); const n=p.displayName||[p.prenom,p.nom].filter(Boolean).join(" ")||nomUrl; $("peerName").textContent=n; if(p.photo||p.photoURL) $("peerPhoto").src=p.photo||p.photoURL; } });
 
-const EMOJIS=["😀","😂","😍","🥰","😎","🤔","😢","😡","👍","👏","🙏","🔥","🎉","❤️","💙","😴","🤝","💪","🙌","✨","😅","🤗","😘","👋"];
-EMOJIS.forEach(e=>{
-  const b=document.createElement("button");b.type="button";b.textContent=e;
-  b.addEventListener("click",()=>{input.value+=e;input.focus();refreshSend()});
-  $("emojis").appendChild(b);
+// ✅ EN LIGNE / VU IL Y A...
+// On met à jour ma présence
+set(ref(db,"publicProfiles/"+me+"/online"),true);
+set(ref(db,"publicProfiles/"+me+"/lastSeen"),Date.now());
+setInterval(()=>{ set(ref(db,"publicProfiles/"+me+"/lastSeen"),Date.now()); },30000);
+window.addEventListener("beforeunload",()=>{ set(ref(db,"publicProfiles/"+me+"/online"),false); });
+
+onValue(ref(db,"publicProfiles/"+other), snap=>{
+  const p=snap.val()||{};
+  peerOnline=p.online===true;
+  peerLastSeen=p.lastSeen||0;
+  if(peerOnline){ $("peerSub").innerHTML='<span class="dot"></span> En ligne'; }
+  else if(peerLastSeen){
+    const diff=Math.floor((Date.now()-peerLastSeen)/60000);
+    if(diff<1) $("peerSub").textContent="Vu à l'instant";
+    else if(diff<60) $("peerSub").textContent="Vu il y a "+diff+" min";
+    else { const d=new Date(peerLastSeen); $("peerSub").textContent="Vu à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}); }
+  } else $("peerSub").textContent="Discussion privée";
+  renderTicks();
 });
-$("emojiBtn").addEventListener("click",()=>$("emojis").classList.toggle("show"));
+function formatDay(t){ const d=new Date(t), today=new Date(), y=new Date(Date.now()-86400000); if(d.toDateString()===today.toDateString())return "Aujourd'hui"; if(d.toDateString()===y.toDateString())return "Hier"; return d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"}); }
+function formatTime(t){ return new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}); }
 
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function hhmm(ts){return new Date(ts).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}
-function dayLabel(ts){
-  const d=new Date(ts),n=new Date(),y=new Date(Date.now()-864e5);
-  if(d.toDateString()===n.toDateString())return "Aujourd'hui";
-  if(d.toDateString()===y.toDateString())return "Hier";
-  return d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+// ✅ AFFICHAGE AVEC 2 COCHES + REACTION + REPONSE
+function render(){
+  box.innerHTML="";
+  const arr=Object.entries(allMsgs).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
+  if(!arr.length){ box.innerHTML="<div class='notice'>👋 Conversation prête.<br>Envoie ton premier message</div>"; return; }
+  lastDay="";
+  arr.forEach(([key,m])=>{
+    const day=formatDay(m.createdAt||Date.now());
+    if(day!==lastDay){ lastDay=day; const s=document.createElement("div"); s.className="day"; s.textContent=day; box.appendChild(s); }
+    const mine=m.from===me;
+    const div=document.createElement("div"); div.className="msg "+(mine?"mine":"theirs");
+    // Réponse citée
+    if(m.replyTo){ const rb=document.createElement("div"); rb.className="replyBox"; rb.textContent="↩️ "+m.replyTo; div.appendChild(rb); }
+    const c=document.createElement("div"); c.textContent=m.text||""; div.appendChild(c);
+    // Reaction
+    if(m.reaction){ const r=document.createElement("div"); r.className="react"; r.textContent=m.reaction; div.appendChild(r); }
+    const meta=document.createElement("div"); meta.className="meta";
+    const tm=document.createElement("span"); tm.textContent=formatTime(m.createdAt||Date.now());
+    meta.appendChild(tm);
+    if(mine){
+      const tick=document.createElement("span"); tick.className="ticks "+(m.read?"read":"");
+      // ✅ 1 coche = envoyé, ✅✅ = lu / reçu
+      tick.textContent=m.read?"✓✓":"✓";
+      tick.id="tick-"+key;
+      meta.appendChild(tick);
+    }
+    div.appendChild(meta);
+    div.onclick=()=>{ selectedMsg=m; selectedKey=key; $("actionBar").classList.add("show"); $("reactBar").classList.remove("show"); };
+    box.appendChild(div);
+  });
+  box.scrollTop=box.scrollHeight;
 }
-function refreshSend(){sendBtn.disabled=!canSend||!input.value.trim()}
-function autosize(){input.style.height="auto";input.style.height=Math.min(input.scrollHeight,120)+"px"}
-function nearBottom(){return box.scrollHeight-box.scrollTop-box.clientHeight<140}
-function scrollDown(){box.scrollTop=box.scrollHeight}
-
-function addMessage(id,m){
-  if(seen.has(id))return;seen.add(id);
-  const l=$("loading");if(l)l.remove();
-  const h=$("hello");if(h)h.remove();
-  const stick=nearBottom()||m.from===me;
-  const ts=Number(m.createdAt)||Date.now();
-  const label=dayLabel(ts);
-  if(label!==lastDay){
-    lastDay=label;
-    const d=document.createElement("div");d.className="day";d.textContent=label;box.appendChild(d);
-  }
-  const mine=m.from===me;
-  const el=document.createElement("div");
-  el.className="msg "+(mine?"mine":"theirs");
-  if(m.type==="image"&&m.url){const a=document.createElement("a");a.href=m.url;a.target="_blank";a.rel="noopener";const img=document.createElement("img");img.className="media-preview";img.src=m.url;img.alt="Photo reçue";a.appendChild(img);el.appendChild(a)}
-  else if(m.type==="audio"&&m.url){const audio=document.createElement("audio");audio.className="audio-player";audio.controls=true;audio.src=m.url;el.appendChild(audio)}
-  else {const text=document.createElement("div");text.textContent=m.text||"";el.appendChild(text)}
-  const meta=document.createElement("div");meta.className="meta";meta.textContent=hhmm(ts);el.appendChild(meta);
-  box.appendChild(el);
-  if(stick)scrollDown();
-  if(!mine)markRead();
-}
-
-let readTimer=null;
-function markRead(){
-  clearTimeout(readTimer);
-  readTimer=setTimeout(async()=>{
-    try{
-      const r=ref(db,"userConversations/"+me+"/"+cid);
-      const s=await get(r);
-      if(s.exists()&&Number(s.val().unreadCount)>0)await update(r,{unreadCount:0});
-    }catch(e){}
-  },400);
-}
-
-function showHello(name){
-  box.innerHTML=`<div class="hello" id="hello"><b>👋</b>Dites bonjour à ${esc(name)} !<br>Vos messages sont réservés à vous deux.</div>`;
-}
-
-async function loadPeer(){
-  let p={};
-  try{const s=await get(ref(db,"users/"+other));if(s.exists())p=s.val()}catch(e){}
-  const name=p.displayName||[p.prenom,p.nom].filter(Boolean).join(" ")||"Membre GENESIX";
-  $("peerName").textContent=name;
-  $("peerPhoto").src=p.photoURL||p.photo||"https://ui-avatars.com/api/?name="+encodeURIComponent(name)+"&background=087bff&color=fff";
-  return {name,profile:p};
-}
-
-async function checkBlocks(name){
-  try{
-    const [mine,theirs]=await Promise.all([
-      get(ref(db,"users/"+me+"/blockedUsers/"+other)),
-      get(ref(db,"users/"+other+"/blockedUsers/"+me))
-    ]);
-    if(mine.exists()){canSend=false;$("peerSub").textContent="Contact bloqué";return "Vous avez bloqué "+name+". Débloquez ce contact pour lui écrire."}
-    if(theirs.exists()){canSend=false;$("peerSub").textContent="Indisponible";return "Vous ne pouvez pas écrire à ce contact pour le moment."}
-  }catch(e){}
-  return "";
-}
-
-async function ensureConversation(){
-  let ok=false;
-  try{const s=await get(ref(db,"conversations/"+cid+"/members"));ok=s.exists()&&s.val()[me]===true}catch(e){ok=false}
-  if(ok)return;
-  await set(ref(db,"conversations/"+cid),{
-    members:{[me]:true,[other]:true},
-    createdAt:Date.now()
+function renderTicks(){
+  // Si l'autre est en ligne, les messages passent en ✓✓ (reçu), si il a ouvert, on les marque lus
+  Object.entries(allMsgs).forEach(([k,m])=>{
+    if(m.from===me && !m.read && peerOnline){
+      // On ne marque pas lu automatiquement, juste reçu -> on garde ✓, mais on colore si lu
+    }
   });
 }
 
-async function resolveOther(){
-  const asUid=params.get("uid");
-  if(asUid)return asUid;
-  const id=params.get("conversationId");
-  if(!id)return null;
-  try{
-    const s=await get(ref(db,"userConversations/"+me+"/"+id));
-    if(s.exists()&&s.val().otherUid)return s.val().otherUid;
-  }catch(e){}
-  return id.split("_").find(x=>x&&x!==me)||null;
-}
+// Ecoute messages
+const q=query(ref(db,"conversations/"+cid+"/messages"),orderByKey(),limitToLast(300));
+onChildAdded(q, snap=>{
+  allMsgs[snap.key]=snap.val();
+  render();
+  // Si c'est moi qui reçois et que je suis là, je marque lu -> l'autre verra ✓✓ bleu
+  const m=snap.val();
+  if(m.from!==me){
+    update(ref(db,"conversations/"+cid+"/messages/"+snap.key),{read:true});
+    update(ref(db,"userConversations/"+me+"/"+cid),{unreadCount:0});
+  }
+});
+// Ecoute changement read en temps réel
+onValue(ref(db,"conversations/"+cid+"/messages"), snap=>{
+  if(snap.exists()){ allMsgs=snap.val(); render(); }
+});
 
+// ✅ ENVOYER
 async function send(){
-  const text=input.value.trim();
-  if(!text||!canSend)return;
-  input.value="";autosize();refreshSend();$("emojis").classList.remove("show");
+  const txt=input.value.trim(); if(!txt) return;
   const now=Date.now();
-  try{
-    const r=push(ref(db,"conversations/"+cid+"/messages"));
-    await set(r,{from:me,text,createdAt:now});
-    const preview=text.length>80?text.slice(0,80)+"…":text;
-    await update(ref(db,"userConversations/"+me+"/"+cid),{
-      type:"person",otherUid:other,lastMessage:preview,lastMessageAt:now,unreadCount:0,active:true
-    });
-    // L'index de l'autre utilisateur sera créé à sa première ouverture
-    // pour respecter les règles qui limitent chaque compte à ses propres données.
-  }catch(e){
-    console.error("Envoi :",e);
-    input.value=text;autosize();refreshSend();
-    alert("Message non envoyé. Vérifiez votre connexion et les règles Firebase.");
-  }
+  const data={from:me,text:txt,createdAt:now,read:false};
+  if(replyTo){ data.replyTo=replyTo.text; data.replyToId=replyTo.key; }
+  const r=push(ref(db,"conversations/"+cid+"/messages"));
+  await set(r,data);
+  input.value=""; replyTo=null; $("replyBar").classList.remove("show");
+  update(ref(db,"userConversations/"+me+"/"+cid),{type:"person",otherUid:other,lastMessage:txt.slice(0,80),lastMessageAt:now,unreadCount:0,active:true});
+  update(ref(db,"userConversations/"+other+"/"+cid),{type:"person",otherUid:me,lastMessage:txt.slice(0,80),lastMessageAt:now,unreadCount:increment(1),active:true});
+  // Assure conversation existe
+  set(ref(db,"conversations/"+cid+"/members"),{[me]:true,[other]:true});
 }
+sendBtn.onclick=send;
+input.addEventListener("input",()=>{ sendBtn.disabled=!input.value.trim(); input.style.height="auto"; input.style.height=Math.min(input.scrollHeight,120)+"px"; });
+input.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); send(); } });
 
-// Envoi de photos et de notes vocales via Firebase Storage.
-async function uploadAndSend(file,type){
- if(!file||!canSend)return;
- if(file.size>20*1024*1024){alert("Fichier trop volumineux (maximum 20 Mo).");return;}
- const buttons=[$("photoBtn"),$("micBtn"),sendBtn];buttons.forEach(b=>b.disabled=true);
- try{
-  const url=await uploadUserFile(file,"conversations/"+cid);
-  const now=Date.now(),r=push(ref(db,"conversations/"+cid+"/messages"));
-  const payload={from:me,type,url,createdAt:now,fileName:file.name||type};
-  await set(r,payload);
-  const preview=type==="image"?"📷 Photo":"🎙 Message vocal";
-  await update(ref(db,"userConversations/"+me+"/"+cid),{type:"person",otherUid:other,lastMessage:preview,lastMessageAt:now,unreadCount:0,active:true});
- }catch(e){console.error("Média:",e);alert("Envoi impossible : "+(e.message||"vérifiez Firebase Storage et ses règles."));}
- finally{buttons.forEach(b=>b.disabled=false);refreshSend();}
-}
-$("photoBtn").addEventListener("click",()=>$ ("photoInput").click());
-$("photoInput").addEventListener("change",async e=>{const f=e.target.files?.[0];if(f)await uploadAndSend(f,"image");e.target.value="";});
-let recorder=null,recordChunks=[],recordStream=null;
-$("micBtn").addEventListener("click",async()=>{
- const b=$("micBtn");
- if(recorder&&recorder.state==="recording"){recorder.stop();b.textContent="🎙";b.title="Enregistrer un vocal";return;}
- if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){alert("L'enregistrement vocal n'est pas pris en charge par ce navigateur. Ouvre GENESIX en HTTPS.");return;}
- try{
-  recordStream=await navigator.mediaDevices.getUserMedia({audio:true});
-  recordChunks=[];recorder=new MediaRecorder(recordStream);
-  recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};
-  recorder.onstop=async()=>{const blob=new Blob(recordChunks,{type:recorder.mimeType||"audio/webm"});recordStream?.getTracks().forEach(t=>t.stop());recordStream=null;if(blob.size)await uploadAndSend(new File([blob],"message-vocal.webm",{type:blob.type}),"audio");};
-  recorder.start();b.textContent="■";b.title="Arrêter et envoyer";
- }catch(e){console.error(e);alert("Micro inaccessible. Autorise le microphone dans Android et le navigateur.");}
+// ✅ REPONDRE / REAGIR / COPIER
+$("btnReply").onclick=()=>{
+  replyTo={key:selectedKey,text:selectedMsg.text};
+  $("replyText").textContent=selectedMsg.text;
+  $("replyBar").classList.add("show");
+  $("actionBar").classList.remove("show");
+  input.focus();
+};
+$("cancelReply").onclick=()=>{ replyTo=null; $("replyBar").classList.remove("show"); };
+$("btnReact").onclick=()=>{ $("actionBar").classList.remove("show"); $("reactBar").classList.add("show"); };
+document.querySelectorAll("#reactBar button").forEach(b=>{
+  b.onclick=async ()=>{
+    if(selectedKey) await update(ref(db,"conversations/"+cid+"/messages/"+selectedKey),{reaction:b.dataset.r});
+    $("reactBar").classList.remove("show");
+  };
 });
-async function startCall(type){
- if(!me||!other)return;
- try{
-  const callId=push(ref(db,"userCalls/"+me));
-  const now=Date.now();
-  await set(callId,{otherUid:other,type,status:"outgoing",createdAt:now});
-  // Invitation de signalisation : un service WebRTC/écran d'appel est nécessaire pour établir l'audio/vidéo en direct.
-  await set(ref(db,"callInvitations/"+other+"/"+callId.key),{callId:callId.key,from:me,type,status:"ringing",createdAt:now});
-  alert(type==="video"?"Invitation d'appel vidéo envoyée. L'appel en direct nécessite le module WebRTC côté destinataire.":"Invitation d'appel vocal envoyée. L'appel en direct nécessite le module WebRTC côté destinataire.");
- }catch(e){console.error(e);alert("Impossible d'envoyer l'invitation : vérifie les règles Firebase.");}
-}
-$("voiceCall").addEventListener("click",()=>startCall("audio"));
-$("videoCall").addEventListener("click",()=>startCall("video"));
+$("btnCopy").onclick=()=>{ navigator.clipboard.writeText(selectedMsg.text); $("actionBar").classList.remove("show"); };
+document.addEventListener("click",e=>{ if(!e.target.closest(".msg") && !e.target.closest("#actionBar") && !e.target.closest("#reactBar")){ $("actionBar").classList.remove("show"); $("reactBar").classList.remove("show"); } });
 
-sendBtn.addEventListener("click",send);
-input.addEventListener("input",()=>{autosize();refreshSend()});
-input.addEventListener("keydown",e=>{
-  if(e.key==="Enter"&&!e.shiftKey&&!/Mobi|Android/i.test(navigator.userAgent)){e.preventDefault();send()}
-});
-
-onAuthStateChanged(auth,async user=>{
-  if(stop){stop();stop=null}
-  if(!user){location.replace("login.html");return}
-  me=user.uid;
-  other=await resolveOther();
-  if(!other||other===me){location.replace("nouvelle-discussion.html");return}
-  cid=conversationIdFor(me,other);
-
-  const {name}=await loadPeer();
-  const blockMsg=await checkBlocks(name);
-  if(blockMsg){
-    input.disabled=true;input.placeholder="Envoi impossible";refreshSend();
-  }
-
-  try{await ensureConversation()}
-  catch(e){
-    console.error(e);
-    box.innerHTML='<div class="notice">Impossible d\'ouvrir cette conversation. Vérifiez les règles Firebase (voir LISEZ-MOI-FIREBASE.md).</div>';
-    return;
-  }
-
-  showHello(name);
-  if(blockMsg){const n=document.createElement("div");n.className="notice";n.textContent=blockMsg;box.appendChild(n)}
-
-  const q=query(ref(db,"conversations/"+cid+"/messages"),orderByKey(),limitToLast(300));
-  stop=onChildAdded(q,snap=>addMessage(snap.key,snap.val()||{}),err=>{
-    console.error(err);
-    box.innerHTML='<div class="notice">Impossible de charger les messages.</div>';
-  });
-  markRead();
-  refreshSend();
-});
+// ✅ MENU 3 POINTS
+$("menuBtn").onclick=(e)=>{ e.stopPropagation(); $("menu").classList.toggle("show"); };
+document.addEventListener("click",e=>{ if(!e.target.closest("#menu") && !e.target.closest("#menuBtn")) $("menu").classList.remove("show"); });
+$("mProfil").onclick=()=>{ location.href="profil-ami.html?uid="+other; };
+$("mBloquer").onclick=async ()=>{
+  if(!confirm("Bloquer "+nomUrl+" ?")) return;
+  await set(ref(db,"users/"+me+"/blockedUsers/"+other),true);
+  alert("Bloqué");
+  location.href="discussions.html";
+};
+$("mSupprimer").onclick=async ()=>{
+  if(!confirm("Supprimer cette conversation ?")) return;
+  await remove(ref(db,"userConversations/"+me+"/"+cid));
+  location.href="discussions.html";
+};
+$("backBtn").onclick=()=>location.href="discussions.html";
+$("callBtn").onclick=()=>alert("Appel bientôt disponible");
 </script>
-<script src="./assets/js/icons.js" defer></script>
 </body>
 </html>
