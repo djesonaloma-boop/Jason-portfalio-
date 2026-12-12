@@ -144,10 +144,10 @@ function closeViews(){document.getElementById("viewsModal").classList.remove("sh
 </script>
 
 <script type="module">
-import {auth,db,ref,onValue,onAuthStateChanged,get,push,set,update} from "./assets/js/firebase.js";
+import {auth,db,ref,onValue,onAuthStateChanged,get,push,set,update,uploadUserFile} from "./assets/js/firebase.js";
 const list=document.getElementById("statusList");
 const count=document.getElementById("statusCount");
-let me=null, profile={}, selectedPhotoBase64="", currentRows=[];
+let me=null, profile={}, selectedPhotoFile=null, previewObjectURL="", currentRows=[];
 
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function ago(ts){ const d=Math.max(0,Date.now()-Number(ts||Date.now())); if(d<60000)return "À l'instant"; if(d<3600000)return Math.floor(d/60000)+" min"; if(d<86400000)return Math.floor(d/3600000)+" h"; return new Date(Number(ts)).toLocaleDateString("fr-FR"); }
@@ -163,9 +163,13 @@ onAuthStateChanged(auth,async user=>{
 document.getElementById("chooseBox").onclick=()=>document.getElementById("filePhoto").click();
 document.getElementById("filePhoto").onchange=e=>{
   const f=e.target.files[0]; if(!f) return;
-  const r=new FileReader();
-  r.onload=()=>{ selectedPhotoBase64=r.result; const img=document.getElementById("previewImg"); img.src=r.result; img.style.display="block"; document.getElementById("chooseTxt").textContent="Photo choisie ✅ - Cliquer pour changer"; };
-  r.readAsDataURL(f);
+  if(!f.type.startsWith("image/")){alert("Choisis une image.");e.target.value="";return;}
+  if(f.size>15*1024*1024){alert("Image trop volumineuse (15 Mo maximum).");e.target.value="";return;}
+  selectedPhotoFile=f;
+  if(previewObjectURL)URL.revokeObjectURL(previewObjectURL);
+  previewObjectURL=URL.createObjectURL(f);
+  const img=document.getElementById("previewImg"); img.src=previewObjectURL; img.style.display="block";
+  document.getElementById("chooseTxt").textContent="Photo choisie ✅ - Cliquer pour changer";
 };
 
 function listenStatuses(){
@@ -263,14 +267,23 @@ function showViews(s){
 window.publishStatus=async()=>{
  const text=document.getElementById("statusText").value.trim();
  const btn=document.getElementById("publishBtn");
- if(!text&&!selectedPhotoBase64){alert("Écris un message ou choisis une photo.");return}
+ if(!text&&!selectedPhotoFile){alert("Écris un message ou choisis une photo.");return}
  btn.disabled=true;btn.textContent="Publication...";
  try{
+  let imageURL="";
+  if(selectedPhotoFile){
+    btn.textContent="Téléversement de la photo...";
+    imageURL=await uploadUserFile(selectedPhotoFile,"statuses");
+  }
   const newRef=push(ref(db,"statuses/"+me.uid));
-  await set(newRef,{ text, imageURL:selectedPhotoBase64||"", createdAt:Date.now(), expiresAt:Date.now()+86400000, displayName:profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||profile.nom||me.displayName||"Utilisateur", photoURL:profile.photoURL||profile.photo||"", views:{}, likes:{} });
-  document.getElementById("statusText").value=""; selectedPhotoBase64=""; document.getElementById("previewImg").style.display="none"; document.getElementById("chooseTxt").textContent="📷 Choisir une photo";
+  await set(newRef,{ text, imageURL, createdAt:Date.now(), expiresAt:Date.now()+86400000, displayName:profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||profile.nom||me.displayName||"Utilisateur", photoURL:profile.photoURL||profile.photo||"", views:{}, likes:{} });
+  document.getElementById("statusText").value=""; selectedPhotoFile=null;
+  if(previewObjectURL)URL.revokeObjectURL(previewObjectURL);previewObjectURL="";
+  document.getElementById("filePhoto").value="";
+  document.getElementById("previewImg").removeAttribute("src");document.getElementById("previewImg").style.display="none";
+  document.getElementById("chooseTxt").textContent="📷 Choisir une photo";
   closeModal();
- }catch(e){alert("Erreur : "+e.message)}
+ }catch(e){console.error("Publication statut:",e);alert("Publication impossible : "+(e.code||e.message)+"\nVérifie les règles Realtime Database et Storage.");}
  finally{btn.disabled=false;btn.textContent="Publier mon statut"}
 };
 </script>

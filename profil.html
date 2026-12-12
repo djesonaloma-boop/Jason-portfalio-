@@ -147,7 +147,7 @@ if(["white","black"].includes(theme))document.body.classList.add(theme);
 </script>
 
 <script type="module">
-import {auth,db,ref,get,update,onAuthStateChanged} from "./assets/js/firebase.js";
+import {auth,db,ref,get,update,onAuthStateChanged,uploadUserFile} from "./assets/js/firebase.js";
 const $=id=>document.getElementById(id);
 
 // ✅ VOIR EN GRAND
@@ -164,8 +164,11 @@ $("viewer").onclick=(e)=>{ if(e.target.id==="viewer") closeViewer(); };
 onAuthStateChanged(auth,async user=>{
  if(!user){location.replace("login.html");return}
  try{
-  const snap=await get(ref(db,"users/"+user.uid));
-  const p=snap.exists()?snap.val():{};
+  const [publicSnap,privateSnap]=await Promise.all([
+    get(ref(db,"publicProfiles/"+user.uid)),
+    get(ref(db,"users/"+user.uid))
+  ]);
+  const p={...(privateSnap.exists()?privateSnap.val():{}),...(publicSnap.exists()?publicSnap.val():{})};
   const fullName=p.displayName||[p.prenom,p.nom].filter(Boolean).join(" ")||"Utilisateur GENESIX";
   $("profileName").textContent=fullName;
   $("profileBio").textContent=p.bio||"Bienvenue sur mon espace personnel GENESIX.";
@@ -183,29 +186,39 @@ onAuthStateChanged(auth,async user=>{
   };
 
   $("btnAvatar").onclick=(e)=>{ e.stopPropagation(); $("fileAvatar").click(); };
-  $("fileAvatar").onchange=e=>{
+  $("fileAvatar").onchange=async e=>{
     const file=e.target.files[0]; if(!file) return;
-    const r=new FileReader();
-    r.onload=async()=>{
-      $("photoPreview").src=r.result;
-      await update(ref(db,"users/"+user.uid),{photo:r.result,photoURL:r.result});
-      await update(ref(db,"publicProfiles/"+user.uid),{photo:r.result,photoURL:r.result});
-      alert("Photo de profil changée ✅");
-    };
-    r.readAsDataURL(file);
+    if(!file.type.startsWith("image/")){alert("Choisis une image.");return;}
+    if(file.size>12*1024*1024){alert("Photo trop volumineuse (12 Mo maximum).");return;}
+    $("btnAvatar").disabled=true;
+    try{
+      const url=await uploadUserFile(file,"profile");
+      $("photoPreview").src=url;
+      await Promise.all([
+        update(ref(db,"users/"+user.uid),{photo:url,photoURL:url}),
+        update(ref(db,"publicProfiles/"+user.uid),{photo:url,photoURL:url})
+      ]);
+      alert("Photo de profil mise à jour ✅");
+    }catch(err){console.error(err);alert("Impossible d'envoyer la photo : "+(err.code||err.message));}
+    finally{$("btnAvatar").disabled=false;e.target.value="";}
   };
 
   $("btnCover").onclick=(e)=>{ e.stopPropagation(); $("fileCover").click(); };
-  $("fileCover").onchange=e=>{
+  $("fileCover").onchange=async e=>{
     const file=e.target.files[0]; if(!file) return;
-    const r=new FileReader();
-    r.onload=async()=>{
-      $("coverImg").src=r.result; $("coverImg").style.display="block";
-      await update(ref(db,"users/"+user.uid),{cover:r.result,couverture:r.result,coverURL:r.result});
-      await update(ref(db,"publicProfiles/"+user.uid),{cover:r.result,couverture:r.result});
-      alert("Couverture changée ✅");
-    };
-    r.readAsDataURL(file);
+    if(!file.type.startsWith("image/")){alert("Choisis une image.");return;}
+    if(file.size>15*1024*1024){alert("Image trop volumineuse (15 Mo maximum).");return;}
+    $("btnCover").disabled=true;
+    try{
+      const url=await uploadUserFile(file,"covers");
+      $("coverImg").src=url;$("coverImg").style.display="block";
+      await Promise.all([
+        update(ref(db,"users/"+user.uid),{cover:url,couverture:url,coverURL:url}),
+        update(ref(db,"publicProfiles/"+user.uid),{cover:url,couverture:url,coverURL:url})
+      ]);
+      alert("Photo de couverture mise à jour ✅");
+    }catch(err){console.error(err);alert("Impossible d'envoyer la couverture : "+(err.code||err.message));}
+    finally{$("btnCover").disabled=false;e.target.value="";}
   };
 
  }catch(e){ console.error("Chargement du profil :",e); }
