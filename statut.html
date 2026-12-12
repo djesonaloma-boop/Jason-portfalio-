@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -36,25 +35,41 @@ button{cursor:pointer;font-family:inherit}
 .status-user .info strong{font-size:13px}
 .status-user .info p{font-size:10px}
 .status-content{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
-.status-image{width:100%;max-height:350px;object-fit:cover;border-radius:13px;margin-top:12px}
-.status-actions{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.status-image{width:100%;max-height:350px;object-fit:cover;border-radius:13px;margin-top:12px;cursor:zoom-in}
+.status-actions{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
 .like{background:var(--surface2);color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:9px 13px}
 .like.liked{color:#ff5b82;border-color:#ff5b8244}
-.status-actions small{font-size:11px;letter-spacing:0}
+.views{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:20px;padding:9px 13px}
+.status-actions small{font-size:11px;margin-left:auto}
 .empty{text-align:center;padding:45px 20px;color:var(--muted);font-size:13px;line-height:1.7}
 .empty b{display:block;font-size:35px;margin-bottom:10px}
 .modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:flex-end;justify-content:center}
 .modal.show{display:flex}
-.panel{width:100%;max-width:650px;background:var(--surface);border-radius:24px 24px 0 0;padding:23px 18px 35px}
+.panel{width:100%;max-width:650px;background:var(--surface);border-radius:24px 24px 0 0;padding:23px 18px 35px;max-height:85vh;overflow:auto}
 .panel h3{margin-bottom:17px}
 .field{width:100%;padding:14px;margin:8px 0 13px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;color:var(--text);outline:none;font-size:14px}
 textarea.field{resize:vertical;min-height:100px}
 .panel label{font-size:12px;color:var(--muted)}
 .panel .primary{width:100%;padding:15px;margin-top:8px}
 .close{width:100%;padding:13px;margin-top:10px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:12px}
+/* Choix photo */
+.choose{border:2px dashed var(--border);border-radius:14px;padding:20px;text-align:center;margin:8px 0 13px;cursor:pointer}
+.choose img{width:100%;max-height:250px;object-fit:cover;border-radius:12px;display:none}
+.choose span{font-size:14px}
+/* Liste vues */
+.viewer-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.viewer-row img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.viewer-row b{font-size:13px;display:block}.viewer-row small{color:var(--muted);font-size:11px}
+.viewer-row .tag{margin-left:auto;font-size:11px;background:var(--surface2);padding:5px 10px;border-radius:20px}
+.viewer-row .tag.liked{color:#ff5b82}
 .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:650px;min-height:76px;background:var(--surface);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;z-index:10;padding:10px 3px calc(10px + env(safe-area-inset-bottom))}
 .nav-item{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
 .nav-item b{font-size:21px}.nav-item.active{color:var(--primary)}
+/* Plein écran photo statut */
+.full{position:fixed;inset:0;background:#000;z-index:50;display:none;align-items:center;justify-content:center}
+.full.show{display:flex}.full img{max-width:100%;max-height:100%;object-fit:contain}
+.full button{position:absolute;top:15px;right:15px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:20px}
+input[type=file]{display:none}
 </style>
 </head>
 <body>
@@ -64,7 +79,7 @@ textarea.field{resize:vertical;min-height:100px}
  <button class="icon-btn" onclick="location.href='parametres.html'">⚙</button>
 </header>
 
-<section class="heading"><h2>Statuts</h2><p>Découvrez les moments partagés par vos contacts.</p></section>
+<section class="heading"><h2>Statuts</h2><p>Découvrez les moments partagés par vos contacts. Disparaît après 24h.</p></section>
 
 <section class="section">
  <div class="section-title"><h3>Mon statut</h3><span>Visible pendant 24 heures</span></div>
@@ -84,17 +99,34 @@ textarea.field{resize:vertical;min-height:100px}
 </section>
 </div>
 
+<!-- MODAL CREER -->
 <div class="modal" id="createModal">
  <div class="panel">
   <h3>＋ Publier un statut</h3>
   <label>Votre message</label>
   <textarea id="statusText" class="field" maxlength="500" placeholder="Quoi de neuf ?"></textarea>
-  <label>URL de l'image (facultatif)</label>
-  <input id="statusImage" class="field" type="url" placeholder="https://exemple.com/image.jpg">
+  <label>Photo du statut (choisir dans la galerie)</label>
+  <div class="choose" id="chooseBox">
+    <img id="previewImg">
+    <span id="chooseTxt">📷 Choisir une photo</span>
+  </div>
+  <input type="file" id="filePhoto" accept="image/*">
   <button class="primary" id="publishBtn" onclick="publishStatus()">Publier mon statut</button>
   <button class="close" onclick="closeModal()">Annuler</button>
  </div>
 </div>
+
+<!-- MODAL VUES / LIKES -->
+<div class="modal" id="viewsModal">
+ <div class="panel">
+  <h3 id="viewsTitle">👁️ Vues</h3>
+  <div id="viewsList"></div>
+  <button class="close" onclick="closeViews()">Fermer</button>
+ </div>
+</div>
+
+<!-- PHOTO EN GRAND -->
+<div class="full" id="full"><img id="fullImg"><button onclick="document.getElementById('full').classList.remove('show')">✕</button></div>
 
 <nav class="bottom-nav">
  <a class="nav-item" href="discussions.html"><b>💬</b>Messages</a>
@@ -105,118 +137,140 @@ textarea.field{resize:vertical;min-height:100px}
 </nav>
 
 <script>
-(function(){
- const t=localStorage.getItem("genesix_theme")||"dark";
- if(t==="white")document.body.classList.add("white");
- if(t==="black")document.body.classList.add("black");
-})();
+(function(){ const t=localStorage.getItem("genesix_theme")||"dark"; if(t==="white")document.body.classList.add("white"); if(t==="black")document.body.classList.add("black"); })();
 function openModal(){document.getElementById("createModal").classList.add("show")}
 function closeModal(){document.getElementById("createModal").classList.remove("show")}
+function closeViews(){document.getElementById("viewsModal").classList.remove("show")}
 </script>
 
 <script type="module">
 import {auth,db,ref,onValue,onAuthStateChanged,get,push,set,update} from "./assets/js/firebase.js";
-
 const list=document.getElementById("statusList");
 const count=document.getElementById("statusCount");
-let me=null;
-let profile={};
+let me=null, profile={}, selectedPhotoBase64="", currentRows=[];
 
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function ago(ts){
- const d=Math.max(0,Date.now()-Number(ts||Date.now()));
- if(d<60000)return "À l'instant";
- if(d<3600000)return Math.floor(d/60000)+" min";
- if(d<86400000)return Math.floor(d/3600000)+" h";
- return new Date(Number(ts)).toLocaleDateString("fr-FR");
-}
+function ago(ts){ const d=Math.max(0,Date.now()-Number(ts||Date.now())); if(d<60000)return "À l'instant"; if(d<3600000)return Math.floor(d/60000)+" min"; if(d<86400000)return Math.floor(d/3600000)+" h"; return new Date(Number(ts)).toLocaleDateString("fr-FR"); }
+
 onAuthStateChanged(auth,async user=>{
  if(!user){location.replace("login.html");return}
  me=user;
- try{
-  const p=await get(ref(db,"users/"+user.uid));
-  if(p.exists()){
-   profile=p.val();
-   if(profile.photoURL||profile.photo)document.getElementById("myPhoto").src=profile.photoURL||profile.photo;
-  }
- }catch(e){console.error(e)}
+ try{ const p=await get(ref(db,"users/"+user.uid)); if(p.exists()){ profile=p.val(); if(profile.photoURL||profile.photo) document.getElementById("myPhoto").src=profile.photoURL||profile.photo; } }catch(e){}
  listenStatuses();
 });
+
+// ✅ CHOISIR PHOTO DANS GALERIE - PAS DE LIEN
+document.getElementById("chooseBox").onclick=()=>document.getElementById("filePhoto").click();
+document.getElementById("filePhoto").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ selectedPhotoBase64=r.result; const img=document.getElementById("previewImg"); img.src=r.result; img.style.display="block"; document.getElementById("chooseTxt").textContent="Photo choisie ✅ - Cliquer pour changer"; };
+  r.readAsDataURL(f);
+};
 
 function listenStatuses(){
  onValue(ref(db,"statuses"),async snap=>{
   list.innerHTML="";
   if(!snap.exists()){list.innerHTML='<div class="empty"><b>◉</b>Aucun statut pour le moment.</div>';count.textContent="0 statut";return}
-  const rows=[];
-  const data=snap.val();
+  const rows=[]; const data=snap.val();
   for(const [uid,items] of Object.entries(data)){
    if(!items||typeof items!=="object")continue;
    for(const [id,s] of Object.entries(items)){
-    if(!s||Date.now()-Number(s.createdAt||0)>86400000)continue;
+    if(!s||Date.now()-Number(s.createdAt||0)>86400000)continue; // 24H
     rows.push({uid,id,...s});
    }
   }
   rows.sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));
+  currentRows=rows;
   count.textContent=rows.length+(rows.length>1?" statuts":" statut");
   if(!rows.length){list.innerHTML='<div class="empty"><b>◉</b>Aucun statut récent.</div>';return}
   const profiles={};
-  await Promise.all([...new Set(rows.map(x=>x.uid))].map(async uid=>{
-   try{const p=await get(ref(db,"users/"+uid));profiles[uid]=p.exists()?p.val():{}}catch(e){profiles[uid]={}}
-  }));
+  await Promise.all([...new Set(rows.map(x=>x.uid))].map(async uid=>{ try{const p=await get(ref(db,"users/"+uid));profiles[uid]=p.exists()?p.val():{}}catch(e){profiles[uid]={}} }));
   rows.forEach(s=>{
    const p=profiles[s.uid]||{};
    const name=s.displayName||p.displayName||[p.prenom,p.nom].filter(Boolean).join(" ")||p.nom||"Utilisateur GENESIX";
    const photo=s.photoURL||p.photoURL||p.photo||"https://ui-avatars.com/api/?name=G&background=087bff&color=fff";
-   const likes=s.likes||{};
+   const likes=s.likes||{}; const views=s.views||{};
    const liked=!!(likes[me.uid]);
+   const viewCount=Object.keys(views).length;
    const card=document.createElement("article");
    card.className="status-card";
    card.innerHTML=`
     <div class="status-user">
      <img class="avatar" src="${esc(photo)}" alt="">
-     <div class="info"><strong>${esc(name)}</strong><p>${esc(ago(s.createdAt))}</p></div>
+     <div class="info"><strong>${esc(name)}</strong><p>${esc(ago(s.createdAt))} • Reste ${Math.max(0,24-Math.floor((Date.now()-s.createdAt)/3600000))}h</p></div>
     </div>
     ${s.text?`<div class="status-content">${esc(s.text)}</div>`:""}
     ${s.imageURL?`<img class="status-image" src="${esc(s.imageURL)}" alt="Statut">`:""}
     <div class="status-actions">
-     <button class="like ${liked?"liked":""}" data-id="${esc(s.id)}">${liked?"♥":"♡"} J'aime</button>
-     <small>${Object.keys(likes).length} J'aime</small>
+     <button class="like ${liked?"liked":""}">${liked?"♥":"♡"} J'aime</button>
+     <button class="views">👁️ ${viewCount}</button>
+     <small>${Object.keys(likes).length} J'aime • ${viewCount} vues</small>
     </div>`;
+   // 👁️ CLIQUER IMAGE = VOIR + COMPTER VUE
+   const imgEl=card.querySelector(".status-image");
+   if(imgEl) imgEl.onclick=()=>{ addView(s.uid,s.id); document.getElementById("fullImg").src=s.imageURL; document.getElementById("full").classList.add("show"); };
+   // 👁️ CLIQUER BOUTON VUES = VOIR QUI A VU + QUI A AIMÉ
+   card.querySelector(".views").onclick=()=>showViews(s);
    card.querySelector(".like").addEventListener("click",()=>toggleLike(s.uid,s.id,liked));
    list.appendChild(card);
+   // ✅ On compte la vue automatiquement quand le statut s'affiche, sauf si c'est mon propre statut
+   if(s.uid!==me.uid) addView(s.uid,s.id);
   });
- },e=>{
-  console.error(e);
-  list.innerHTML='<div class="empty">Impossible de charger les statuts. Vérifiez vos règles Firebase.</div>';
- });
+ },e=>{ list.innerHTML='<div class="empty">Impossible de charger les statuts.</div>'; });
+}
+
+// ✅ ENREGISTRER VUE
+async function addView(uid,id){
+  try{
+    const name=profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||"Utilisateur";
+    const photo=profile.photoURL||profile.photo||"";
+    await update(ref(db,`statuses/${uid}/${id}/views/${me.uid}`),{name,photo,at:Date.now()});
+  }catch(e){}
 }
 
 async function toggleLike(uid,id,liked){
  try{
   const likeRef=ref(db,`statuses/${uid}/${id}/likes/${me.uid}`);
   if(liked) await set(likeRef,null);
-  else await set(likeRef,{createdAt:Date.now()});
- }catch(e){alert("Impossible d'aimer ce statut : "+e.message)}
+  else await set(likeRef,{createdAt:Date.now(),name:profile.displayName||"",photo:profile.photoURL||profile.photo||""});
+ }catch(e){alert("Impossible d'aimer : "+e.message)}
+}
+
+// ✅ MONTRER QUI A VU + QUI A AIMÉ
+function showViews(s){
+  const views=s.views||{}, likes=s.likes||{};
+  const modal=document.getElementById("viewsModal");
+  document.getElementById("viewsTitle").textContent=`👁️ ${Object.keys(views).length} vues • ❤️ ${Object.keys(likes).length} J'aime`;
+  let html="";
+  if(!Object.keys(views).length) html="<p style='color:var(--muted);padding:10px 0'>Personne n'a encore vu ce statut.</p>";
+  else {
+    html+="<p style='font-size:12px;color:var(--muted);margin-bottom:8px'>Personnes qui ont vu :</p>";
+    Object.entries(views).forEach(([uid,v])=>{
+      const liked=!!likes[uid];
+      html+=`<div class="viewer-row"><img src="${esc(v.photo||"https://ui-avatars.com/api/?name=G&background=087bff&color=fff")}"><div><b>${esc(v.name||"Utilisateur")}</b><small>${ago(v.at)}</small></div><span class="tag ${liked?"liked":""}">${liked?"❤️ A aimé":"👁️ A vu"}</span></div>`;
+    });
+  }
+  // Ceux qui ont aimé mais pas vu (rare)
+  Object.entries(likes).forEach(([uid,l])=>{
+    if(views[uid]) return;
+    html+=`<div class="viewer-row"><img src="${esc(l.photo||"https://ui-avatars.com/api/?name=G&background=087bff&color=fff")}"><div><b>${esc(l.name||"Utilisateur")}</b><small>A aimé</small></div><span class="tag liked">❤️ A aimé</span></div>`;
+  });
+  document.getElementById("viewsList").innerHTML=html;
+  modal.classList.add("show");
 }
 
 window.publishStatus=async()=>{
  const text=document.getElementById("statusText").value.trim();
- const imageURL=document.getElementById("statusImage").value.trim();
  const btn=document.getElementById("publishBtn");
- if(!text&&!imageURL){alert("Écris un message ou ajoute une URL d'image.");return}
- if(imageURL&&!/^https?:\/\//i.test(imageURL)){alert("L'URL de l'image doit commencer par https:// ou http://");return}
+ if(!text&&!selectedPhotoBase64){alert("Écris un message ou choisis une photo.");return}
  btn.disabled=true;btn.textContent="Publication...";
  try{
   const newRef=push(ref(db,"statuses/"+me.uid));
-  await set(newRef,{
-   text,imageURL,createdAt:Date.now(),
-   displayName:profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||profile.nom||me.displayName||"Utilisateur",
-   photoURL:profile.photoURL||profile.photo||""
-  });
-  document.getElementById("statusText").value="";
-  document.getElementById("statusImage").value="";
+  await set(newRef,{ text, imageURL:selectedPhotoBase64||"", createdAt:Date.now(), expiresAt:Date.now()+86400000, displayName:profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||profile.nom||me.displayName||"Utilisateur", photoURL:profile.photoURL||profile.photo||"", views:{}, likes:{} });
+  document.getElementById("statusText").value=""; selectedPhotoBase64=""; document.getElementById("previewImg").style.display="none"; document.getElementById("chooseTxt").textContent="📷 Choisir une photo";
   closeModal();
- }catch(e){alert("Erreur de publication : "+e.message)}
+ }catch(e){alert("Erreur : "+e.message)}
  finally{btn.disabled=false;btn.textContent="Publier mon statut"}
 };
 </script>
