@@ -70,7 +70,7 @@ function render(){
   const photo=u.photoURL||u.photo||"https://ui-avatars.com/api/?name=G&background=087bff&color=fff";
   const row=document.createElement("div");row.className="contact";
   row.innerHTML=`<img class="avatar" src="${esc(photo)}"><div class="details"><strong>${esc(name)}</strong><p>${esc(phone)}</p></div><button class="open">Message</button>`;
-  row.querySelector("button").addEventListener("click",()=>location.href="conversation.html?uid="+encodeURIComponent(u.uid));
+  row.querySelector("button").addEventListener("click",()=>location.href="nouvelle-discussion.html?uid="+encodeURIComponent(u.uid));
   list.appendChild(row);
  });
 }
