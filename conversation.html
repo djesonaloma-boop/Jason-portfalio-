@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,219 +11,589 @@
 html,body{width:100%;height:100%;height:100dvh;overflow:hidden}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 button{font-family:inherit;cursor:pointer}
-header{height:66px;flex:none;display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--surface);border-bottom:1px solid var(--border)}
+header{height:66px;flex:none;display:flex;align-items:center;gap:9px;padding:8px 10px;background:var(--surface);border-bottom:1px solid var(--border)}
 .back{width:40px;height:40px;border:1px solid var(--border);border-radius:13px;background:var(--surface2);color:var(--text);font-size:24px}
-.avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--surface2)}
-.who{flex:1;min-width:0}.who strong{display:block;font-size:16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.who small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--surface2)}
+.who{flex:1;min-width:0}
+.who strong{display:block;font-size:16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.who small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#00d68f;margin-right:5px}
-.iconBtn{width:42px;height:42px;border:0;background:transparent;color:var(--primary);font-size:22px}
-#messages{flex:1;max-width:700px;width:100%;margin:auto;padding:15px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
-.day{align-self:center;padding:5px 12px;border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--muted);font-size:11px;margin:8px 0}
-.msg{max-width:82%;padding:9px 12px 6px;border-radius:16px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word;position:relative;cursor:pointer}
+.iconBtn{width:38px;height:42px;border:0;background:transparent;color:var(--primary);font-size:22px}
+#messages{flex:1;width:100%;max-width:700px;margin:auto;padding:15px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.day{align-self:center;padding:6px 13px;border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--muted);font-size:11px;margin:8px 0}
+.msg{max-width:84%;padding:9px 12px 6px;border-radius:16px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word;position:relative;user-select:none}
 .mine{align-self:flex-end;background:var(--mine);color:#fff;border-bottom-right-radius:5px}
 .theirs{align-self:flex-start;background:var(--theirs);border:1px solid var(--border);border-bottom-left-radius:5px}
-.replyBox{font-size:12px;opacity:.8;border-left:3px solid #00cfff;padding-left:8px;margin-bottom:6px}
-.react{position:absolute;bottom:-10px;right:8px;background:#1e293b;border-radius:999px;padding:2px 6px;font-size:13px}
-.meta{display:flex;justify-content:flex-end;gap:5px;font-size:10px;opacity:.8;margin-top:4px}
-.meta .ticks{color:#fff;font-weight:bold}.meta .ticks.read{color:#00ff88}
+.replyBox{font-size:12px;opacity:.85;border-left:3px solid #00cfff;padding-left:8px;margin-bottom:6px}
+.replyAuthor{font-weight:bold;font-size:11px;color:#8ceaff;margin-bottom:2px}
+.react{display:inline-flex;background:#1e293b;border:1px solid #354762;border-radius:999px;padding:2px 7px;font-size:14px;margin-top:5px}
+.meta{display:flex;justify-content:flex-end;gap:5px;font-size:10px;opacity:.85;margin-top:4px}
+.ticks{font-weight:bold;color:#d8e4f4}
+.ticks.read{color:#48eaff}
+.deletedText{font-style:italic;opacity:.7}
 .notice{text-align:center;color:var(--muted);padding:30px;font-size:13px}
-#replyBar{display:none;background:#101e34;border-top:1px solid var(--border);padding:8px 12px;font-size:13px;align-items:center;gap:10px}#replyBar.show{display:flex}#replyBar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#replyBar button{background:none;border:0;color:#fff;font-size:18px}
+#replyBar{display:none;background:#101e34;border-top:1px solid var(--border);padding:8px 12px;font-size:13px;align-items:center;gap:10px}
+#replyBar.show{display:flex}
+#replyBar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#replyBar button{background:none;border:0;color:#fff;font-size:18px}
 .composer{flex:none;background:var(--surface);border-top:1px solid var(--border);padding:9px 10px}
 .composer-in{display:flex;align-items:flex-end;gap:8px;max-width:700px;margin:auto}
 textarea{flex:1;min-height:46px;max-height:120px;resize:none;border:1px solid var(--border);border-radius:25px;padding:13px 15px;background:var(--surface2);color:var(--text);font-size:15px;outline:none}
-.send{width:46px;height:46px;border:0;border-radius:50%;background:linear-gradient(135deg,#0077ff,#00cfff);color:#fff;font-size:20px}.send:disabled{opacity:.35}
-/* Menu 3 points + React */
-.menu{position:fixed;top:70px;right:10px;background:#101e34;border:1px solid var(--border);border-radius:14px;display:none;flex-direction:column;z-index:99;overflow:hidden}.menu.show{display:flex}.menu button{padding:13px 18px;background:none;border:0;color:#fff;text-align:left;font-size:14px;border-bottom:1px solid var(--border)}.menu button:last-child{border:0}.menu button.danger{color:#ff5a5a}
-.reactBar{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#101e34;border:1px solid var(--border);border-radius:999px;padding:8px 10px;display:none;gap:6px;z-index:99}.reactBar.show{display:flex}.reactBar button{background:none;border:0;font-size:26px}
-.actionBar{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#101e34;border:1px solid var(--border);border-radius:14px;display:none;gap:4px;padding:8px;z-index:99}.actionBar.show{display:flex}.actionBar button{background:#1e293b;border:0;color:#fff;padding:10px 12px;border-radius:10px;font-size:13px}
+.send{width:46px;height:46px;border:0;border-radius:50%;background:linear-gradient(135deg,#0077ff,#00cfff);color:#fff;font-size:20px}
+.send:disabled{opacity:.35}
+.menu{position:fixed;top:70px;right:10px;width:225px;background:#101e34;border:1px solid var(--border);border-radius:14px;display:none;flex-direction:column;z-index:100;overflow:hidden;box-shadow:0 12px 35px #0008}
+.menu.show{display:flex}
+.menu button{padding:13px 16px;background:none;border:0;color:#fff;text-align:left;font-size:14px;border-bottom:1px solid var(--border)}
+.menu button.danger{color:#ff6262}
+.actionBackdrop{position:fixed;inset:0;background:#0005;z-index:110;display:none}
+.actionBackdrop.show{display:block}
+.messageActions{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(94%,420px);background:#101e34;border:1px solid var(--border);border-radius:18px;padding:12px;z-index:111;display:none;box-shadow:0 15px 40px #0009}
+.messageActions.show{display:block}
+.emojiRow{display:flex;justify-content:space-around;gap:5px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:7px}
+.emojiRow button{background:none;border:0;font-size:25px;padding:4px}
+.messageActions .action{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;color:#fff;padding:13px 8px;text-align:left;font-size:14px;border-radius:9px}
+.messageActions .action:active{background:#ffffff12}
+.messageActions .danger{color:#ff6262}
+.smallHint{text-align:center;color:var(--muted);font-size:10px;padding-top:5px}
 </style>
 </head>
 <body>
+
 <header>
 <button class="back" id="backBtn">‹</button>
 <img class="avatar" id="peerPhoto" src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff">
-<div class="who"><strong id="peerName">Conversation</strong><small id="peerSub">Connexion...</small></div>
-<button class="iconBtn" id="callBtn">📞</button>
-<button class="iconBtn" id="menuBtn">⋮</button>
+<div class="who">
+<strong id="peerName">Conversation</strong>
+<small id="peerSub">Connexion...</small>
+</div>
+<button class="iconBtn" id="callBtn" title="Appel vocal">📞</button>
+<button class="iconBtn" id="videoBtn" title="Appel vidéo">▣</button>
+<button class="iconBtn" id="menuBtn" title="Options">⋮</button>
 </header>
 
 <div class="menu" id="menu">
-<button id="mProfil">👤 Voir profil</button>
-<button id="mBloquer">🚫 Bloquer</button>
-<button id="mDebloquer" style="display:none">✅ Débloquer</button>
-<button id="mSupprimer" class="danger">🗑️ Supprimer conversation</button>
+<button id="mProfil">👤 Voir le profil</button>
+<button id="mSearch">🔎 Rechercher</button>
+<button id="mMedia">🖼️ Voir les médias</button>
+<button id="mMute">🔕 Désactiver les notifications</button>
+<button id="mBloquer">🚫 Bloquer le contact</button>
+<button id="mDebloquer" style="display:none">✅ Débloquer le contact</button>
+<button id="mSupprimer" class="danger">🗑️ Supprimer la conversation</button>
 </div>
 
 <div id="messages"><div class="notice">Chargement...</div></div>
 
-<div id="replyBar"><span>↩️</span><b id="replyText"></b><button id="cancelReply">✕</button></div>
+<div id="replyBar">
+<span>↩️</span>
+<b id="replyText"></b>
+<button id="cancelReply">✕</button>
+</div>
 
-<div class="composer"><div class="composer-in">
+<div class="composer">
+<div class="composer-in">
 <textarea id="input" rows="1" placeholder="Écrire un message..."></textarea>
 <button class="send" id="sendBtn" disabled>➜</button>
-</div></div>
-
-<div class="reactBar" id="reactBar">
-<button data-r="❤️">❤️</button><button data-r="😂">😂</button><button data-r="😮">😮</button><button data-r="😢">😢</button><button data-r="👍">👍</button><button data-r="🔥">🔥</button>
 </div>
-<div class="actionBar" id="actionBar"><button id="btnReply">↩️ Répondre</button><button id="btnReact">❤️ Réagir</button><button id="btnCopy">📋 Copier</button></div>
+</div>
+
+<div class="actionBackdrop" id="actionBackdrop"></div>
+
+<div class="messageActions" id="messageActions">
+<div class="emojiRow">
+<button data-r="❤️">❤️</button>
+<button data-r="😂">😂</button>
+<button data-r="😮">😮</button>
+<button data-r="😢">😢</button>
+<button data-r="👍">👍</button>
+<button data-r="🔥">🔥</button>
+<button id="moreEmoji">＋</button>
+</div>
+<button class="action" id="btnReply">↩️ Répondre</button>
+<button class="action" id="btnForward">➦ Transférer</button>
+<button class="action" id="btnCopy">📋 Copier</button>
+<button class="action danger" id="btnDeleteMe">🗑️ Supprimer pour moi</button>
+<button class="action danger" id="btnDeleteAll">🚫 Retirer pour tout le monde</button>
+<div class="smallHint">Maintiens le doigt sur un message pour afficher ce menu.</div>
+</div>
 
 <script type="module">
-import {auth,db,ref,get,set,update,push,onChildAdded,onValue,query,orderByKey,limitToLast,increment,conversationIdFor,remove} from "./assets/js/firebase.js";
-const $=id=>document.getElementById(id);
-const box=$("messages"), input=$("input"), sendBtn=$("sendBtn");
-const params=new URLSearchParams(location.search);
-let me=localStorage.getItem("genesix_uid")||localStorage.getItem("jasonbook_uid")||localStorage.getItem("uid");
-let other=params.get("uid"), cid=null, replyTo=null, selectedMsg=null, selectedKey=null, allMsgs={}, lastDay="", seen=new Set(), peerOnline=false, peerLastSeen=0;
+import {
+ auth,db,ref,get,set,update,push,onValue,
+ conversationIdFor,remove
+} from "./assets/js/firebase.js";
 
-// Auth fallback
-try{ if(auth.authStateReady) await auth.authStateReady(); if(auth.currentUser) me=auth.currentUser.uid; }catch(e){}
-if(!me) location.replace("login.html");
-if(!other) { box.innerHTML="<p class='notice'>Aucun contact</p>"; throw new Error("no uid"); }
+const $=id=>document.getElementById(id);
+const box=$("messages"),input=$("input"),sendBtn=$("sendBtn");
+const params=new URLSearchParams(location.search);
+
+let me=localStorage.getItem("genesix_uid")||localStorage.getItem("jasonbook_uid")||localStorage.getItem("uid");
+let other=params.get("uid"),cid=null;
+let replyTo=null,selectedMsg=null,selectedKey=null;
+let allMsgs={},hiddenMessages={},peerOnline=false;
+let holdTimer=null,longPressed=false;
+
+try{
+ if(auth.authStateReady) await auth.authStateReady();
+ if(auth.currentUser) me=auth.currentUser.uid;
+}catch(e){console.warn(e)}
+
+if(!me){location.replace("login.html");throw new Error("Utilisateur non connecté");}
+if(!other){box.innerHTML="<p class='notice'>Aucun contact sélectionné.</p>";throw new Error("UID manquant");}
+
 cid=conversationIdFor(me,other);
 
-// Nom + photo depuis URL (vite)
-const nomUrl=params.get("nom") ? decodeURIComponent(params.get("nom")) : "Membre GENESIX";
+const nomUrl=params.get("nom")||"Membre GENESIX";
 $("peerName").textContent=nomUrl;
 $("peerPhoto").src="https://ui-avatars.com/api/?name="+encodeURIComponent(nomUrl)+"&background=087bff&color=fff";
-// Charger vrai profil
-get(ref(db,"publicProfiles/"+other)).then(s=>{ if(s.exists()){ const p=s.val(); const n=p.displayName||[p.prenom,p.nom].filter(Boolean).join(" ")||nomUrl; $("peerName").textContent=n; if(p.photo||p.photoURL) $("peerPhoto").src=p.photo||p.photoURL; } });
 
-// ✅ EN LIGNE / VU IL Y A...
-// On met à jour ma présence
-set(ref(db,"publicProfiles/"+me+"/online"),true);
-set(ref(db,"publicProfiles/"+me+"/lastSeen"),Date.now());
-setInterval(()=>{ set(ref(db,"publicProfiles/"+me+"/lastSeen"),Date.now()); },30000);
-window.addEventListener("beforeunload",()=>{ set(ref(db,"publicProfiles/"+me+"/online"),false); });
+get(ref(db,"publicProfiles/"+other)).then(s=>{
+ if(s.exists()){
+  const p=s.val();
+  const n=p.displayName||[p.prenom,p.nom].filter(Boolean).join(" ")||nomUrl;
+  $("peerName").textContent=n;
+  if(p.photo||p.photoURL)$("peerPhoto").src=p.photo||p.photoURL;
+ }
+}).catch(console.error);
 
-onValue(ref(db,"publicProfiles/"+other), snap=>{
-  const p=snap.val()||{};
-  peerOnline=p.online===true;
-  peerLastSeen=p.lastSeen||0;
-  if(peerOnline){ $("peerSub").innerHTML='<span class="dot"></span> En ligne'; }
-  else if(peerLastSeen){
-    const diff=Math.floor((Date.now()-peerLastSeen)/60000);
-    if(diff<1) $("peerSub").textContent="Vu à l'instant";
-    else if(diff<60) $("peerSub").textContent="Vu il y a "+diff+" min";
-    else { const d=new Date(peerLastSeen); $("peerSub").textContent="Vu à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}); }
-  } else $("peerSub").textContent="Discussion privée";
-  renderTicks();
+// Présence
+set(ref(db,"publicProfiles/"+me+"/online"),true).catch(console.error);
+set(ref(db,"publicProfiles/"+me+"/lastSeen"),Date.now()).catch(console.error);
+
+const presenceTimer=setInterval(()=>{
+ set(ref(db,"publicProfiles/"+me+"/lastSeen"),Date.now()).catch(()=>{});
+},30000);
+
+window.addEventListener("pagehide",()=>{
+ clearInterval(presenceTimer);
+ set(ref(db,"publicProfiles/"+me+"/online"),false).catch(()=>{});
 });
-function formatDay(t){ const d=new Date(t), today=new Date(), y=new Date(Date.now()-86400000); if(d.toDateString()===today.toDateString())return "Aujourd'hui"; if(d.toDateString()===y.toDateString())return "Hier"; return d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"}); }
-function formatTime(t){ return new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}); }
 
-// ✅ AFFICHAGE AVEC 2 COCHES + REACTION + REPONSE
+onValue(ref(db,"publicProfiles/"+other),snap=>{
+ const p=snap.val()||{};
+ peerOnline=p.online===true;
+ const last=p.lastSeen||0;
+ if(peerOnline){
+  $("peerSub").innerHTML='<span class="dot"></span> En ligne';
+ }else if(last){
+  const diff=Math.max(0,Math.floor((Date.now()-last)/60000));
+  if(diff<1)$("peerSub").textContent="Vu à l'instant";
+  else if(diff<60)$("peerSub").textContent="Vu il y a "+diff+" min";
+  else $("peerSub").textContent="Vu en ligne à "+new Date(last).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+ }else $("peerSub").textContent="Discussion privée";
+});
+
+function formatDay(t){
+ const d=new Date(t),today=new Date(),y=new Date(Date.now()-86400000);
+ if(d.toDateString()===today.toDateString())return "Aujourd'hui";
+ if(d.toDateString()===y.toDateString())return "Hier";
+ return d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+}
+function formatTime(t){
+ return new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+}
+function safeText(v){return String(v||"");}
+
 function render(){
-  box.innerHTML="";
-  const arr=Object.entries(allMsgs).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
-  if(!arr.length){ box.innerHTML="<div class='notice'>👋 Conversation prête.<br>Envoie ton premier message</div>"; return; }
-  lastDay="";
-  arr.forEach(([key,m])=>{
-    const day=formatDay(m.createdAt||Date.now());
-    if(day!==lastDay){ lastDay=day; const s=document.createElement("div"); s.className="day"; s.textContent=day; box.appendChild(s); }
-    const mine=m.from===me;
-    const div=document.createElement("div"); div.className="msg "+(mine?"mine":"theirs");
-    // Réponse citée
-    if(m.replyTo){ const rb=document.createElement("div"); rb.className="replyBox"; rb.textContent="↩️ "+m.replyTo; div.appendChild(rb); }
-    const c=document.createElement("div"); c.textContent=m.text||""; div.appendChild(c);
-    // Reaction
-    if(m.reaction){ const r=document.createElement("div"); r.className="react"; r.textContent=m.reaction; div.appendChild(r); }
-    const meta=document.createElement("div"); meta.className="meta";
-    const tm=document.createElement("span"); tm.textContent=formatTime(m.createdAt||Date.now());
-    meta.appendChild(tm);
-    if(mine){
-      const tick=document.createElement("span"); tick.className="ticks "+(m.read?"read":"");
-      // ✅ 1 coche = envoyé, ✅✅ = lu / reçu
-      tick.textContent=m.read?"✓✓":"✓";
-      tick.id="tick-"+key;
-      meta.appendChild(tick);
-    }
-    div.appendChild(meta);
-    div.onclick=()=>{ selectedMsg=m; selectedKey=key; $("actionBar").classList.add("show"); $("reactBar").classList.remove("show"); };
-    box.appendChild(div);
-  });
-  box.scrollTop=box.scrollHeight;
-}
-function renderTicks(){
-  // Si l'autre est en ligne, les messages passent en ✓✓ (reçu), si il a ouvert, on les marque lus
-  Object.entries(allMsgs).forEach(([k,m])=>{
-    if(m.from===me && !m.read && peerOnline){
-      // On ne marque pas lu automatiquement, juste reçu -> on garde ✓, mais on colore si lu
-    }
-  });
-}
+ box.innerHTML="";
+ const arr=Object.entries(allMsgs)
+ .filter(([key])=>!hiddenMessages[key])
+ .sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
 
-// Ecoute messages
-const q=query(ref(db,"conversations/"+cid+"/messages"),orderByKey(),limitToLast(300));
-onChildAdded(q, snap=>{
-  allMsgs[snap.key]=snap.val();
-  render();
-  // Si c'est moi qui reçois et que je suis là, je marque lu -> l'autre verra ✓✓ bleu
-  const m=snap.val();
-  if(m.from!==me){
-    update(ref(db,"conversations/"+cid+"/messages/"+snap.key),{read:true});
-    update(ref(db,"userConversations/"+me+"/"+cid),{unreadCount:0});
+ if(!arr.length){
+  box.innerHTML="<div class='notice'>👋 Conversation prête.<br>Envoie ton premier message.</div>";
+  return;
+ }
+
+ let lastDay="";
+ arr.forEach(([key,m])=>{
+  const day=formatDay(m.createdAt||Date.now());
+  if(day!==lastDay){
+   lastDay=day;
+   const d=document.createElement("div");
+   d.className="day";d.textContent=day;box.appendChild(d);
   }
-});
-// Ecoute changement read en temps réel
-onValue(ref(db,"conversations/"+cid+"/messages"), snap=>{
-  if(snap.exists()){ allMsgs=snap.val(); render(); }
-});
 
-// ✅ ENVOYER
-async function send(){
-  const txt=input.value.trim(); if(!txt) return;
-  const now=Date.now();
-  const data={from:me,text:txt,createdAt:now,read:false};
-  if(replyTo){ data.replyTo=replyTo.text; data.replyToId=replyTo.key; }
-  const r=push(ref(db,"conversations/"+cid+"/messages"));
-  await set(r,data);
-  input.value=""; replyTo=null; $("replyBar").classList.remove("show");
-  update(ref(db,"userConversations/"+me+"/"+cid),{type:"person",otherUid:other,lastMessage:txt.slice(0,80),lastMessageAt:now,unreadCount:0,active:true});
-  update(ref(db,"userConversations/"+other+"/"+cid),{type:"person",otherUid:me,lastMessage:txt.slice(0,80),lastMessageAt:now,unreadCount:increment(1),active:true});
-  // Assure conversation existe
-  set(ref(db,"conversations/"+cid+"/members"),{[me]:true,[other]:true});
+  const mine=m.from===me;
+  const div=document.createElement("div");
+  div.className="msg "+(mine?"mine":"theirs");
+  div.dataset.key=key;
+
+  if(m.replyTo){
+   const rb=document.createElement("div");
+   rb.className="replyBox";
+   const author=document.createElement("div");
+   author.className="replyAuthor";
+   author.textContent="Message cité";
+   rb.appendChild(author);
+   const content=document.createElement("span");
+   content.textContent=m.replyTo;
+   rb.appendChild(content);
+   div.appendChild(rb);
+  }
+
+  const content=document.createElement("div");
+  if(m.deletedForEveryone){
+   content.className="deletedText";
+   content.textContent="🚫 Ce message a été supprimé";
+  }else{
+   content.textContent=m.text||"";
+  }
+  div.appendChild(content);
+
+  // Réactions par utilisateur
+  if(m.reactions){
+   const reactions=Object.values(m.reactions);
+   if(reactions.length){
+    const r=document.createElement("div");
+    r.className="react";
+    r.textContent=[...new Set(reactions)].join(" ");
+    div.appendChild(r);
+   }
+  }else if(m.reaction){
+   const r=document.createElement("div");
+   r.className="react";r.textContent=m.reaction;div.appendChild(r);
+  }
+
+  const meta=document.createElement("div");
+  meta.className="meta";
+  const tm=document.createElement("span");
+  tm.textContent=formatTime(m.createdAt||Date.now());
+  meta.appendChild(tm);
+
+  if(mine){
+   const tick=document.createElement("span");
+   tick.className="ticks";
+   if(m.read===true){
+    tick.textContent="✓✓";
+    tick.classList.add("read");
+   }else if(m.delivered===true){
+    tick.textContent="✓✓";
+   }else{
+    tick.textContent="✓";
+   }
+   meta.appendChild(tick);
+  }
+
+  div.appendChild(meta);
+
+  // Maintien du doigt = menu des actions
+  div.addEventListener("contextmenu",e=>{
+   e.preventDefault();
+   selectMessage(key,m);
+  });
+  div.addEventListener("pointerdown",()=>{
+   longPressed=false;
+   holdTimer=setTimeout(()=>{
+    longPressed=true;
+    selectMessage(key,m);
+   },550);
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>{
+   div.addEventListener(ev,()=>clearTimeout(holdTimer));
+  });
+  div.addEventListener("click",e=>{
+   if(longPressed){e.preventDefault();longPressed=false;}
+  });
+
+  box.appendChild(div);
+ });
+
+ box.scrollTop=box.scrollHeight;
 }
-sendBtn.onclick=send;
-input.addEventListener("input",()=>{ sendBtn.disabled=!input.value.trim(); input.style.height="auto"; input.style.height=Math.min(input.scrollHeight,120)+"px"; });
-input.addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); send(); } });
 
-// ✅ REPONDRE / REAGIR / COPIER
-$("btnReply").onclick=()=>{
-  replyTo={key:selectedKey,text:selectedMsg.text};
-  $("replyText").textContent=selectedMsg.text;
-  $("replyBar").classList.add("show");
-  $("actionBar").classList.remove("show");
-  input.focus();
-};
-$("cancelReply").onclick=()=>{ replyTo=null; $("replyBar").classList.remove("show"); };
-$("btnReact").onclick=()=>{ $("actionBar").classList.remove("show"); $("reactBar").classList.add("show"); };
-document.querySelectorAll("#reactBar button").forEach(b=>{
-  b.onclick=async ()=>{
-    if(selectedKey) await update(ref(db,"conversations/"+cid+"/messages/"+selectedKey),{reaction:b.dataset.r});
-    $("reactBar").classList.remove("show");
-  };
+function selectMessage(key,m){
+ selectedKey=key;
+ selectedMsg=m;
+ $("messageActions").classList.add("show");
+ $("actionBackdrop").classList.add("show");
+ $("btnDeleteAll").style.display=m.from===me&&!m.deletedForEveryone?"flex":"none";
+ $("btnDeleteMe").style.display="flex";
+}
+
+function closeActions(){
+ $("messageActions").classList.remove("show");
+ $("actionBackdrop").classList.remove("show");
+}
+$("actionBackdrop").onclick=closeActions;
+
+// Charger les messages
+onValue(ref(db,"conversations/"+cid+"/messages"),snap=>{
+ allMsgs=snap.val()||{};
+ render();
+
+ // Marquer les messages reçus comme distribués et lus.
+ Object.entries(allMsgs).forEach(([key,m])=>{
+  if(m.from!==me&&!m.read){
+   update(ref(db,"conversations/"+cid+"/messages/"+key),{
+    delivered:true,
+    read:true
+   }).catch(()=>{});
+  }
+ });
 });
-$("btnCopy").onclick=()=>{ navigator.clipboard.writeText(selectedMsg.text); $("actionBar").classList.remove("show"); };
-document.addEventListener("click",e=>{ if(!e.target.closest(".msg") && !e.target.closest("#actionBar") && !e.target.closest("#reactBar")){ $("actionBar").classList.remove("show"); $("reactBar").classList.remove("show"); } });
 
-// ✅ MENU 3 POINTS
-$("menuBtn").onclick=(e)=>{ e.stopPropagation(); $("menu").classList.toggle("show"); };
-document.addEventListener("click",e=>{ if(!e.target.closest("#menu") && !e.target.closest("#menuBtn")) $("menu").classList.remove("show"); });
-$("mProfil").onclick=()=>{ location.href="profil-ami.html?uid="+other; };
-$("mBloquer").onclick=async ()=>{
-  if(!confirm("Bloquer "+nomUrl+" ?")) return;
-  await set(ref(db,"users/"+me+"/blockedUsers/"+other),true);
-  alert("Bloqué");
-  location.href="discussions.html";
+// Messages supprimés uniquement pour moi
+onValue(ref(db,"userDeletedMessages/"+me+"/"+cid),snap=>{
+ hiddenMessages=snap.val()||{};
+ render();
+});
+
+// Envoyer un message
+async function send(){
+ const txt=input.value.trim();
+ if(!txt)return;
+
+ const now=Date.now();
+ const data={
+  from:me,
+  text:txt,
+  createdAt:now,
+  delivered:false,
+  read:false
+ };
+
+ if(replyTo){
+  data.replyTo=replyTo.text;
+  data.replyToId=replyTo.key;
+ }
+
+ sendBtn.disabled=true;
+
+ try{
+  const messageRef=push(ref(db,"conversations/"+cid+"/messages"));
+  await set(messageRef,data);
+
+  input.value="";
+  input.style.height="46px";
+  replyTo=null;
+  $("replyBar").classList.remove("show");
+
+  // Mise à jour de mon index uniquement.
+  await update(ref(db,"userConversations/"+me+"/"+cid),{
+   type:"person",
+   otherUid:other,
+   lastMessage:txt.slice(0,80),
+   lastMessageAt:now,
+   unreadCount:0,
+   active:true
+  });
+
+ }catch(err){
+  console.error(err);
+  alert("Impossible d'envoyer le message. Vérifie les règles Firebase.");
+ }finally{
+  sendBtn.disabled=!input.value.trim();
+ }
+}
+
+sendBtn.onclick=send;
+input.addEventListener("input",()=>{
+ sendBtn.disabled=!input.value.trim();
+ input.style.height="auto";
+ input.style.height=Math.min(input.scrollHeight,120)+"px";
+});
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){
+  e.preventDefault();send();
+ }
+});
+
+// Répondre
+$("btnReply").onclick=()=>{
+ if(!selectedMsg)return;
+ replyTo={key:selectedKey,text:selectedMsg.text||""};
+ $("replyText").textContent=replyTo.text;
+ $("replyBar").classList.add("show");
+ closeActions();
+ input.focus();
 };
-$("mSupprimer").onclick=async ()=>{
-  if(!confirm("Supprimer cette conversation ?")) return;
+$("cancelReply").onclick=()=>{
+ replyTo=null;
+ $("replyBar").classList.remove("show");
+};
+
+// Réactions
+document.querySelectorAll(".emojiRow button[data-r]").forEach(b=>{
+ b.onclick=async()=>{
+  if(!selectedKey)return;
+  try{
+   await update(ref(db,"conversations/"+cid+"/messages/"+selectedKey+"/reactions"),{
+    [me]:b.dataset.r
+   });
+  }catch(e){
+   alert("Impossible d'enregistrer la réaction. Vérifie les règles Firebase.");
+  }
+  closeActions();
+ };
+});
+
+$("moreEmoji").onclick=()=>{
+ const emoji=prompt("Entre ton emoji de réaction :","😍");
+ if(emoji&&selectedKey){
+  update(ref(db,"conversations/"+cid+"/messages/"+selectedKey+"/reactions"),{
+   [me]:emoji
+  }).catch(console.error);
+ }
+ closeActions();
+};
+
+// Copier
+$("btnCopy").onclick=async()=>{
+ if(!selectedMsg)return;
+ try{
+  await navigator.clipboard.writeText(selectedMsg.text||"");
+  alert("Message copié.");
+ }catch(e){
+  prompt("Copie le message :",selectedMsg.text||"");
+ }
+ closeActions();
+};
+
+// Supprimer pour moi
+$("btnDeleteMe").onclick=async()=>{
+ if(!selectedKey)return;
+ if(!confirm("Supprimer ce message uniquement pour toi ?"))return;
+ try{
+  await set(ref(db,"userDeletedMessages/"+me+"/"+cid+"/"+selectedKey),true);
+ }catch(e){
+  alert("Suppression impossible. Vérifie les règles Firebase.");
+ }
+ closeActions();
+};
+
+// Retirer pour tout le monde
+$("btnDeleteAll").onclick=async()=>{
+ if(!selectedKey||!selectedMsg||selectedMsg.from!==me)return;
+ if(!confirm("Retirer ce message pour tout le monde ?"))return;
+ try{
+  await update(ref(db,"conversations/"+cid+"/messages/"+selectedKey),{
+   deletedForEveryone:true,
+   text:"",
+   reaction:null,
+   reactions:null
+  });
+ }catch(e){
+  alert("Impossible de retirer ce message. Vérifie les règles Firebase.");
+ }
+ closeActions();
+};
+
+// Transférer vers une autre conversation
+$("btnForward").onclick=async()=>{
+ if(!selectedMsg||selectedMsg.deletedForEveryone)return;
+ const target=prompt("Entre l'identifiant UID du contact destinataire :");
+ if(!target)return;
+ const uid=target.trim();
+ if(!uid||uid===me){
+  alert("Identifiant de contact invalide.");
+  return;
+ }
+ try{
+  const targetCid=conversationIdFor(me,uid);
+  const now=Date.now();
+  const forwarded={
+   from:me,
+   text:selectedMsg.text||"",
+   createdAt:now,
+   delivered:false,
+   read:false,
+   forwarded:true
+  };
+  await set(push(ref(db,"conversations/"+targetCid+"/messages")),forwarded);
+  await update(ref(db,"userConversations/"+me+"/"+targetCid),{
+   type:"person",
+   otherUid:uid,
+   lastMessage:forwarded.text.slice(0,80),
+   lastMessageAt:now,
+   active:true
+  });
+  alert("Message transféré.");
+ }catch(e){
+  console.error(e);
+  alert("Transfert impossible. Vérifie les règles Firebase.");
+ }
+ closeActions();
+};
+
+// Menu trois points
+$("menuBtn").onclick=e=>{
+ e.stopPropagation();
+ $("menu").classList.toggle("show");
+};
+document.addEventListener("click",e=>{
+ if(!e.target.closest("#menu")&&!e.target.closest("#menuBtn")){
+  $("menu").classList.remove("show");
+ }
+});
+
+$("mProfil").onclick=()=>{
+ location.href="profil-ami.html?uid="+encodeURIComponent(other);
+};
+
+$("mSearch").onclick=()=>{
+ const term=prompt("Quel mot veux-tu rechercher dans cette conversation ?");
+ if(!term)return;
+ const found=Object.entries(allMsgs).find(([k,m])=>
+  (m.text||"").toLowerCase().includes(term.toLowerCase())
+ );
+ if(found){
+  const el=box.querySelector('[data-key="'+found[0]+'"]');
+  if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+  else alert("Message non visible dans les messages chargés.");
+ }else alert("Aucun résultat trouvé.");
+};
+
+$("mMedia").onclick=()=>{
+ const count=Object.values(allMsgs).filter(m=>m.type==="image"||m.type==="audio").length;
+ alert("Médias présents dans cette conversation : "+count);
+};
+
+$("mMute").onclick=async()=>{
+ try{
+  const path="userConversations/"+me+"/"+cid+"/muted";
+  const snap=await get(ref(db,path));
+  await set(ref(db,path),!snap.val());
+  $("mMute").textContent=snap.val()?"🔔 Activer les notifications":"🔕 Désactiver les notifications";
+  alert(snap.val()?"Notifications activées":"Notifications désactivées");
+ }catch(e){alert("Impossible de modifier les notifications.");}
+};
+
+$("mBloquer").onclick=async()=>{
+ if(!confirm("Bloquer ce contact ?"))return;
+ try{
+  await set(ref(db,"users/"+me+"/blockedUsers/"+other),true);
+  alert("Contact bloqué.");
+  location.href="discussions.html";
+ }catch(e){alert("Blocage impossible. Vérifie les règles Firebase.");}
+};
+
+$("mDebloquer").onclick=async()=>{
+ try{
+  await remove(ref(db,"users/"+me+"/blockedUsers/"+other));
+  alert("Contact débloqué.");
+  $("mDebloquer").style.display="none";
+  $("mBloquer").style.display="block";
+ }catch(e){alert("Impossible de débloquer ce contact.");}
+};
+
+get(ref(db,"users/"+me+"/blockedUsers/"+other)).then(s=>{
+ if(s.val()===true){
+  $("mBloquer").style.display="none";
+  $("mDebloquer").style.display="block";
+ }
+}).catch(()=>{});
+
+$("mSupprimer").onclick=async()=>{
+ if(!confirm("Supprimer cette conversation de ta liste ?"))return;
+ try{
   await remove(ref(db,"userConversations/"+me+"/"+cid));
   location.href="discussions.html";
+ }catch(e){alert("Suppression impossible.");}
 };
+
 $("backBtn").onclick=()=>location.href="discussions.html";
-$("callBtn").onclick=()=>alert("Appel bientôt disponible");
+$("callBtn").onclick=()=>alert("L'appel vocal en direct nécessite encore l'intégration WebRTC.");
+$("videoBtn").onclick=()=>alert("L'appel vidéo en direct nécessite encore l'intégration WebRTC.");
 </script>
 </body>
 </html>
