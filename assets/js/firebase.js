@@ -141,6 +141,7 @@ export {
    ------------------------------------------------------------------------- */
 export function authErrorMessage(error) {
   const code = String((error && error.code) || "");
+  const message = String((error && error.message) || "");
   const map = {
     "auth/invalid-email": "Adresse e-mail invalide.",
     "auth/user-disabled": "Ce compte a été désactivé.",
@@ -148,21 +149,41 @@ export function authErrorMessage(error) {
     "auth/wrong-password": "Mot de passe incorrect.",
     "auth/invalid-credential": "Adresse e-mail ou mot de passe incorrect.",
     "auth/invalid-login-credentials": "Adresse e-mail ou mot de passe incorrect.",
-    "auth/email-already-in-use": "Un compte existe déjà avec cette adresse e-mail.",
+    "auth/email-already-in-use": "Un compte existe déjà avec cette adresse e-mail. Essayez de vous connecter.",
     "auth/weak-password": "Mot de passe trop faible (8 caractères minimum).",
     "auth/too-many-requests": "Trop de tentatives. Réessayez dans quelques minutes.",
     "auth/network-request-failed": "Connexion Internet indisponible. Vérifiez votre réseau.",
     "auth/operation-not-allowed":
       "La connexion par e-mail n'est pas activée. Activez-la dans Firebase → Authentication → Méthode de connexion.",
+    "auth/admin-restricted-operation":
+      "Les inscriptions sont désactivées pour ce projet. Vérifiez Firebase → Authentication → Paramètres.",
+    "auth/internal-error":
+      "Erreur interne de Firebase (auth/internal-error). Souvent liée aux restrictions de la clé API : vérifiez-les dans Google Cloud → Identifiants.",
+    "auth/invalid-api-key":
+      "La clé API Firebase est refusée. Vérifiez ses restrictions dans Google Cloud → Identifiants.",
+    "auth/app-not-authorized":
+      "Cette application n'est pas autorisée à utiliser Firebase Auth. Vérifiez les restrictions de la clé API.",
     "auth/requires-recent-login": "Pour votre sécurité, reconnectez-vous puis réessayez.",
     "auth/popup-closed-by-user": "Fenêtre fermée avant la fin de la connexion.",
     "auth/unauthorized-domain":
       "Ce domaine n'est pas autorisé. Ajoutez-le dans Firebase → Authentication → Paramètres → Domaines autorisés.",
-    "PERMISSION_DENIED": "Accès refusé par les règles de la base de données."
+    "PERMISSION_DENIED":
+      "Accès refusé par les règles de la base de données. Vérifiez le bloc « genesix » dans Realtime Database → Règles.",
+    "genesix/profile-failed":
+      "Votre compte a bien été créé, mais son profil n'a pas pu être enregistré. Connectez-vous avec votre e-mail et votre mot de passe pour le finaliser."
   };
+
+  if (code === "genesix/profile-failed") {
+    const cause = (error && error.cause) || {};
+    const detail = String(cause.code || cause.message || "inconnu").slice(0, 80);
+    return map[code] + " (détail : " + detail + ")";
+  }
   if (map[code]) return map[code];
-  if (/permission[_ ]denied/i.test(String((error && error.message) || ""))) return map.PERMISSION_DENIED;
-  return "Une erreur est survenue. Veuillez réessayer.";
+  if (/permission[_ ]denied/i.test(message)) return map.PERMISSION_DENIED;
+
+  // Erreur non prévue : son code est affiché pour pouvoir la diagnostiquer.
+  const label = code || message.split(":")[0].slice(0, 60) || "inconnue";
+  return "Une erreur est survenue (" + label + "). Veuillez réessayer.";
 }
 
 /* -------------------------------------------------------------------------
@@ -209,8 +230,10 @@ export async function loginWithEmail(email, password, remember = true) {
   await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
   const cred = await signInWithEmailAndPassword(auth, String(email).trim(), password);
   const user = cred.user;
+  let profileMissing = false;
   try {
     const snap = await get(ref(db, "users/" + user.uid));
+    profileMissing = !snap.exists();
     if (snap.exists() && snap.val().blocked === true) {
       await signOut(auth);
       const err = new Error("Compte bloqué");
@@ -220,9 +243,38 @@ export async function loginWithEmail(email, password, remember = true) {
   } catch (e) {
     if (e && e.code === "genesix/blocked") throw e;
   }
+  if (profileMissing) await createMissingProfile(user);
   await registerDevice(user);
   try { await update(ref(db, "users/" + user.uid), { lastLoginAt: Date.now() }); } catch (e) {}
   return user;
+}
+
+/* Compte Auth sans profil (inscription interrompue) : on recrée un profil minimal
+   pour que l'application fonctionne. L'utilisateur complète ensuite ses informations. */
+async function createMissingProfile(user) {
+  const displayName = user.displayName || "";
+  const parts = displayName.split(" ");
+  try {
+    await set(ref(db, "users/" + user.uid), {
+      uid: user.uid,
+      prenom: parts[0] || "",
+      nom: parts.slice(1).join(" "),
+      displayName,
+      email: user.email || "",
+      telephone: "",
+      dateNaissance: "",
+      sexe: "",
+      pays: "",
+      ville: "",
+      photoURL: user.photoURL || "",
+      bio: "",
+      active: true,
+      createdAt: Date.now(),
+      lastLoginAt: Date.now()
+    });
+  } catch (e) {
+    console.warn("Profil non recréé :", e);
+  }
 }
 
 /* -------------------------------------------------------------------------
@@ -238,6 +290,7 @@ export async function registerWithEmail(profile, password) {
   const displayName = [profile.firstName, profile.lastName].filter(Boolean).join(" ");
 
   try { await updateProfile(user, { displayName }); } catch (e) {}
+  try { await sendEmailVerification(user); } catch (e) {}
 
   const record = {
     uid: user.uid,
@@ -260,12 +313,15 @@ export async function registerWithEmail(profile, password) {
   try {
     await set(ref(db, "users/" + user.uid), record);
   } catch (e) {
-    // Le compte Auth existe : on ne le laisse pas à moitié créé.
-    try { await deleteUser(user); } catch (_) {}
-    throw e;
+    /* Le compte Auth est conservé (il n'est plus supprimé) : la connexion recrée
+       le profil. L'erreur réelle est transmise à authErrorMessage pour diagnostic. */
+    console.error("Profil non enregistré :", e);
+    const err = new Error("Profil non enregistré");
+    err.code = "genesix/profile-failed";
+    err.cause = e;
+    throw err;
   }
 
-  try { await sendEmailVerification(user); } catch (e) {}
   await registerDevice(user);
   return user;
 }
