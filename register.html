@@ -981,5 +981,14 @@ form.addEventListener("submit",async(e)=>{
 
 </script>
 
+<script type="module">
+/* Déjà connecté ? On va directement à l'application (session conservée). */
+import {auth,onAuthStateChanged} from "./assets/js/firebase.js";
+onAuthStateChanged(auth,user=>{
+  const busy=document.getElementById("submitBtn");
+  if(user && !(busy && busy.disabled)) location.replace("discussions.html");
+});
+</script>
+<script src="./assets/js/icons.js" defer></script>
 </body>
 </html>

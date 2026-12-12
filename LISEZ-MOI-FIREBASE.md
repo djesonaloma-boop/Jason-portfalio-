@@ -17,3 +17,14 @@ Tout est rangé sous `genesix/` dans la base (`genesix/users/<uid>`, `genesix/st
 
 ## Sécurité
 La clé privée du compte de service (dans `backend/firebase.js` de Davbot) n'a **pas** été copiée : elle ne doit jamais figurer dans un site statique. Comme elle est visible dans le dépôt Davbot, pensez à la régénérer dans Firebase → Comptes de service.
+
+## Discussions entre amis (ajout)
+- Pages ajoutées : `nouvelle-discussion.html` (choisir un ami) et `conversation.html` (chat en temps réel).
+- Données : `genesix/conversations/<uidA_uidB>/{members,messages}` + `genesix/userConversations/<uid>/<id>` (liste affichée dans Messages).
+- **À refaire dans la console** : fusionner à nouveau le bloc `"genesix"` de `database.rules.genesix.json` (nouvelles règles `conversations` et `userConversations/$uid/$cid`).
+
+## Session
+- La session reste ouverte dans tous les onglets et après fermeture du navigateur ; seule la déconnexion volontaire (Paramètres → Se déconnecter) la termine.
+
+## Icônes
+- `assets/js/icons.js` remplace les pictogrammes texte par de vraies icônes SVG ; les emojis du contenu sont conservés.

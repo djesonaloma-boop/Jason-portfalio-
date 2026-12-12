@@ -3,14 +3,12 @@
     "genesix": {
       ".read": false,
       ".write": false,
-
       "users": {
         ".read": "auth != null",
         "$uid": {
           ".write": "auth != null && auth.uid === $uid"
         }
       },
-
       "statuses": {
         ".read": "auth != null",
         "$uid": {
@@ -24,14 +22,12 @@
           }
         }
       },
-
       "statusReactions": {
         "$uid": {
           ".read": "auth != null && auth.uid === $uid",
           ".write": "auth != null && auth.uid === $uid"
         }
       },
-
       "notifications": {
         "$uid": {
           ".read": "auth != null && auth.uid === $uid",
@@ -41,53 +37,60 @@
           }
         }
       },
-
       "userConversations": {
         "$uid": {
           ".read": "auth != null && auth.uid === $uid",
-          ".write": "auth != null && auth.uid === $uid"
+          ".write": "auth != null && auth.uid === $uid",
+          "$cid": {
+            ".write": "auth != null && root.child('genesix/conversations/'+$cid+'/members/'+auth.uid).val() === true && root.child('genesix/conversations/'+$cid+'/members/'+$uid).val() === true"
+          }
         }
       },
-
       "userCalls": {
         "$uid": {
           ".read": "auth != null && auth.uid === $uid",
           ".write": "auth != null && auth.uid === $uid"
         }
       },
-
       "media": {
         "$uid": {
           ".read": "auth != null && auth.uid === $uid",
           ".write": "auth != null && auth.uid === $uid"
         }
       },
-
       "boostRequests": {
         "$uid": {
           ".read": "auth != null && auth.uid === $uid",
           ".write": "auth != null && auth.uid === $uid"
         }
       },
-
       "supportTickets": {
         "$uid": {
           ".read": "auth != null && auth.uid === $uid",
           ".write": "auth != null && auth.uid === $uid"
         }
       },
-
       "supportMessages": {
         "$uid": {
           ".read": "auth != null && auth.uid === $uid",
           ".write": "auth != null && auth.uid === $uid"
         }
       },
-
       "reports": {
         ".write": "auth != null",
         "$rid": {
           ".validate": "newData.hasChildren()"
+        }
+      },
+      "conversations": {
+        "$cid": {
+          ".read": "auth != null && data.child('members').child(auth.uid).val() === true",
+          ".write": "auth != null && newData.child('members').child(auth.uid).val() === true && (!data.exists() || data.child('members').child(auth.uid).val() === true)",
+          "messages": {
+            "$mid": {
+              ".validate": "newData.hasChildren(['from','text','createdAt']) && newData.child('from').val() === auth.uid && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 2000"
+            }
+          }
         }
       }
     }

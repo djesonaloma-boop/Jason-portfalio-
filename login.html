@@ -256,8 +256,8 @@ id="togglePassword">◉</button>
 
 <div class="options">
 <label class="remember">
-<input type="checkbox" id="remember">
-Se souvenir de moi
+<input type="checkbox" id="remember" checked disabled>
+Rester connecté
 </label>
 <a href="forgot-password.html">Mot de passe oublié ?</a>
 </div>
@@ -354,5 +354,14 @@ button.disabled=false;
 button.textContent="Se connecter　➜";
 });
 </script>
+<script type="module">
+/* Déjà connecté ? On va directement à l'application (session conservée). */
+import {auth,onAuthStateChanged} from "./assets/js/firebase.js";
+onAuthStateChanged(auth,user=>{
+  const busy=document.getElementById("submitBtn");
+  if(user && !(busy && busy.disabled)) location.replace("discussions.html");
+});
+</script>
+<script src="./assets/js/icons.js" defer></script>
 </body>
 </html>
