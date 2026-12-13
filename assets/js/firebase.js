@@ -1,7 +1,7 @@
 /* ==========================================================================
    GENESIX — FIREBASE COMPLET
    Projet Firebase partagé avec Davbot : davbot-v2
-   Services : Authentication · Realtime Database · Storage · Messaging · Analytics
+   Services : Authentication · Realtime Database · Cloudinary (fichiers) · Messaging · Analytics
 
    Toutes les pages importent ce fichier :
      import { auth, db, ref, get, set, onAuthStateChanged } from "./assets/js/firebase.js";
@@ -351,16 +351,35 @@ export async function registerWithEmail(profile, password) {
 }
 
 /* -------------------------------------------------------------------------
-   ENVOI DE FICHIERS (Storage) — retourne l'URL publique
+   ENVOI DE FICHIERS (Cloudinary) — retourne l'URL publique
+   Images, vidéos, messages vocaux et documents.
+   ⚠ Remplacez les deux valeurs ci-dessous (preset en mode « Unsigned »).
    ------------------------------------------------------------------------- */
+const CLOUDINARY_CLOUD_NAME = "TON_CLOUD_NAME";
+const CLOUDINARY_UPLOAD_PRESET = "TON_PRESET_UNSIGNED";
+
 export async function uploadUserFile(file, folder = "media") {
   const user = auth.currentUser;
   if (!user) throw new Error("Connexion requise.");
+  if (CLOUDINARY_CLOUD_NAME === "TON_CLOUD_NAME") {
+    throw new Error("Cloudinary n'est pas encore configuré dans firebase.js.");
+  }
+
   const safeName = String(file.name || "fichier").replace(/[^\w.\-]+/g, "_");
-  const path = `genesix/${user.uid}/${folder}/${Date.now()}_${safeName}`;
-  const r = storageRef(storage, path);
-  await uploadBytes(r, file, { contentType: file.type || undefined });
-  return getDownloadURL(r);
+  const form = new FormData();
+  form.append("file", file, safeName);
+  form.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+  form.append("folder", `genesix/${user.uid}/${folder}`);
+
+  const res = await fetch(
+    `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`,
+    { method: "POST", body: form }
+  );
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.secure_url) {
+    throw new Error((data.error && data.error.message) || "Envoi échoué (" + res.status + ").");
+  }
+  return data.secure_url;
 }
 
 /* -------------------------------------------------------------------------
