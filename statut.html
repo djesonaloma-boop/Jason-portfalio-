@@ -54,7 +54,8 @@ textarea.field{resize:vertical;min-height:100px}
 .close{width:100%;padding:13px;margin-top:10px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:12px}
 /* Choix photo */
 .choose{border:2px dashed var(--border);border-radius:14px;padding:20px;text-align:center;margin:8px 0 13px;cursor:pointer}
-.choose img{width:100%;max-height:250px;object-fit:cover;border-radius:12px;display:none}
+.choose img,.choose video{width:100%;max-height:250px;object-fit:cover;border-radius:12px;display:none}
+.status-video{width:100%;max-height:420px;border-radius:13px;margin-top:12px;background:#000}
 .choose span{font-size:14px}
 /* Liste vues */
 .viewer-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
@@ -105,12 +106,12 @@ input[type=file]{display:none}
   <h3>＋ Publier un statut</h3>
   <label>Votre message</label>
   <textarea id="statusText" class="field" maxlength="500" placeholder="Quoi de neuf ?"></textarea>
-  <label>Photo du statut (choisir dans la galerie)</label>
+  <label>Photo ou vidéo du statut (choisir dans la galerie)</label>
   <div class="choose" id="chooseBox">
-    <img id="previewImg">
-    <span id="chooseTxt">📷 Choisir une photo</span>
+    <img id="previewImg"><video id="previewVid" muted playsinline controls></video>
+    <span id="chooseTxt">📷 Choisir une photo ou une vidéo</span>
   </div>
-  <input type="file" id="filePhoto" accept="image/*">
+  <input type="file" id="filePhoto" accept="image/*,video/*">
   <button class="primary" id="publishBtn" onclick="publishStatus()">Publier mon statut</button>
   <button class="close" onclick="closeModal()">Annuler</button>
  </div>
@@ -163,13 +164,17 @@ onAuthStateChanged(auth,async user=>{
 document.getElementById("chooseBox").onclick=()=>document.getElementById("filePhoto").click();
 document.getElementById("filePhoto").onchange=e=>{
   const f=e.target.files[0]; if(!f) return;
-  if(!f.type.startsWith("image/")){alert("Choisis une image.");e.target.value="";return;}
-  if(f.size>15*1024*1024){alert("Image trop volumineuse (15 Mo maximum).");e.target.value="";return;}
+  const isVideo=f.type.startsWith("video/");
+  if(!isVideo&&!f.type.startsWith("image/")){alert("Choisis une photo ou une vidéo.");e.target.value="";return;}
+  if(!isVideo&&f.size>15*1024*1024){alert("Image trop volumineuse (15 Mo maximum).");e.target.value="";return;}
+  if(isVideo&&f.size>50*1024*1024){alert("Vidéo trop lourde (50 Mo maximum). Choisis une vidéo plus courte.");e.target.value="";return;}
   selectedPhotoFile=f;
   if(previewObjectURL)URL.revokeObjectURL(previewObjectURL);
   previewObjectURL=URL.createObjectURL(f);
-  const img=document.getElementById("previewImg"); img.src=previewObjectURL; img.style.display="block";
-  document.getElementById("chooseTxt").textContent="Photo choisie ✅ - Cliquer pour changer";
+  const img=document.getElementById("previewImg"), vid=document.getElementById("previewVid");
+  if(isVideo){img.removeAttribute("src");img.style.display="none";vid.src=previewObjectURL;vid.style.display="block";}
+  else{vid.removeAttribute("src");vid.style.display="none";img.src=previewObjectURL;img.style.display="block";}
+  document.getElementById("chooseTxt").textContent=(isVideo?"Vidéo choisie":"Photo choisie")+" ✅ - Cliquer pour changer";
 };
 
 function listenStatuses(){
@@ -205,7 +210,7 @@ function listenStatuses(){
      <div class="info"><strong>${esc(name)}</strong><p>${esc(ago(s.createdAt))} • Reste ${Math.max(0,24-Math.floor((Date.now()-s.createdAt)/3600000))}h</p></div>
     </div>
     ${s.text?`<div class="status-content">${esc(s.text)}</div>`:""}
-    ${s.imageURL?`<img class="status-image" src="${esc(s.imageURL)}" alt="Statut">`:""}
+    ${s.imageURL?(s.mediaType==="video"?`<video class="status-video" src="${esc(s.imageURL)}" controls playsinline preload="metadata"></video>`:`<img class="status-image" src="${esc(s.imageURL)}" alt="Statut">`):""}
     <div class="status-actions">
      <button class="like ${liked?"liked":""}">${liked?"♥":"♡"} J'aime</button>
      <button class="views">👁️ ${viewCount}</button>
@@ -213,6 +218,8 @@ function listenStatuses(){
     </div>`;
    // 👁️ CLIQUER IMAGE = VOIR + COMPTER VUE
    const imgEl=card.querySelector(".status-image");
+   const vidEl=card.querySelector(".status-video");
+   if(vidEl) vidEl.addEventListener("play",()=>addView(s.uid,s.id),{once:true});
    if(imgEl) imgEl.onclick=()=>{ addView(s.uid,s.id); document.getElementById("fullImg").src=s.imageURL; document.getElementById("full").classList.add("show"); };
    // 👁️ CLIQUER BOUTON VUES = VOIR QUI A VU + QUI A AIMÉ
    card.querySelector(".views").onclick=()=>showViews(s);
@@ -267,21 +274,23 @@ function showViews(s){
 window.publishStatus=async()=>{
  const text=document.getElementById("statusText").value.trim();
  const btn=document.getElementById("publishBtn");
- if(!text&&!selectedPhotoFile){alert("Écris un message ou choisis une photo.");return}
+ if(!text&&!selectedPhotoFile){alert("Écris un message ou choisis une photo ou une vidéo.");return}
  btn.disabled=true;btn.textContent="Publication...";
  try{
-  let imageURL="";
+  let imageURL="", mediaType="";
   if(selectedPhotoFile){
-    btn.textContent="Téléversement de la photo...";
+    mediaType=selectedPhotoFile.type.startsWith("video/")?"video":"image";
+    btn.textContent=mediaType==="video"?"Téléversement de la vidéo... (patiente)":"Téléversement de la photo...";
     imageURL=await uploadUserFile(selectedPhotoFile,"statuses");
   }
   const newRef=push(ref(db,"statuses/"+me.uid));
-  await set(newRef,{ text, imageURL, createdAt:Date.now(), expiresAt:Date.now()+86400000, displayName:profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||profile.nom||me.displayName||"Utilisateur", photoURL:profile.photoURL||profile.photo||"", views:{}, likes:{} });
+  await set(newRef,{ text, imageURL, mediaType, createdAt:Date.now(), expiresAt:Date.now()+86400000, displayName:profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||profile.nom||me.displayName||"Utilisateur", photoURL:profile.photoURL||profile.photo||"", views:{}, likes:{} });
   document.getElementById("statusText").value=""; selectedPhotoFile=null;
   if(previewObjectURL)URL.revokeObjectURL(previewObjectURL);previewObjectURL="";
   document.getElementById("filePhoto").value="";
   document.getElementById("previewImg").removeAttribute("src");document.getElementById("previewImg").style.display="none";
-  document.getElementById("chooseTxt").textContent="📷 Choisir une photo";
+  document.getElementById("previewVid").removeAttribute("src");document.getElementById("previewVid").style.display="none";
+  document.getElementById("chooseTxt").textContent="📷 Choisir une photo ou une vidéo";
   closeModal();
  }catch(e){console.error("Publication statut:",e);alert("Publication impossible : "+(e.code||e.message)+"\nVérifie les règles Realtime Database et Storage.");}
  finally{btn.disabled=false;btn.textContent="Publier mon statut"}
