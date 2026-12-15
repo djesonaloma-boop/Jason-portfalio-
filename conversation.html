@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -161,16 +160,6 @@ border:0;background:linear-gradient(135deg,#0077ff,#00cfff);
 color:#fff;display:grid;place-items:center;flex:none;
 }
 .send:disabled{opacity:.4}
-.emojis{
-display:none;max-width:650px;margin:0 auto 8px;
-flex-wrap:wrap;gap:4px;background:var(--surface2);
-border:1px solid var(--border);border-radius:14px;padding:8px;
-}
-.emojis.show{display:flex}
-.emojis button{
-border:0;background:transparent;font-size:24px;
-width:40px;height:40px;border-radius:10px;
-}
 .reply-preview{
 display:none;background:var(--surface2);
 border-left:3px solid var(--primary);
@@ -243,10 +232,7 @@ font-size:12px;padding:5px;
 
 <div id="recordingInfo">● Enregistrement vocal en cours...</div>
 
-<div class="emojis" id="emojis"></div>
-
 <div class="composer-in">
-<button class="tool" id="emojiBtn">😊</button>
 <button class="tool" id="photoBtn">▧</button>
 <button class="tool" id="fileBtn">📎</button>
 <input id="photoInput" type="file" accept="image/*,video/*" hidden>
@@ -308,17 +294,6 @@ let pendingVoice=null,recordTimer=null;
 const seen=new Set();
 
 $("backBtn").onclick=()=>location.href="discussions.html";
-
-const EMOJIS=["😀","😂","😍","🥰","😎","🤔","😢","😡","👍","👏","🙏","🔥","🎉","❤️","💙","😴","🤝","💪","🙌","✨","😅","🤗","😘","👋"];
-
-EMOJIS.forEach(e=>{
- const b=document.createElement("button");
- b.type="button";b.textContent=e;
- b.onclick=()=>{input.value+=e;input.focus();refreshSend()};
- $("emojis").appendChild(b);
-});
-
-$("emojiBtn").onclick=()=>$("emojis").classList.toggle("show");
 
 function esc(v){
  return String(v??"").replace(/[&<>"']/g,c=>({
@@ -414,8 +389,6 @@ async function updateMyIndex(payload){
 }
 
 async function updatePeerIndex(payload){
- // Nécessite une règle Firebase autorisant l'expéditeur
- // à mettre à jour l'index de conversation du destinataire.
  try{
   await update(ref(db,"userConversations/"+other+"/"+cid),{
    type:"person",otherUid:me,...payload,active:true
@@ -816,7 +789,6 @@ $("micBtn").onclick=async()=>{
  }catch(e){alert("Micro inaccessible : "+e.message)}
 };
 
-// Quand un vocal est prêt : appui long pour annuler, appui normal pour envoyer.
 $("micBtn").addEventListener("contextmenu",e=>{
  e.preventDefault();
  if(pendingVoice){
@@ -827,7 +799,6 @@ $("micBtn").addEventListener("contextmenu",e=>{
  }
 });
 
-// Deuxième clic sur le bouton après l'arrêt : envoyer.
 $("micBtn").addEventListener("click",async()=>{
  if(pendingVoice){
   const file=pendingVoice;pendingVoice=null;
