@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5,291 +6,887 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#050914">
 <title>GENESIX — Conversation</title>
+
 <style>
-:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--border:rgba(0,207,255,.15);--mine:#0a63d6;--mine-text:#fff;--theirs:#14233b}
-body.white{--bg:#eef2f8;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef;--mine:#087bdb;--mine-text:#fff;--theirs:#fff}
-body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929;--mine:#0a63d6;--mine-text:#fff;--theirs:#1b1b1b}
+:root{
+--bg:#050914;--surface:#0b1425;--surface2:#101e34;
+--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;
+--border:rgba(0,207,255,.15);--mine:#0a63d6;
+--mine-text:#fff;--theirs:#14233b;
+}
+body.white{
+--bg:#eef2f8;--surface:#fff;--surface2:#edf1f7;
+--text:#142033;--muted:#77849a;--primary:#087bdb;
+--border:#e0e6ef;--mine:#087bdb;--mine-text:#fff;--theirs:#fff;
+}
+body.black{
+--bg:#000;--surface:#101010;--surface2:#1b1b1b;
+--text:#fff;--muted:#999;--primary:#00cfff;
+--border:#292929;--mine:#0a63d6;--mine-text:#fff;--theirs:#1b1b1b;
+}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;display:flex;flex-direction:column;height:100dvh}
-button{cursor:pointer;font-family:inherit}
-header{flex:none;background:var(--surface);padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
-.back{width:40px;height:40px;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:12px;font-size:22px;display:grid;place-items:center;flex:none}
-.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--surface2);flex:none}
-.who{flex:1;min-width:0}.who strong{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.who small{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);margin-top:3px}
-.head-actions{display:flex;gap:6px}.head-call{width:39px;height:39px;border:1px solid var(--border);background:var(--surface2);color:var(--primary);border-radius:12px;font-size:18px;flex:none}
-#messages{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:4px;max-width:650px;width:100%;margin:0 auto}
-.day{align-self:center;font-size:11px;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:4px 11px;margin:10px 0 6px}
-.msg{max-width:78%;padding:9px 12px 6px;border-radius:16px;font-size:14px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap;position:relative}
-.msg.mine{align-self:flex-end;background:var(--mine);color:var(--mine-text);border-bottom-right-radius:5px}
-.msg.theirs{align-self:flex-start;background:var(--theirs);border:1px solid var(--border);border-bottom-left-radius:5px}
-.meta{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:10px;opacity:.7;margin-top:3px}
-.notice,.hello{align-self:center;text-align:center;color:var(--muted);font-size:12px;line-height:1.7;padding:30px 20px}
+html,body{height:100%;overflow:hidden}
+body{
+background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif;display:flex;
+flex-direction:column;height:100dvh;
+}
+button{cursor:pointer;font-family:inherit;color:inherit}
+header{
+flex:none;background:var(--surface);
+padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));
+display:flex;align-items:center;gap:9px;
+border-bottom:1px solid var(--border);
+}
+.back,.head-call{
+width:39px;height:39px;border:1px solid var(--border);
+background:var(--surface2);color:var(--primary);
+border-radius:12px;font-size:20px;display:grid;
+place-items:center;flex:none;
+}
+.avatar{
+width:42px;height:42px;border-radius:50%;
+object-fit:cover;background:var(--surface2);flex:none;
+}
+.who{flex:1;min-width:0}
+.who strong{
+display:block;font-size:15px;white-space:nowrap;
+overflow:hidden;text-overflow:ellipsis;
+}
+.who small{
+display:flex;align-items:center;gap:5px;
+font-size:11px;color:var(--muted);margin-top:3px;
+}
+.online-dot{
+width:7px;height:7px;background:#22c55e;
+border-radius:50%;display:inline-block;
+}
+.head-actions{display:flex;gap:5px}
+#messages{
+flex:1;overflow-y:auto;padding:14px 12px;
+display:flex;flex-direction:column;gap:5px;
+max-width:650px;width:100%;margin:0 auto;
+}
+.day{
+align-self:center;font-size:11px;color:var(--muted);
+background:var(--surface);border:1px solid var(--border);
+border-radius:12px;padding:4px 11px;margin:10px 0 6px;
+}
+.msg{
+max-width:82%;padding:9px 12px 6px;
+border-radius:16px;font-size:14px;line-height:1.45;
+overflow-wrap:anywhere;white-space:pre-wrap;
+position:relative;min-width:65px;
+}
+.msg.mine{
+align-self:flex-end;background:var(--mine);
+color:var(--mine-text);border-bottom-right-radius:5px;
+}
+.msg.theirs{
+align-self:flex-start;background:var(--theirs);
+border:1px solid var(--border);
+border-bottom-left-radius:5px;
+}
+.meta{
+display:flex;justify-content:flex-end;align-items:center;
+gap:5px;font-size:10px;opacity:.8;margin-top:4px;
+}
+.message-status{font-size:13px;letter-spacing:-3px}
+.message-status.read{color:#55eaff}
+.reply-quote{
+border-left:3px solid var(--primary);
+padding:5px 9px;margin-bottom:7px;
+background:#0002;border-radius:5px;font-size:12px;
+opacity:.85;white-space:nowrap;overflow:hidden;
+text-overflow:ellipsis;
+}
+.reaction-bar{
+display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;
+}
+.reaction{
+border:1px solid var(--border);border-radius:20px;
+padding:3px 8px;background:var(--surface2);
+color:var(--text);font-size:12px;
+}
+.media-preview{
+max-width:220px;max-height:260px;
+border-radius:12px;display:block;margin:3px 0;
+}
+.video-player{
+max-width:240px;width:100%;max-height:320px;
+border-radius:12px;display:block;background:#000;
+}
+.audio-player{width:220px;max-width:100%;height:38px}
+.file-message{
+display:flex;align-items:center;gap:10px;
+padding:10px;background:#0002;border-radius:10px;
+color:inherit;text-decoration:none;
+}
+.file-icon{font-size:27px}
+.file-message small{display:block;opacity:.7}
+.deleted{font-style:italic;opacity:.7}
+.notice,.hello{
+align-self:center;text-align:center;color:var(--muted);
+font-size:12px;line-height:1.7;padding:30px 20px;
+}
 .hello b{display:block;font-size:40px;margin-bottom:8px}
-.composer{flex:none;background:var(--surface);border-top:1px solid var(--border);padding:9px 10px;padding-bottom:calc(9px + env(safe-area-inset-bottom))}
-.composer-in{max-width:650px;margin:auto;display:flex;align-items:flex-end;gap:8px}
-.tool{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--primary);display:grid;place-items:center;flex:none}
-textarea{flex:1;max-height:120px;min-height:42px;resize:none;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:21px;padding:11px 15px;font-size:14px;font-family:inherit;outline:none;line-height:1.35}
+.composer{
+flex:none;background:var(--surface);
+border-top:1px solid var(--border);
+padding:9px 10px;
+padding-bottom:calc(9px + env(safe-area-inset-bottom));
+}
+.composer-in{
+max-width:650px;margin:auto;display:flex;
+align-items:flex-end;gap:7px;
+}
+.tool{
+width:40px;height:42px;border-radius:50%;
+border:1px solid var(--border);background:var(--surface2);
+color:var(--primary);display:grid;place-items:center;
+flex:none;font-size:18px;
+}
+textarea{
+flex:1;max-height:120px;min-height:42px;
+resize:none;border:1px solid var(--border);
+background:var(--surface2);color:var(--text);
+border-radius:21px;padding:11px 15px;
+font-size:14px;font-family:inherit;outline:none;
+line-height:1.35;
+}
 textarea::placeholder{color:var(--muted)}
-.send{width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(135deg,#0077ff,#00cfff);color:#fff;display:grid;place-items:center;flex:none}
+.send{
+width:42px;height:42px;border-radius:50%;
+border:0;background:linear-gradient(135deg,#0077ff,#00cfff);
+color:#fff;display:grid;place-items:center;flex:none;
+}
 .send:disabled{opacity:.4}
-.emojis{display:none;max-width:650px;margin:0 auto 8px;flex-wrap:wrap;gap:4px;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:8px}
+.emojis{
+display:none;max-width:650px;margin:0 auto 8px;
+flex-wrap:wrap;gap:4px;background:var(--surface2);
+border:1px solid var(--border);border-radius:14px;padding:8px;
+}
 .emojis.show{display:flex}
-.emojis button{border:0;background:transparent;font-size:24px;width:40px;height:40px;border-radius:10px}
-.emojis button:active{background:var(--surface)}
-.tool:disabled{opacity:.45}.media-preview{max-width:220px;max-height:260px;border-radius:12px;display:block;margin:3px 0}.video-player{max-width:240px;width:100%;max-height:320px;border-radius:12px;display:block;margin:3px 0;background:#000}.audio-player{width:220px;max-width:100%;height:38px}
+.emojis button{
+border:0;background:transparent;font-size:24px;
+width:40px;height:40px;border-radius:10px;
+}
+.reply-preview{
+display:none;background:var(--surface2);
+border-left:3px solid var(--primary);
+border-radius:9px;padding:9px;margin:0 auto 8px;
+max-width:650px;font-size:12px;
+}
+.reply-preview.show{display:flex;justify-content:space-between}
+.reply-preview button{
+background:none;border:0;color:var(--primary);font-size:18px;
+}
+.popup{
+position:fixed;z-index:1000;display:none;
+background:var(--surface);border:1px solid var(--border);
+border-radius:16px;padding:8px;width:235px;
+box-shadow:0 12px 40px #0009;max-height:75vh;overflow:auto;
+}
+.popup.show{display:block}
+.popup button{
+display:flex;align-items:center;gap:11px;
+width:100%;padding:12px;border:0;border-radius:10px;
+background:transparent;color:var(--text);
+text-align:left;font-size:14px;
+}
+.popup button:active{background:var(--surface2)}
+.popup .danger{color:#ff5364}
+#moreMenu{right:12px;top:70px}
+#reactionPicker{
+position:fixed;z-index:1002;display:none;
+background:var(--surface);padding:8px;border-radius:16px;
+border:1px solid var(--border);gap:8px;
+}
+#reactionPicker.show{display:flex}
+#reactionPicker button{
+font-size:23px;border:0;background:transparent;padding:5px;
+}
+#recordingInfo{
+display:none;text-align:center;color:#ff5364;
+font-size:12px;padding:5px;
+}
+#recordingInfo.show{display:block}
+#fileInput{display:none}
 </style>
 </head>
+
 <body>
+
 <header>
-  <button class="back" id="backBtn" aria-label="Retour">‹</button>
-  <img class="avatar" id="peerPhoto" alt="" src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff">
-  <div class="who"><strong id="peerName">Conversation</strong><small><span id="peerSub">Discussion privée</span></small></div>
-  <div class="head-actions"><button class="head-call" id="voiceCall" title="Appel vocal">☎</button><button class="head-call" id="videoCall" title="Appel vidéo">▣</button></div>
+<button class="back" id="backBtn">‹</button>
+<img class="avatar" id="peerPhoto" alt="Photo">
+<div class="who">
+<strong id="peerName">Conversation</strong>
+<small><span id="peerSub">Discussion privée</span></small>
+</div>
+<div class="head-actions">
+<button class="head-call" id="voiceCall">☎</button>
+<button class="head-call" id="videoCall">▣</button>
+<button class="head-call" id="moreBtn">⋮</button>
+</div>
 </header>
 
-<div id="messages"><div class="notice" id="loading">Chargement de la conversation...</div></div>
+<div id="messages">
+<div class="notice" id="loading">Chargement de la conversation...</div>
+</div>
 
 <div class="composer">
-  <div class="emojis" id="emojis"></div>
-  <div class="composer-in">
-    <button class="tool" id="emojiBtn" type="button" aria-label="Emojis">😊</button>
-    <button class="tool" id="photoBtn" type="button" aria-label="Envoyer une photo ou une vidéo">▧</button><input id="photoInput" type="file" accept="image/*,video/*" hidden>
-    <textarea id="input" rows="1" placeholder="Écrire un message..." maxlength="2000"></textarea>
-    <button class="tool" id="micBtn" type="button" aria-label="Enregistrer un vocal">🎙</button>
-    <button class="send" id="sendBtn" type="button" aria-label="Envoyer" disabled>➜</button>
-  </div>
+<div class="reply-preview" id="replyPreview">
+<div id="replyText"></div>
+<button id="cancelReply">✕</button>
+</div>
+
+<div id="recordingInfo">● Enregistrement vocal en cours...</div>
+
+<div class="emojis" id="emojis"></div>
+
+<div class="composer-in">
+<button class="tool" id="emojiBtn">😊</button>
+<button class="tool" id="photoBtn">▧</button>
+<button class="tool" id="fileBtn">📎</button>
+<input id="photoInput" type="file" accept="image/*,video/*" hidden>
+<input id="fileInput" type="file" hidden>
+
+<textarea id="input" rows="1"
+placeholder="Écrire un message..." maxlength="2000"></textarea>
+
+<button class="tool" id="micBtn">🎙</button>
+<button class="send" id="sendBtn" disabled>➜</button>
+</div>
+</div>
+
+<div class="popup" id="moreMenu">
+<button id="profileAction">👤 Voir le profil</button>
+<button id="searchAction">🔎 Rechercher</button>
+<button id="filesAction">📁 Fichiers échangés</button>
+<button id="clearAction">🗑 Effacer la conversation</button>
+<button id="blockAction">🚫 Bloquer / débloquer</button>
+<button id="reportAction">⚠️ Signaler</button>
+</div>
+
+<div class="popup" id="messageMenu">
+<button id="replyAction">↩ Répondre</button>
+<button id="reactAction">😊 Réagir</button>
+<button id="copyAction">📋 Copier</button>
+<button id="forwardAction">↗ Transférer</button>
+<button id="deleteMeAction">🗑 Supprimer pour moi</button>
+<button class="danger" id="deleteAllAction">❌ Retirer pour tout le monde</button>
+</div>
+
+<div id="reactionPicker">
+<button>❤️</button><button>😂</button><button>😍</button>
+<button>👍</button><button>🔥</button><button>😢</button>
+<button>👏</button>
 </div>
 
 <script>
-const t=localStorage.getItem("genesix_theme")||"dark";
-if(t==="white")document.body.classList.add("white");
-if(t==="black")document.body.classList.add("black");
+const theme=localStorage.getItem("genesix_theme")||"dark";
+if(theme==="white")document.body.classList.add("white");
+if(theme==="black")document.body.classList.add("black");
 </script>
+
 <script type="module">
 import {
-  auth,db,ref,get,set,update,push,onValue,onChildAdded,query,orderByKey,limitToLast,
-  increment,onAuthStateChanged,conversationIdFor,uploadUserFile
+ auth,db,ref,get,set,update,push,onChildAdded,query,
+ orderByKey,limitToLast,onAuthStateChanged,conversationIdFor,
+ uploadUserFile
 } from "./assets/js/firebase.js";
 
 const $=id=>document.getElementById(id);
-const box=$("messages"),input=$("input"),sendBtn=$("sendBtn");
 const params=new URLSearchParams(location.search);
+const box=$("messages"),input=$("input"),sendBtn=$("sendBtn");
 
-let me=null,other=null,cid=null,canSend=true,lastDay="",seen=new Set(),stop=null;
+let me=null,other=null,cid=null,canSend=true;
+let stop=null,lastDay="",selected=null,replyTo=null;
+let recorder=null,recordChunks=[],recordStream=null;
+let pendingVoice=null,recordTimer=null;
+const seen=new Set();
 
-$("backBtn").addEventListener("click",()=>{location.href="discussions.html"});
+$("backBtn").onclick=()=>location.href="discussions.html";
 
 const EMOJIS=["😀","😂","😍","🥰","😎","🤔","😢","😡","👍","👏","🙏","🔥","🎉","❤️","💙","😴","🤝","💪","🙌","✨","😅","🤗","😘","👋"];
+
 EMOJIS.forEach(e=>{
-  const b=document.createElement("button");b.type="button";b.textContent=e;
-  b.addEventListener("click",()=>{input.value+=e;input.focus();refreshSend()});
-  $("emojis").appendChild(b);
+ const b=document.createElement("button");
+ b.type="button";b.textContent=e;
+ b.onclick=()=>{input.value+=e;input.focus();refreshSend()};
+ $("emojis").appendChild(b);
 });
-$("emojiBtn").addEventListener("click",()=>$("emojis").classList.toggle("show"));
 
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function hhmm(ts){return new Date(ts).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}
+$("emojiBtn").onclick=()=>$("emojis").classList.toggle("show");
+
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function hhmm(ts){
+ return new Date(ts).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+}
 function dayLabel(ts){
-  const d=new Date(ts),n=new Date(),y=new Date(Date.now()-864e5);
-  if(d.toDateString()===n.toDateString())return "Aujourd'hui";
-  if(d.toDateString()===y.toDateString())return "Hier";
-  return d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+ const d=new Date(ts),n=new Date(),y=new Date(Date.now()-864e5);
+ if(d.toDateString()===n.toDateString())return "Aujourd'hui";
+ if(d.toDateString()===y.toDateString())return "Hier";
+ return d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
 }
-function refreshSend(){sendBtn.disabled=!canSend||!input.value.trim()}
-function autosize(){input.style.height="auto";input.style.height=Math.min(input.scrollHeight,120)+"px"}
-function nearBottom(){return box.scrollHeight-box.scrollTop-box.clientHeight<140}
+function nearBottom(){
+ return box.scrollHeight-box.scrollTop-box.clientHeight<140;
+}
 function scrollDown(){box.scrollTop=box.scrollHeight}
-
-function addMessage(id,m){
-  if(seen.has(id))return;seen.add(id);
-  const l=$("loading");if(l)l.remove();
-  const h=$("hello");if(h)h.remove();
-  const stick=nearBottom()||m.from===me;
-  const ts=Number(m.createdAt)||Date.now();
-  const label=dayLabel(ts);
-  if(label!==lastDay){
-    lastDay=label;
-    const d=document.createElement("div");d.className="day";d.textContent=label;box.appendChild(d);
-  }
-  const mine=m.from===me;
-  const el=document.createElement("div");
-  el.className="msg "+(mine?"mine":"theirs");
-  if(m.type==="image"&&m.url){const a=document.createElement("a");a.href=m.url;a.target="_blank";a.rel="noopener";const img=document.createElement("img");img.className="media-preview";img.src=m.url;img.alt="Photo reçue";a.appendChild(img);el.appendChild(a)}
-  else if(m.type==="video"&&m.url){const v=document.createElement("video");v.className="video-player";v.controls=true;v.playsInline=true;v.preload="metadata";v.src=m.url;el.appendChild(v)}
-  else if(m.type==="audio"&&m.url){const audio=document.createElement("audio");audio.className="audio-player";audio.controls=true;audio.src=m.url;el.appendChild(audio)}
-  else {const text=document.createElement("div");text.textContent=m.text||"";el.appendChild(text)}
-  const meta=document.createElement("div");meta.className="meta";meta.textContent=hhmm(ts);el.appendChild(meta);
-  box.appendChild(el);
-  if(stick)scrollDown();
-  if(!mine)markRead();
+function refreshSend(){
+ sendBtn.disabled=!canSend||!input.value.trim();
 }
-
-let readTimer=null;
-function markRead(){
-  clearTimeout(readTimer);
-  readTimer=setTimeout(async()=>{
-    try{
-      const r=ref(db,"userConversations/"+me+"/"+cid);
-      const s=await get(r);
-      if(s.exists()&&Number(s.val().unreadCount)>0)await update(r,{unreadCount:0});
-    }catch(e){}
-  },400);
+function autosize(){
+ input.style.height="auto";
+ input.style.height=Math.min(input.scrollHeight,120)+"px";
+}
+function closeMenus(){
+ $("moreMenu").classList.remove("show");
+ $("messageMenu").classList.remove("show");
+ $("reactionPicker").classList.remove("show");
 }
 
 function showHello(name){
-  box.innerHTML=`<div class="hello" id="hello"><b>👋</b>Dites bonjour à ${esc(name)} !<br>Vos messages sont réservés à vous deux.</div>`;
+ box.innerHTML=`<div class="hello" id="hello"><b>👋</b>Dites bonjour à ${esc(name)} !<br>Vos messages sont réservés à vous deux.</div>`;
 }
 
 async function loadPeer(){
-  let p={};
-  try{const s=await get(ref(db,"users/"+other));if(s.exists())p=s.val()}catch(e){}
-  const name=p.displayName||[p.prenom,p.nom].filter(Boolean).join(" ")||"Membre GENESIX";
-  $("peerName").textContent=name;
-  $("peerPhoto").src=p.photoURL||p.photo||"https://ui-avatars.com/api/?name="+encodeURIComponent(name)+"&background=087bff&color=fff";
-  return {name,profile:p};
+ let p={};
+ try{
+  const s=await get(ref(db,"users/"+other));
+  if(s.exists())p=s.val();
+ }catch(e){}
+ const name=p.displayName||[p.prenom,p.nom].filter(Boolean).join(" ")||"Membre GENESIX";
+ $("peerName").textContent=name;
+ $("peerPhoto").src=p.photoURL||p.photo||
+ "https://ui-avatars.com/api/?name="+encodeURIComponent(name)+"&background=087bff&color=fff";
+ return {name,profile:p};
 }
 
 async function checkBlocks(name){
-  try{
-    const [mine,theirs]=await Promise.all([
-      get(ref(db,"users/"+me+"/blockedUsers/"+other)),
-      get(ref(db,"users/"+other+"/blockedUsers/"+me))
-    ]);
-    if(mine.exists()){canSend=false;$("peerSub").textContent="Contact bloqué";return "Vous avez bloqué "+name+". Débloquez ce contact pour lui écrire."}
-    if(theirs.exists()){canSend=false;$("peerSub").textContent="Indisponible";return "Vous ne pouvez pas écrire à ce contact pour le moment."}
-  }catch(e){}
-  return "";
+ try{
+  const [a,b]=await Promise.all([
+   get(ref(db,"users/"+me+"/blockedUsers/"+other)),
+   get(ref(db,"users/"+other+"/blockedUsers/"+me))
+  ]);
+  if(a.exists()){
+   canSend=false;$("peerSub").textContent="Contact bloqué";
+   $("blockAction").textContent="🔓 Débloquer le contact";
+   return "Vous avez bloqué "+name+".";
+  }
+  if(b.exists()){
+   canSend=false;$("peerSub").textContent="Indisponible";
+   return "Vous ne pouvez pas écrire à ce contact.";
+  }
+ }catch(e){}
+ return "";
 }
 
 async function ensureConversation(){
-  let ok=false;
-  try{const s=await get(ref(db,"conversations/"+cid+"/members"));ok=s.exists()&&s.val()[me]===true}catch(e){ok=false}
-  if(ok)return;
-  await set(ref(db,"conversations/"+cid),{
-    members:{[me]:true,[other]:true},
-    createdAt:Date.now()
-  });
+ const s=await get(ref(db,"conversations/"+cid+"/members"));
+ if(s.exists()&&s.val()[me]===true)return;
+ await set(ref(db,"conversations/"+cid),{
+  members:{[me]:true,[other]:true},createdAt:Date.now()
+ });
 }
 
 async function resolveOther(){
-  const asUid=params.get("uid");
-  if(asUid)return asUid;
-  const id=params.get("conversationId");
-  if(!id)return null;
-  try{
-    const s=await get(ref(db,"userConversations/"+me+"/"+id));
-    if(s.exists()&&s.val().otherUid)return s.val().otherUid;
-  }catch(e){}
-  return id.split("_").find(x=>x&&x!==me)||null;
+ const uid=params.get("uid");
+ if(uid)return uid;
+ const id=params.get("conversationId");
+ if(!id)return null;
+ try{
+  const s=await get(ref(db,"userConversations/"+me+"/"+id));
+  if(s.exists()&&s.val().otherUid)return s.val().otherUid;
+ }catch(e){}
+ return id.split("_").find(x=>x&&x!==me)||null;
+}
+
+async function updateMyIndex(payload){
+ await update(ref(db,"userConversations/"+me+"/"+cid),{
+  type:"person",otherUid:other,...payload,active:true
+ });
+}
+
+async function updatePeerIndex(payload){
+ // Nécessite une règle Firebase autorisant l'expéditeur
+ // à mettre à jour l'index de conversation du destinataire.
+ try{
+  await update(ref(db,"userConversations/"+other+"/"+cid),{
+   type:"person",otherUid:me,...payload,active:true
+  });
+ }catch(e){console.warn("Index destinataire non actualisé:",e)}
+}
+
+function addMessage(id,m){
+ if(seen.has(id))return;
+ seen.add(id);
+ const loading=$("loading");if(loading)loading.remove();
+ const hello=$("hello");if(hello)hello.remove();
+ if(m.hiddenFor?.[me])return;
+
+ const stick=nearBottom()||m.from===me;
+ const ts=Number(m.createdAt)||Date.now();
+ const label=dayLabel(ts);
+
+ if(label!==lastDay){
+  lastDay=label;
+  const d=document.createElement("div");
+  d.className="day";d.textContent=label;box.appendChild(d);
+ }
+
+ const mine=m.from===me;
+ const el=document.createElement("div");
+ el.className="msg "+(mine?"mine":"theirs");
+ el.dataset.id=id;
+
+ if(m.deleted){
+  const deleted=document.createElement("div");
+  deleted.className="deleted";
+  deleted.textContent="🚫 Ce message a été supprimé";
+  el.appendChild(deleted);
+ }else{
+  if(m.replyTo){
+   const q=document.createElement("div");
+   q.className="reply-quote";
+   q.textContent="↩ "+(m.replyText||"Message");
+   el.appendChild(q);
+  }
+
+  if(m.type==="image"&&m.url){
+   const a=document.createElement("a");
+   a.href=m.url;a.target="_blank";a.rel="noopener";
+   const img=document.createElement("img");
+   img.className="media-preview";img.src=m.url;img.alt="Photo";
+   a.appendChild(img);el.appendChild(a);
+  }else if(m.type==="video"&&m.url){
+   const v=document.createElement("video");
+   v.className="video-player";v.controls=true;
+   v.playsInline=true;v.preload="metadata";v.src=m.url;
+   el.appendChild(v);
+  }else if(m.type==="audio"&&m.url){
+   const a=document.createElement("audio");
+   a.className="audio-player";a.controls=true;a.src=m.url;
+   el.appendChild(a);
+  }else if(m.type==="file"&&m.url){
+   const a=document.createElement("a");
+   a.href=m.url;a.target="_blank";a.rel="noopener";
+   a.download=m.fileName||"fichier";
+   a.className="file-message";
+   const icon=document.createElement("span");
+   icon.className="file-icon";icon.textContent="📄";
+   const label=document.createElement("span");
+   const name=document.createElement("b");
+   name.textContent=m.fileName||"Document";
+   const small=document.createElement("small");
+   small.textContent=m.fileSize||"Fichier";
+   label.append(name,small);a.append(icon,label);el.append(a);
+  }else{
+   const text=document.createElement("div");
+   text.textContent=m.text||"";el.appendChild(text);
+  }
+ }
+
+ const reactions=document.createElement("div");
+ reactions.className="reaction-bar";
+ Object.entries(m.reactions||{}).forEach(([uid,emoji])=>{
+  const b=document.createElement("button");
+  b.className="reaction";
+  b.textContent=emoji;
+  b.onclick=()=>reactMessage(id,emoji);
+  reactions.appendChild(b);
+ });
+ if(reactions.children.length)el.appendChild(reactions);
+
+ const meta=document.createElement("div");
+ meta.className="meta";
+ const time=document.createElement("span");
+ time.textContent=hhmm(ts);
+ meta.appendChild(time);
+
+ if(mine){
+  const status=document.createElement("span");
+  status.className="message-status";
+  const read=!!m.readBy?.[other];
+  const delivered=!!m.deliveredTo?.[other];
+  status.textContent=read||delivered?"✓✓":"✓";
+  if(read)status.classList.add("read");
+  meta.appendChild(status);
+ }
+ el.appendChild(meta);
+
+ el.addEventListener("contextmenu",e=>{
+  e.preventDefault();openMessageMenu(id,m,e.clientX,e.clientY);
+ });
+ let hold;
+ el.addEventListener("touchstart",e=>{
+  const touch=e.touches[0];
+  hold=setTimeout(()=>openMessageMenu(id,m,touch.clientX,touch.clientY),550);
+ },{passive:true});
+ el.addEventListener("touchend",()=>clearTimeout(hold));
+ el.addEventListener("touchmove",()=>clearTimeout(hold));
+
+ box.appendChild(el);
+ if(stick)scrollDown();
+ if(!mine)markRead(id);
+}
+
+async function markRead(messageId){
+ try{
+  await update(ref(db,"conversations/"+cid+"/messages/"+messageId+"/readBy"),{[me]:true});
+  await update(ref(db,"conversations/"+cid+"/messages/"+messageId+"/deliveredTo"),{[me]:true});
+  await update(ref(db,"userConversations/"+me+"/"+cid),{unreadCount:0});
+ }catch(e){console.warn("Lecture:",e)}
 }
 
 async function send(){
-  const text=input.value.trim();
-  if(!text||!canSend)return;
-  input.value="";autosize();refreshSend();$("emojis").classList.remove("show");
-  const now=Date.now();
-  try{
-    const r=push(ref(db,"conversations/"+cid+"/messages"));
-    await set(r,{from:me,text,createdAt:now});
-    const preview=text.length>80?text.slice(0,80)+"…":text;
-    await update(ref(db,"userConversations/"+me+"/"+cid),{
-      type:"person",otherUid:other,lastMessage:preview,lastMessageAt:now,unreadCount:0,active:true
-    });
-    // L'index de l'autre utilisateur sera créé à sa première ouverture
-    // pour respecter les règles qui limitent chaque compte à ses propres données.
-  }catch(e){
-    console.error("Envoi :",e);
-    input.value=text;autosize();refreshSend();
-    alert("Message non envoyé. Vérifiez votre connexion et les règles Firebase.");
-  }
+ const text=input.value.trim();
+ if(!text||!canSend)return;
+ const reply=replyTo;
+ input.value="";autosize();refreshSend();
+ cancelReply();
+
+ const now=Date.now();
+ try{
+  const r=push(ref(db,"conversations/"+cid+"/messages"));
+  await set(r,{
+   from:me,text,createdAt:now,type:"text",
+   status:"sent",
+   ...(reply?{replyTo:reply.id,replyText:reply.text}:{})
+  });
+  await updateMyIndex({lastMessage:text.slice(0,80),lastMessageAt:now,unreadCount:0});
+  await updatePeerIndex({lastMessage:text.slice(0,80),lastMessageAt:now,unreadCount:1});
+ }catch(e){
+  console.error(e);input.value=text;autosize();refreshSend();
+  alert("Message non envoyé : "+(e.message||"Vérifiez Firebase."));
+ }
 }
 
-// Envoi de photos et de notes vocales via Firebase Storage.
 async function uploadAndSend(file,type){
  if(!file||!canSend)return;
- const maxMo=type==="video"?50:20;
- if(file.size>maxMo*1024*1024){alert("Fichier trop volumineux (maximum "+maxMo+" Mo).");return;}
- const buttons=[$("photoBtn"),$("micBtn"),sendBtn];buttons.forEach(b=>b.disabled=true);
+ const max=type==="video"?50:type==="file"?50:20;
+ if(file.size>max*1024*1024){
+  alert("Fichier trop volumineux (maximum "+max+" Mo).");return;
+ }
+ const buttons=[$("photoBtn"),$("fileBtn"),$("micBtn"),sendBtn];
+ buttons.forEach(b=>b.disabled=true);
  try{
   const url=await uploadUserFile(file,"conversations/"+cid);
-  const now=Date.now(),r=push(ref(db,"conversations/"+cid+"/messages"));
-  const payload={from:me,type,url,createdAt:now,fileName:file.name||type};
+  const now=Date.now();
+  const r=push(ref(db,"conversations/"+cid+"/messages"));
+  const payload={
+   from:me,type,url,createdAt:now,
+   fileName:file.name||type,
+   fileSize:(file.size/1024/1024).toFixed(2)+" Mo"
+  };
   await set(r,payload);
-  const preview=type==="image"?"📷 Photo":type==="video"?"🎬 Vidéo":"🎙 Message vocal";
-  await update(ref(db,"userConversations/"+me+"/"+cid),{type:"person",otherUid:other,lastMessage:preview,lastMessageAt:now,unreadCount:0,active:true});
- }catch(e){console.error("Média:",e);alert("Envoi impossible : "+(e.message||"vérifiez Firebase Storage et ses règles."));}
- finally{buttons.forEach(b=>b.disabled=false);refreshSend();}
+  const preview=type==="image"?"📷 Photo":
+   type==="video"?"🎬 Vidéo":
+   type==="audio"?"🎙 Message vocal":"📎 "+file.name;
+  await updateMyIndex({lastMessage:preview,lastMessageAt:now,unreadCount:0});
+  await updatePeerIndex({lastMessage:preview,lastMessageAt:now,unreadCount:1});
+ }catch(e){
+  console.error(e);
+  alert("Envoi impossible : "+(e.message||"Vérifiez Firebase Storage et ses règles."));
+ }finally{
+  buttons.forEach(b=>b.disabled=false);refreshSend();
+ }
 }
-$("photoBtn").addEventListener("click",()=>$ ("photoInput").click());
-$("photoInput").addEventListener("change",async e=>{const f=e.target.files?.[0];if(f)await uploadAndSend(f,f.type.startsWith("video/")?"video":"image");e.target.value="";});
-let recorder=null,recordChunks=[],recordStream=null;
-$("micBtn").addEventListener("click",async()=>{
+
+$("photoBtn").onclick=()=>$("photoInput").click();
+$("fileBtn").onclick=()=>$("fileInput").click();
+
+$("photoInput").onchange=async e=>{
+ const f=e.target.files?.[0];
+ if(f)await uploadAndSend(f,f.type.startsWith("video/")?"video":"image");
+ e.target.value="";
+};
+$("fileInput").onchange=async e=>{
+ const f=e.target.files?.[0];
+ if(f)await uploadAndSend(f,"file");
+ e.target.value="";
+};
+
+function cancelReply(){
+ replyTo=null;
+ $("replyPreview").classList.remove("show");
+}
+$("cancelReply").onclick=cancelReply;
+
+function openMessageMenu(id,m,x,y){
+ selected={id,m};
+ closeMenus();
+ const menu=$("messageMenu");
+ menu.style.left=Math.min(x,innerWidth-245)+"px";
+ menu.style.top=Math.min(y,innerHeight-330)+"px";
+ $("deleteAllAction").style.display=m.from===me?"flex":"none";
+ menu.classList.add("show");
+}
+
+$("moreBtn").onclick=()=>{
+ $("moreMenu").classList.toggle("show");
+};
+
+$("replyAction").onclick=()=>{
+ if(!selected)return;
+ replyTo={
+  id:selected.id,
+  text:selected.m.text||selected.m.fileName||
+   (selected.m.type==="audio"?"Message vocal":"Média")
+ };
+ $("replyText").textContent="Répondre à : "+replyTo.text;
+ $("replyPreview").classList.add("show");
+ input.focus();closeMenus();
+};
+
+async function reactMessage(id,emoji){
+ try{
+  await update(ref(db,"conversations/"+cid+"/messages/"+id+"/reactions"),{
+   [me]:emoji
+  });
+ }catch(e){alert("Réaction impossible. Vérifiez les règles Firebase.")}
+}
+$("reactAction").onclick=()=>{
+ closeMenus();
+ const p=$("reactionPicker");
+ p.style.left="50%";p.style.bottom="100px";
+ p.style.transform="translateX(-50%)";
+ p.classList.add("show");
+};
+$("reactionPicker").querySelectorAll("button").forEach(b=>{
+ b.onclick=()=>{
+  if(selected)reactMessage(selected.id,b.textContent);
+  pClose();
+ };
+});
+function pClose(){$("reactionPicker").classList.remove("show")}
+
+$("copyAction").onclick=async()=>{
+ if(selected){
+  await navigator.clipboard?.writeText(selected.m.text||selected.m.url||"");
+  closeMenus();alert("Message copié.");
+ }
+};
+
+$("deleteMeAction").onclick=async()=>{
+ if(!selected)return;
+ if(!confirm("Supprimer ce message uniquement pour vous ?"))return;
+ try{
+  await update(ref(db,"conversations/"+cid+"/messages/"+selected.id+"/hiddenFor"),{[me]:true});
+  closeMenus();
+  location.reload();
+ }catch(e){alert("Suppression impossible : "+e.message)}
+};
+
+$("deleteAllAction").onclick=async()=>{
+ if(!selected||selected.m.from!==me)return;
+ if(!confirm("Retirer ce message pour tout le monde ?"))return;
+ try{
+  await update(ref(db,"conversations/"+cid+"/messages/"+selected.id),{
+   deleted:true,text:"",url:null,deletedAt:Date.now()
+  });
+  closeMenus();
+ }catch(e){alert("Retrait impossible : "+e.message)}
+};
+
+$("forwardAction").onclick=()=>{
+ if(!selected)return;
+ const text=selected.m.text||selected.m.url||"";
+ if(text){
+  input.value+=text;autosize();refreshSend();input.focus();
+ }
+ closeMenus();
+};
+
+$("profileAction").onclick=()=>{
+ location.href="profil.html?uid="+encodeURIComponent(other);
+};
+$("searchAction").onclick=()=>{
+ const q=prompt("Rechercher dans la conversation :");
+ if(!q)return;
+ const found=[...box.querySelectorAll(".msg")].find(x=>x.textContent.toLowerCase().includes(q.toLowerCase()));
+ if(found){found.scrollIntoView({behavior:"smooth",block:"center"});found.style.outline="2px solid var(--primary)";setTimeout(()=>found.style.outline="",1800)}
+ else alert("Aucun message trouvé parmi les messages chargés.");
+ closeMenus();
+};
+$("filesAction").onclick=()=>{
+ const media=[...box.querySelectorAll(".msg")].filter(x=>x.querySelector("img,video,audio,.file-message"));
+ if(!media.length){alert("Aucun fichier chargé.");return}
+ media[0].scrollIntoView({behavior:"smooth",block:"center"});
+ closeMenus();
+};
+$("clearAction").onclick=async()=>{
+ if(!confirm("Effacer votre historique de cette conversation ?"))return;
+ try{
+  const s=await get(ref(db,"conversations/"+cid+"/messages"));
+  if(s.exists()){
+   const changes={};
+   Object.keys(s.val()).forEach(id=>changes[id+"/hiddenFor/"+me]=true);
+   await update(ref(db,"conversations/"+cid+"/messages"),changes);
+  }
+  location.reload();
+ }catch(e){alert("Impossible : "+e.message)}
+};
+
+$("blockAction").onclick=async()=>{
+ const r=ref(db,"users/"+me+"/blockedUsers/"+other);
+ try{
+  const s=await get(r);
+  if(s.exists()){
+   if(!confirm("Débloquer ce contact ?"))return;
+   await set(r,null);canSend=true;
+   $("peerSub").textContent="Discussion privée";
+   $("blockAction").textContent="🚫 Bloquer";
+  }else{
+   if(!confirm("Bloquer ce contact ?"))return;
+   await set(r,{blockedAt:Date.now()});
+   canSend=false;input.disabled=true;
+   input.placeholder="Contact bloqué";
+   $("peerSub").textContent="Contact bloqué";
+   $("blockAction").textContent="🔓 Débloquer";
+  }
+  refreshSend();closeMenus();
+ }catch(e){alert("Opération impossible : "+e.message)}
+};
+$("reportAction").onclick=async()=>{
+ const reason=prompt("Pourquoi signaler ce contact ?");
+ if(!reason)return;
+ try{
+  await push(ref(db,"reports"),{
+   from:me,to:other,conversationId:cid,reason,
+   createdAt:Date.now(),status:"pending"
+  });
+  alert("Signalement envoyé.");
+ }catch(e){alert("Signalement impossible : "+e.message)}
+};
+
+async function startCall(type){
+ try{
+  const call=push(ref(db,"userCalls/"+me));
+  const now=Date.now();
+  await set(call,{otherUid:other,type,status:"outgoing",createdAt:now});
+  await set(ref(db,"callInvitations/"+other+"/"+call.key),{
+   callId:call.key,from:me,type,status:"ringing",createdAt:now
+  });
+  alert("Invitation d'appel envoyée. Le module WebRTC doit être activé pour établir l'appel en direct.");
+ }catch(e){alert("Impossible d'envoyer l'invitation : "+e.message)}
+}
+$("voiceCall").onclick=()=>startCall("audio");
+$("videoCall").onclick=()=>startCall("video");
+
+$("micBtn").onclick=async()=>{
  const b=$("micBtn");
- if(recorder&&recorder.state==="recording"){recorder.stop();b.textContent="🎙";b.title="Enregistrer un vocal";return;}
- if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){alert("L'enregistrement vocal n'est pas pris en charge par ce navigateur. Ouvre GENESIX en HTTPS.");return;}
+ if(recorder&&recorder.state==="recording"){
+  recorder.stop();b.textContent="🎙";
+  $("recordingInfo").classList.remove("show");
+  return;
+ }
+ if(pendingVoice){
+  pendingVoice=null;b.textContent="🎙";return;
+ }
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
+  alert("Enregistrement non pris en charge. Ouvrez GENESIX en HTTPS.");return;
+ }
  try{
   recordStream=await navigator.mediaDevices.getUserMedia({audio:true});
-  recordChunks=[];recorder=new MediaRecorder(recordStream);
+  recordChunks=[];
+  recorder=new MediaRecorder(recordStream);
   recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};
-  recorder.onstop=async()=>{const blob=new Blob(recordChunks,{type:recorder.mimeType||"audio/webm"});recordStream?.getTracks().forEach(t=>t.stop());recordStream=null;if(blob.size)await uploadAndSend(new File([blob],"message-vocal.webm",{type:blob.type}),"audio");};
-  recorder.start();b.textContent="■";b.title="Arrêter et envoyer";
- }catch(e){console.error(e);alert("Micro inaccessible. Autorise le microphone dans Android et le navigateur.");}
-});
-async function startCall(type){
- if(!me||!other)return;
- try{
-  const callId=push(ref(db,"userCalls/"+me));
-  const now=Date.now();
-  await set(callId,{otherUid:other,type,status:"outgoing",createdAt:now});
-  // Invitation de signalisation : un service WebRTC/écran d'appel est nécessaire pour établir l'audio/vidéo en direct.
-  await set(ref(db,"callInvitations/"+other+"/"+callId.key),{callId:callId.key,from:me,type,status:"ringing",createdAt:now});
-  alert(type==="video"?"Invitation d'appel vidéo envoyée. L'appel en direct nécessite le module WebRTC côté destinataire.":"Invitation d'appel vocal envoyée. L'appel en direct nécessite le module WebRTC côté destinataire.");
- }catch(e){console.error(e);alert("Impossible d'envoyer l'invitation : vérifie les règles Firebase.");}
-}
-$("voiceCall").addEventListener("click",()=>startCall("audio"));
-$("videoCall").addEventListener("click",()=>startCall("video"));
+  recorder.onstop=()=>{
+   recordStream?.getTracks().forEach(t=>t.stop());recordStream=null;
+   const blob=new Blob(recordChunks,{type:recorder.mimeType||"audio/webm"});
+   if(blob.size)pendingVoice=new File([blob],"message-vocal.webm",{type:blob.type});
+   if(pendingVoice){
+    $("recordingInfo").textContent="Vocal prêt. Appuie sur 🎙 pour envoyer ou annuler.";
+    $("recordingInfo").classList.add("show");
+    b.textContent="↻";
+    b.title="Envoyer le vocal";
+   }
+  };
+  recorder.start();
+  b.textContent="■";
+  b.title="Arrêter l'enregistrement";
+  $("recordingInfo").textContent="● Enregistrement vocal... Appuie sur ■ pour terminer, puis 🎙 pour envoyer.";
+  $("recordingInfo").classList.add("show");
+ }catch(e){alert("Micro inaccessible : "+e.message)}
+};
 
-sendBtn.addEventListener("click",send);
+// Quand un vocal est prêt : appui long pour annuler, appui normal pour envoyer.
+$("micBtn").addEventListener("contextmenu",e=>{
+ e.preventDefault();
+ if(pendingVoice){
+  pendingVoice=null;
+  $("recordingInfo").classList.remove("show");
+  $("micBtn").textContent="🎙";
+  $("micBtn").title="Enregistrer un vocal";
+ }
+});
+
+// Deuxième clic sur le bouton après l'arrêt : envoyer.
+$("micBtn").addEventListener("click",async()=>{
+ if(pendingVoice){
+  const file=pendingVoice;pendingVoice=null;
+  $("recordingInfo").classList.remove("show");
+  $("micBtn").textContent="🎙";
+  await uploadAndSend(file,"audio");
+ }
+});
+
+sendBtn.onclick=send;
 input.addEventListener("input",()=>{autosize();refreshSend()});
 input.addEventListener("keydown",e=>{
-  if(e.key==="Enter"&&!e.shiftKey&&!/Mobi|Android/i.test(navigator.userAgent)){e.preventDefault();send()}
+ if(e.key==="Enter"&&!e.shiftKey&&!/Mobi|Android/i.test(navigator.userAgent)){
+  e.preventDefault();send();
+ }
+});
+
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".popup")&&!e.target.closest("#moreBtn"))closeMenus();
 });
 
 onAuthStateChanged(auth,async user=>{
-  if(stop){stop();stop=null}
-  if(!user){location.replace("login.html");return}
-  me=user.uid;
-  other=await resolveOther();
-  if(!other||other===me){location.replace("nouvelle-discussion.html");return}
-  cid=conversationIdFor(me,other);
+ if(stop){stop();stop=null}
+ if(!user){location.replace("login.html");return}
+ me=user.uid;
+ other=await resolveOther();
+ if(!other||other===me){
+  location.replace("nouvelle-discussion.html");return;
+ }
+ cid=conversationIdFor(me,other);
 
-  const {name}=await loadPeer();
-  const blockMsg=await checkBlocks(name);
-  if(blockMsg){
-    input.disabled=true;input.placeholder="Envoi impossible";refreshSend();
-  }
-
-  try{await ensureConversation()}
-  catch(e){
-    console.error(e);
-    box.innerHTML='<div class="notice">Impossible d\'ouvrir cette conversation. Vérifiez les règles Firebase (voir LISEZ-MOI-FIREBASE.md).</div>';
-    return;
-  }
-
-  showHello(name);
-  if(blockMsg){const n=document.createElement("div");n.className="notice";n.textContent=blockMsg;box.appendChild(n)}
-
-  const q=query(ref(db,"conversations/"+cid+"/messages"),orderByKey(),limitToLast(300));
-  stop=onChildAdded(q,snap=>addMessage(snap.key,snap.val()||{}),err=>{
-    console.error(err);
-    box.innerHTML='<div class="notice">Impossible de charger les messages.</div>';
-  });
-  markRead();
-  refreshSend();
+ const {name}=await loadPeer();
+ const blockMsg=await checkBlocks(name);
+ if(blockMsg){
+  input.disabled=true;input.placeholder="Envoi impossible";
+ }
+ try{await ensureConversation()}
+ catch(e){
+  console.error(e);
+  box.innerHTML='<div class="notice">Impossible d’ouvrir cette conversation. Vérifiez les règles Firebase.</div>';
+  return;
+ }
+ showHello(name);
+ if(blockMsg){
+  const n=document.createElement("div");
+  n.className="notice";n.textContent=blockMsg;box.appendChild(n);
+ }
+ const q=query(
+  ref(db,"conversations/"+cid+"/messages"),
+  orderByKey(),limitToLast(300)
+ );
+ stop=onChildAdded(q,snap=>addMessage(snap.key,snap.val()||{}),err=>{
+  console.error(err);
+  box.innerHTML='<div class="notice">Impossible de charger les messages.</div>';
+ });
+ refreshSend();
 });
 </script>
+
 <script src="./assets/js/icons.js" defer></script>
 </body>
 </html>
