@@ -358,6 +358,26 @@ export async function registerWithEmail(profile, password) {
 const CLOUDINARY_CLOUD_NAME = "fxollvzv";
 const CLOUDINARY_UPLOAD_PRESET = "genesix";
 
+/* Réduit les grosses photos (max 1600 px, JPEG) avant l'envoi : plus rapide et plus fiable sur 4G. */
+async function compressImage(file, maxSide = 1600, quality = 0.82) {
+  try {
+    if (!file || !/^image\/(jpe?g|png|webp)$/i.test(file.type) || file.size < 400 * 1024) return file;
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+    const w = Math.max(1, Math.round(bmp.width * scale));
+    const h = Math.max(1, Math.round(bmp.height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = w; canvas.height = h;
+    canvas.getContext("2d").drawImage(bmp, 0, 0, w, h);
+    const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", quality));
+    if (!blob || blob.size >= file.size) return file;
+    const base = String(file.name || "photo").replace(/\.[^.]+$/, "");
+    return new File([blob], base + ".jpg", { type: "image/jpeg" });
+  } catch (e) {
+    return file;
+  }
+}
+
 export async function uploadUserFile(file, folder = "media") {
   const user = auth.currentUser;
   if (!user) throw new Error("Connexion requise.");
@@ -365,16 +385,22 @@ export async function uploadUserFile(file, folder = "media") {
     throw new Error("Cloudinary n'est pas encore configuré dans firebase.js.");
   }
 
+  file = await compressImage(file);
   const safeName = String(file.name || "fichier").replace(/[^\w.\-]+/g, "_");
   const form = new FormData();
   form.append("file", file, safeName);
   form.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
   form.append("folder", `genesix/${user.uid}/${folder}`);
 
-  const res = await fetch(
-    `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`,
-    { method: "POST", body: form }
-  );
+  let res;
+  try {
+    res = await fetch(
+      `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`,
+      { method: "POST", body: form }
+    );
+  } catch (e) {
+    throw new Error("Impossible de joindre Cloudinary (connexion coupée, fichier trop lourd ou api.cloudinary.com bloqué par le réseau / bloqueur de pub). Réessaie avec le Wi-Fi.");
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.secure_url) {
     throw new Error((data.error && data.error.message) || "Envoi échoué (" + res.status + ").");
