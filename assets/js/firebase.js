@@ -355,13 +355,13 @@ export async function registerWithEmail(profile, password) {
    Images, vidéos, messages vocaux et documents.
    ⚠ Remplacez les deux valeurs ci-dessous (preset en mode « Unsigned »).
    ------------------------------------------------------------------------- */
-const CLOUDINARY_CLOUD_NAME = "TON_CLOUD_NAME";
-const CLOUDINARY_UPLOAD_PRESET = "TON_PRESET_UNSIGNED";
+const CLOUDINARY_CLOUD_NAME = "fxollvzv";
+const CLOUDINARY_UPLOAD_PRESET = "genesix";
 
 export async function uploadUserFile(file, folder = "media") {
   const user = auth.currentUser;
   if (!user) throw new Error("Connexion requise.");
-  if (CLOUDINARY_CLOUD_NAME === "TON_CLOUD_NAME") {
+  if (CLOUDINARY_CLOUD_NAME === "TON_CLOUD_NAME" || !CLOUDINARY_UPLOAD_PRESET) {
     throw new Error("Cloudinary n'est pas encore configuré dans firebase.js.");
   }
 
