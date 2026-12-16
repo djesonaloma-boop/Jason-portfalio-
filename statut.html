@@ -19,28 +19,7 @@ h1{font-size:21px;letter-spacing:1px}h1 span{color:var(--primary)}
 small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:4px}
 button{cursor:pointer;font-family:inherit}
 .icon-btn{width:42px;height:42px;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:13px;font-size:20px}
-.heading{padding:25px 18px 15px}.heading h2{font-size:26px}.heading p{color:var(--muted);font-size:12px;margin-top:7px}
-.section{padding:12px 18px}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.section-title h3{font-size:15px}.section-title span{font-size:11px;color:var(--muted)}
-.my-status{display:flex;align-items:center;gap:13px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:17px}
-.avatar{width:55px;height:55px;border-radius:50%;object-fit:cover;background:var(--surface2);border:2px solid var(--primary)}
-.add{position:relative}.plus{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--primary);color:#00121d;border:2px solid var(--surface);font-size:17px}
-.info{flex:1;min-width:0}.info strong{font-size:14px}.info p{font-size:12px;color:var(--muted);margin-top:5px}
 .primary{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(135deg,#0077ff,#00cfff);color:white;font-weight:bold}
-.status-list{display:grid;gap:12px}
-.status-card{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:15px}
-.status-user{display:flex;align-items:center;gap:10px;margin-bottom:13px}
-.status-user .avatar{width:43px;height:43px}
-.status-user .info strong{font-size:13px}
-.status-user .info p{font-size:10px}
-.status-content{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
-.status-image{width:100%;max-height:350px;object-fit:cover;border-radius:13px;margin-top:12px;cursor:zoom-in}
-.status-actions{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
-.like{background:var(--surface2);color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:9px 13px}
-.like.liked{color:#ff5b82;border-color:#ff5b8244}
-.views{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:20px;padding:9px 13px}
-.status-actions small{font-size:11px;margin-left:auto}
 .empty{text-align:center;padding:45px 20px;color:var(--muted);font-size:13px;line-height:1.7}
 .empty b{display:block;font-size:35px;margin-bottom:10px}
 .modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:flex-end;justify-content:center}
@@ -52,31 +31,49 @@ textarea.field{resize:vertical;min-height:100px}
 .panel label{font-size:12px;color:var(--muted)}
 .panel .primary{width:100%;padding:15px;margin-top:8px}
 .close{width:100%;padding:13px;margin-top:10px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:12px}
-/* Choix photo */
 .choose{border:2px dashed var(--border);border-radius:14px;padding:20px;text-align:center;margin:8px 0 13px;cursor:pointer}
 .choose img,.choose video{width:100%;max-height:250px;object-fit:cover;border-radius:12px;display:none}
-.status-video{width:100%;max-height:420px;border-radius:13px;margin-top:12px;background:#000}
 .choose span{font-size:14px}
-/* Liste vues */
 .viewer-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
 .viewer-row img{width:40px;height:40px;border-radius:50%;object-fit:cover}
 .viewer-row b{font-size:13px;display:block}.viewer-row small{color:var(--muted);font-size:11px}
 .viewer-row .tag{margin-left:auto;font-size:11px;background:var(--surface2);padding:5px 10px;border-radius:20px}
 .viewer-row .tag.liked{color:#ff5b82}
+/* ===== APPARENCE 2EME CODE : LIGNES + ANNEAU ===== */
+.row{display:flex;align-items:center;gap:15px;padding:11px 18px;cursor:pointer}
+.row .txt{flex:1;min-width:0}.row strong{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row p{font-size:13px;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ring{position:relative;width:60px;height:60px;border-radius:50%;flex:none;padding:3px}
+.ring .in{position:relative;width:100%;height:100%;border-radius:50%;border:2px solid var(--bg);overflow:hidden;background:#12415f;display:grid;place-items:center;color:#fff;font-size:8px;text-align:center}
+.ring .in img{width:100%;height:100%;object-fit:cover}.ring .in span{padding:5px;overflow:hidden;max-height:100%;line-height:1.2}
+.ring .add-badge{position:absolute;right:0;bottom:0;width:22px;height:22px;border-radius:50%;background:var(--primary);color:#00121d;border:2px solid var(--bg);display:grid;place-items:center;font-weight:bold;font-size:15px}
+.sub-title{padding:14px 18px 4px;font-size:13px;color:var(--muted)}
+.title{padding:18px 18px 6px;font-size:21px;display:flex;justify-content:space-between;align-items:center}.title span{font-size:11px;color:var(--muted);font-weight:normal}
+.more{display:flex;gap:35px;width:100%;padding:13px 40px;background:none;border:0;color:var(--muted);font-size:15px;text-align:left}
+.fabs{position:fixed;right:max(16px,calc(50% - 309px));bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;display:flex;flex-direction:column;align-items:center;gap:13px}
+.fabs button{border:0;border-radius:16px;background:var(--surface2);color:var(--text);width:46px;height:46px;font-size:20px;box-shadow:0 5px 16px #0007}
+.fabs button.main{width:58px;height:58px;background:linear-gradient(135deg,#0077ff,#00cfff);color:#fff;font-size:24px}
+/* ===== LECTURE PLEIN ECRAN ===== */
+.viewer{display:none;position:fixed;inset:0;z-index:15;background:#000;color:#fff;flex-direction:column}.viewer.show{display:flex}
+.bars{display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 10px 8px}.bars i{flex:1;height:3px;border-radius:3px;background:#ffffff44;overflow:hidden}.bars b{display:block;height:100%;width:0;background:#fff}
+.v-head{display:flex;align-items:center;gap:10px;padding:4px 12px}.v-head img{width:40px;height:40px;border-radius:50%;object-fit:cover}.v-head div{flex:1}.v-head small{color:#bbb;letter-spacing:0;font-size:11px}
+.v-head button{background:none;border:0;color:#fff;font-size:24px;padding:6px}
+.v-body{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}.v-body img,.v-body video{max-width:100%;max-height:100%}
+.v-body .only-text{padding:30px;font-size:24px;text-align:center;overflow-wrap:anywhere}
+.v-body .tap{position:absolute;top:0;bottom:70px;width:30%;background:none;border:0}.v-body .prev{left:0}.v-body .next{right:0}
+.v-caption{text-align:center;padding:10px 18px;font-size:15px;overflow-wrap:anywhere}
+.v-action{align-self:center;margin:6px 0 calc(18px + env(safe-area-inset-bottom));padding:11px 24px;border-radius:24px;border:0;background:#1e242e;color:#fff;font-size:15px}.v-action.liked{color:#ff5b82}
+#viewsModal{z-index:20}
+/* ===== CHAINES : PETITS CARRES (ton système qui fonctionne) ===== */
+.channels-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 18px}
+.channel-square{aspect-ratio:1;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;color:var(--text);cursor:pointer}
+.channel-square img{width:48%;aspect-ratio:1;border-radius:12px;object-fit:cover;background:var(--surface2)}
+.channel-square b{font-size:11px;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-channel{width:calc(100% - 36px);margin:14px 18px;padding:15px}
 .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:650px;min-height:76px;background:var(--surface);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;z-index:10;padding:10px 3px calc(10px + env(safe-area-inset-bottom))}
 .nav-item{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
 .nav-item b{font-size:21px}.nav-item.active{color:var(--primary)}
-/* Plein écran photo statut */
-.full{position:fixed;inset:0;background:#000;z-index:50;display:none;align-items:center;justify-content:center}
-.full.show{display:flex}.full img{max-width:100%;max-height:100%;object-fit:contain}
-.full button{position:absolute;top:15px;right:15px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:20px}
 input[type=file]{display:none}
-/* CHAINES : petits carrés */
-.channels-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.channel-square{aspect-ratio:1;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;color:var(--text)}
-.channel-square img{width:48%;aspect-ratio:1;border-radius:12px;object-fit:cover;background:var(--surface2)}
-.channel-square b{font-size:11px;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.btn-channel{width:100%;margin-top:14px;padding:15px}
 </style>
 </head>
 <body>
@@ -86,50 +83,41 @@ input[type=file]{display:none}
  <button class="icon-btn" onclick="location.href='parametres.html'">⚙</button>
 </header>
 
-<section class="heading"><h2>Statuts</h2><p>Découvrez les moments partagés par vos contacts. Disparaît après 24h.</p></section>
+<h2 class="title">Statut</h2>
+<div id="myRow"></div>
+<div id="statusList"><div class="empty">Chargement des statuts...</div></div>
 
-<section class="section">
- <div class="section-title"><h3>Mon statut</h3><span>Visible pendant 24 heures</span></div>
- <div class="my-status">
-  <div class="add">
-   <img id="myPhoto" class="avatar" src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff">
-   <button class="plus" onclick="openModal()">+</button>
-  </div>
-  <div class="info"><strong>Ajouter un statut</strong><p>Partagez une photo ou une pensée.</p></div>
-  <button class="primary" onclick="openModal()">Créer</button>
- </div>
-</section>
-
-<section class="section">
- <div class="section-title"><h3>Statuts récents</h3><span id="statusCount">0 statut</span></div>
- <div class="status-list" id="statusList"><div class="empty">Chargement des statuts...</div></div>
-</section>
-
-<section class="section">
- <div class="section-title"><h3>📢 Chaînes</h3><span id="channelCount">0 chaîne</span></div>
- <div class="channels-grid" id="channelsGrid"></div>
- <button class="primary btn-channel" onclick="openChannelModal()">＋ Créer une chaîne</button>
-</section>
+<h2 class="title">Chaînes <span id="channelCount">0 chaîne</span></h2>
+<div class="channels-grid" id="channelsGrid"></div>
+<button class="primary btn-channel" onclick="openChannelModal()">＋ Créer une chaîne</button>
 </div>
 
-<!-- MODAL CREER -->
+<div class="fabs">
+ <button title="Statut écrit" onclick="openModal();document.getElementById('statusText').focus()">✏️</button>
+ <button class="main" title="Photo ou vidéo" onclick="openModal();document.getElementById('filePhoto').click()">📷</button>
+</div>
+
+<div class="viewer" id="viewer">
+ <div class="bars" id="vBars"></div>
+ <div class="v-head"><button id="vClose">‹</button><img id="vPhoto" alt=""><div><b id="vName"></b><small id="vTime"></small></div></div>
+ <div class="v-body"><div id="vMedia" style="display:contents"></div><button class="tap prev" id="vPrev" aria-label="Précédent"></button><button class="tap next" id="vNext" aria-label="Suivant"></button></div>
+ <div class="v-caption" id="vCaption"></div>
+ <button class="v-action" id="vAction"></button>
+</div>
+
 <div class="modal" id="createModal">
  <div class="panel">
   <h3>＋ Publier un statut</h3>
   <label>Votre message</label>
   <textarea id="statusText" class="field" maxlength="500" placeholder="Quoi de neuf ?"></textarea>
   <label>Photo ou vidéo du statut (choisir dans la galerie)</label>
-  <div class="choose" id="chooseBox">
-    <img id="previewImg"><video id="previewVid" muted playsinline controls></video>
-    <span id="chooseTxt">📷 Choisir une photo ou une vidéo</span>
-  </div>
+  <div class="choose" id="chooseBox"><img id="previewImg"><video id="previewVid" muted playsinline controls></video><span id="chooseTxt">📷 Choisir une photo ou une vidéo</span></div>
   <input type="file" id="filePhoto" accept="image/*,video/*">
   <button class="primary" id="publishBtn" onclick="publishStatus()">Publier mon statut</button>
   <button class="close" onclick="closeModal()">Annuler</button>
  </div>
 </div>
 
-<!-- MODAL CREER CHAINE -->
 <div class="modal" id="channelModal">
  <div class="panel">
   <h3>📢 Créer une chaîne</h3>
@@ -143,17 +131,9 @@ input[type=file]{display:none}
  </div>
 </div>
 
-<!-- MODAL VUES / LIKES -->
 <div class="modal" id="viewsModal">
- <div class="panel">
-  <h3 id="viewsTitle">👁️ Vues</h3>
-  <div id="viewsList"></div>
-  <button class="close" onclick="closeViews()">Fermer</button>
- </div>
+ <div class="panel"><h3 id="viewsTitle">👁️ Vues</h3><div id="viewsList"></div><button class="close" onclick="closeViews()">Fermer</button></div>
 </div>
-
-<!-- PHOTO EN GRAND -->
-<div class="full" id="full"><img id="fullImg"><button onclick="document.getElementById('full').classList.remove('show')">✕</button></div>
 
 <nav class="bottom-nav">
  <a class="nav-item" href="discussions.html"><b>💬</b>Messages</a>
@@ -175,28 +155,26 @@ function closeChannelModal(){document.getElementById("channelModal").classList.r
 <script type="module">
 import {auth,db,ref,onValue,onAuthStateChanged,get,push,set,update,uploadUserFile} from "./assets/js/firebase.js";
 const list=document.getElementById("statusList");
-const count=document.getElementById("statusCount");
 let me=null, profile={}, selectedPhotoFile=null, previewObjectURL="", currentRows=[];
-
+const profiles={}; let showAll=false;
+const AVATAR=n=>"https://ui-avatars.com/api/?name="+encodeURIComponent(n||"G")+"&background=087bff&color=fff";
+const $=id=>document.getElementById(id);
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function ago(ts){ const d=Math.max(0,Date.now()-Number(ts||Date.now())); if(d<60000)return "À l'instant"; if(d<3600000)return Math.floor(d/60000)+" min"; if(d<86400000)return Math.floor(d/3600000)+" h"; return new Date(Number(ts)).toLocaleDateString("fr-FR"); }
-
 onAuthStateChanged(auth,async user=>{
  if(!user){location.replace("login.html");return}
  me=user;
- try{ const p=await get(ref(db,"users/"+user.uid)); if(p.exists()){ profile=p.val(); if(profile.photoURL||profile.photo) document.getElementById("myPhoto").src=profile.photoURL||profile.photo; } }catch(e){}
+ try{ const p=await get(ref(db,"users/"+user.uid)); if(p.exists()){ profile=p.val(); } }catch(e){}
  listenStatuses();
  listenChannels();
 });
-
-// ✅ CHOISIR PHOTO DANS GALERIE - PAS DE LIEN
 document.getElementById("chooseBox").onclick=()=>document.getElementById("filePhoto").click();
 document.getElementById("filePhoto").onchange=e=>{
   const f=e.target.files[0]; if(!f) return;
   const isVideo=f.type.startsWith("video/");
   if(!isVideo&&!f.type.startsWith("image/")){alert("Choisis une photo ou une vidéo.");e.target.value="";return;}
   if(!isVideo&&f.size>15*1024*1024){alert("Image trop volumineuse (15 Mo maximum).");e.target.value="";return;}
-  if(isVideo&&f.size>50*1024*1024){alert("Vidéo trop lourde (50 Mo maximum). Choisis une vidéo plus courte.");e.target.value="";return;}
+  if(isVideo&&f.size>50*1024*1024){alert("Vidéo trop lourde (50 Mo maximum).");e.target.value="";return;}
   selectedPhotoFile=f;
   if(previewObjectURL)URL.revokeObjectURL(previewObjectURL);
   previewObjectURL=URL.createObjectURL(f);
@@ -205,149 +183,111 @@ document.getElementById("filePhoto").onchange=e=>{
   else{vid.removeAttribute("src");vid.style.display="none";img.src=previewObjectURL;img.style.display="block";}
   document.getElementById("chooseTxt").textContent=(isVideo?"Vidéo choisie":"Photo choisie")+" ✅ - Cliquer pour changer";
 };
-
+/* ===== LOGIQUE QUI FONCTIONNE (1er code) + APPARENCE 2eme code ===== */
 function listenStatuses(){
+ let version=0;
  onValue(ref(db,"statuses"),async snap=>{
-  if(!snap.exists()){list.innerHTML='<div class="empty"><b>◉</b>Aucun statut pour le moment.</div>';count.textContent="0 statut";return}
-  const rows=[]; const data=snap.val();
-  for(const [uid,items] of Object.entries(data)){
-   if(!items||typeof items!=="object")continue;
-   for(const [id,s] of Object.entries(items)){
-    if(!s||Date.now()-Number(s.createdAt||0)>86400000)continue; // 24H
-    rows.push({uid,id,...s});
+  const mine=++version;
+  try{
+   const rows=[];
+   for(const [uid,items] of Object.entries(snap.val()||{})){
+    for(const [id,s] of Object.entries(items||{})){
+     const ts=Number(s&&s.createdAt)||0;
+     if(ts&&Date.now()-ts<86400000) rows.push({...s,uid,id,createdAt:ts});
+    }
    }
-  }
-  rows.sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));
-  currentRows=rows;
-  count.textContent=rows.length+(rows.length>1?" statuts":" statut");
-  if(!rows.length){list.innerHTML='<div class="empty"><b>◉</b>Aucun statut récent.</div>';return}
-  const profiles={};
-  await Promise.all([...new Set(rows.map(x=>x.uid))].map(async uid=>{ try{const p=await get(ref(db,"users/"+uid));profiles[uid]=p.exists()?p.val():{}}catch(e){profiles[uid]={}} }));
-  list.innerHTML="";
-  rows.forEach(s=>{
-   const p=profiles[s.uid]||{};
-   const name=s.displayName||p.displayName||[p.prenom,p.nom].filter(Boolean).join(" ")||p.nom||"Utilisateur GENESIX";
-   const photo=s.photoURL||p.photoURL||p.photo||"https://ui-avatars.com/api/?name=G&background=087bff&color=fff";
-   const likes=s.likes||{}; const views=s.views||{};
-   const liked=!!(likes[me.uid]);
-   const viewCount=Object.keys(views).length;
-   const card=document.createElement("article");
-   card.className="status-card";
-   card.innerHTML=`
-    <div class="status-user">
-     <img class="avatar" src="${esc(photo)}" alt="">
-     <div class="info"><strong>${esc(name)}</strong><p>${esc(ago(s.createdAt))} • Reste ${Math.max(0,24-Math.floor((Date.now()-s.createdAt)/3600000))}h</p></div>
-    </div>
-    ${s.text?`<div class="status-content">${esc(s.text)}</div>`:""}
-    ${s.imageURL?(s.mediaType==="video"?`<video class="status-video" src="${esc(s.imageURL)}" controls playsinline preload="metadata"></video>`:`<img class="status-image" src="${esc(s.imageURL)}" alt="Statut">`):""}
-    <div class="status-actions">
-     <button class="like ${liked?"liked":""}">${liked?"♥":"♡"} J'aime</button>
-     <button class="views">👁️ ${viewCount}</button>
-     <small>${Object.keys(likes).length} J'aime • ${viewCount} vues</small>
-    </div>`;
-   // 👁️ CLIQUER IMAGE = VOIR + COMPTER VUE
-   const imgEl=card.querySelector(".status-image");
-   const vidEl=card.querySelector(".status-video");
-   if(vidEl) vidEl.addEventListener("play",()=>addView(s.uid,s.id),{once:true});
-   if(imgEl) imgEl.onclick=()=>{ addView(s.uid,s.id); document.getElementById("fullImg").src=s.imageURL; document.getElementById("full").classList.add("show"); };
-   // 👁️ CLIQUER BOUTON VUES = VOIR QUI A VU + QUI A AIMÉ
-   card.querySelector(".views").onclick=()=>showViews(s);
-   card.querySelector(".like").addEventListener("click",()=>toggleLike(s.uid,s.id,liked));
-   list.appendChild(card);
-   // ✅ On compte la vue automatiquement quand le statut s'affiche, sauf si c'est mon propre statut
-   if(s.uid!==me.uid && !views[me.uid]) addView(s.uid,s.id);
-  });
+   for(const uid of [...new Set(rows.map(x=>x.uid))].filter(u=>!profiles[u])){
+     try{const p=await get(ref(db,"users/"+uid)); profiles[uid]=p.val()||{};}catch(e){profiles[uid]={};}
+   }
+   if(mine!==version)return;
+   currentRows=rows.sort((a,b)=>a.createdAt-b.createdAt);
+   renderList();
+  }catch(e){ list.innerHTML='<div class="empty">Erreur : '+esc(e.message)+'</div>'; }
  },e=>{ list.innerHTML='<div class="empty">Impossible de charger les statuts.</div>'; });
 }
-
-// ✅ ENREGISTRER VUE
-async function addView(uid,id){
-  try{
-    const name=profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||"Utilisateur";
-    const photo=profile.photoURL||profile.photo||"";
-    await update(ref(db,`statuses/${uid}/${id}/views/${me.uid}`),{name,photo,at:Date.now()});
-  }catch(e){}
+function nameOf(uid,s){const p=profiles[uid]||{};return (s&&s.displayName)||p.displayName||[p.prenom,p.nom].filter(Boolean).join(" ")||"Utilisateur GENESIX"}
+function photoOf(uid,s){const p=profiles[uid]||{};return (s&&s.photoURL)||p.photoURL||p.photo||AVATAR(nameOf(uid,s))}
+function when(ts){ const d=Date.now()-ts; if(d<60000)return "À l'instant"; if(d<3600000){const m=Math.floor(d/60000);return "il y a "+m+" minute"+(m>1?"s":"")} const t=new Date(ts),h=t.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}); return t.toDateString()===new Date().toDateString()?h:"Hier, "+h; }
+const seen=s=>s.uid===me.uid||!!s.views?.[me.uid];
+function ring(items){
+  const n=items.length, step=360/n, gap=n>1?Math.min(8,step/3):0;
+  const parts=items.map((s,i)=>{const c=seen(s)&&s.uid!==me.uid?"#66738a":"#00cfff";return `${c} ${i*step}deg ${(i+1)*step-gap}deg, transparent ${(i+1)*step-gap}deg ${(i+1)*step}deg`});
+  const last=items[n-1]; let inner;
+  if(last.imageURL){ const src=last.mediaType==="video"?last.imageURL.replace(/\.[a-z0-9]+$/i,".jpg"):last.imageURL; inner=`<img src="${esc(src)}" alt="">`; }
+  else inner=`<span>${esc(String(last.text||"").slice(0,70))}</span>`;
+  return `<div class="ring" style="background:conic-gradient(${parts.join(",")})"><div class="in">${inner}</div></div>`;
 }
-
-async function toggleLike(uid,id,liked){
- try{
-  const likeRef=ref(db,`statuses/${uid}/${id}/likes/${me.uid}`);
-  if(liked) await set(likeRef,null);
-  else await set(likeRef,{createdAt:Date.now(),name:profile.displayName||"",photo:profile.photoURL||profile.photo||""});
- }catch(e){alert("Impossible d'aimer : "+e.message)}
-}
-
-// ✅ MONTRER QUI A VU + QUI A AIMÉ
-function showViews(s){
-  const views=s.views||{}, likes=s.likes||{};
-  const modal=document.getElementById("viewsModal");
-  document.getElementById("viewsTitle").textContent=`👁️ ${Object.keys(views).length} vues • ❤️ ${Object.keys(likes).length} J'aime`;
-  let html="";
-  if(!Object.keys(views).length) html="<p style='color:var(--muted);padding:10px 0'>Personne n'a encore vu ce statut.</p>";
-  else {
-    html+="<p style='font-size:12px;color:var(--muted);margin-bottom:8px'>Personnes qui ont vu :</p>";
-    Object.entries(views).forEach(([uid,v])=>{
-      const liked=!!likes[uid];
-      html+=`<div class="viewer-row"><img src="${esc(v.photo||"https://ui-avatars.com/api/?name=G&background=087bff&color=fff")}"><div><b>${esc(v.name||"Utilisateur")}</b><small>${ago(v.at)}</small></div><span class="tag ${liked?"liked":""}">${liked?"❤️ A aimé":"👁️ A vu"}</span></div>`;
-    });
-  }
-  // Ceux qui ont aimé mais pas vu (rare)
-  Object.entries(likes).forEach(([uid,l])=>{
-    if(views[uid]) return;
-    html+=`<div class="viewer-row"><img src="${esc(l.photo||"https://ui-avatars.com/api/?name=G&background=087bff&color=fff")}"><div><b>${esc(l.name||"Utilisateur")}</b><small>A aimé</small></div><span class="tag liked">❤️ A aimé</span></div>`;
+function row(html,onclick){const d=document.createElement("div");d.className="row";d.innerHTML=html;d.onclick=onclick;return d}
+function renderList(){
+  const groups={}; currentRows.forEach(s=>(groups[s.uid]=groups[s.uid]||[]).push(s));
+  const own=groups[me.uid]; const myPhoto=profile.photoURL||profile.photo||AVATAR(profile.displayName);
+  $("myRow").replaceChildren(row((own?ring(own):`<div class="ring"><div class="in"><img src="${esc(myPhoto)}" alt=""></div><span class="add-badge">+</span></div>`)+`<div class="txt"><strong>Mon statut</strong><p>${own?esc(when(own[own.length-1].createdAt)):"Ajouter un statut"}</p></div>`,()=>own?openViewer(own):openModal()));
+  const others=Object.entries(groups).filter(([uid])=>uid!==me.uid).map(([,items])=>items).sort((a,b)=>b[b.length-1].createdAt-a[a.length-1].createdAt);
+  const recent=others.filter(g=>g.some(s=>!seen(s))), old=others.filter(g=>g.every(seen));
+  list.innerHTML="";
+  if(!others.length){list.innerHTML='<div class="empty">Aucun statut récent de vos contacts.</div>';return}
+  let left=showAll?Infinity:3, hidden=0;
+  [["Mises à jour récentes",recent],["Mises à jour vues",old]].forEach(([title,set])=>{
+    if(!set.length)return; const shown=set.slice(0,Math.max(0,left)); left-=shown.length; hidden+=set.length-shown.length; if(!shown.length)return;
+    const h=document.createElement("div");h.className="sub-title";h.textContent=title;list.appendChild(h);
+    shown.forEach(items=>{ const last=items[items.length-1]; list.appendChild(row(ring(items)+`<div class="txt"><strong>${esc(nameOf(last.uid,last))}</strong><p>${esc(when(last.createdAt))}</p></div>`,()=>openViewer(items))); });
   });
-  document.getElementById("viewsList").innerHTML=html;
-  modal.classList.add("show");
+  if(hidden){ const b=document.createElement("button");b.className="more";b.textContent="⌄  Voir "+hidden+" de plus"; b.onclick=()=>{showAll=true;renderList()};list.appendChild(b); }
 }
-
+let story=[], index=0, timer=null;
+function openViewer(items){ story=items.map(s=>({...s,likes:{...(s.likes||{})}})); index=Math.max(0,story.findIndex(s=>!seen(s))); $("viewer").classList.add("show"); showStory(); }
+function closeViewer(){clearTimeout(timer);$("vMedia").replaceChildren();$("viewer").classList.remove("show")}
+function step(d){ index+=d; if(index>=story.length)return closeViewer(); index=Math.max(0,index); showStory(); }
+function progress(i,seconds){ const bar=$("vBars").children[i]?.firstChild; if(!bar)return; bar.style.transition="none";bar.style.width="0";bar.offsetWidth; bar.style.transition="width "+seconds+"s linear";bar.style.width="100%"; }
+function likeButton(s){ const b=$("vAction"),liked=!!s.likes[me.uid]; b.className="v-action"+(liked?" liked":""); b.textContent=(liked?"♥":"♡")+" J'aime"; }
+function showStory(){
+  clearTimeout(timer); const s=story[index], i=index;
+  $("vBars").innerHTML=story.map((_,n)=>`<i><b style="width:${n<i?100:0}%"></b></i>`).join("");
+  $("vPhoto").src=photoOf(s.uid,s); $("vName").textContent=s.uid===me.uid?"Mon statut":nameOf(s.uid,s); $("vTime").textContent=when(s.createdAt); $("vCaption").textContent=s.imageURL?(s.text||""):"";
+  let el;
+  if(s.imageURL&&s.mediaType==="video"){ el=document.createElement("video");el.src=s.imageURL;el.playsInline=true;el.autoplay=true;el.controls=true; el.onloadedmetadata=()=>{if(isFinite(el.duration))progress(i,el.duration)}; el.onended=()=>step(1); }
+  else { if(s.imageURL){el=document.createElement("img");el.src=s.imageURL;el.alt="Statut"} else{el=document.createElement("div");el.className="only-text";el.textContent=s.text||""} progress(i,6);timer=setTimeout(()=>step(1),6000); }
+  $("vMedia").replaceChildren(el);
+  if(s.uid===me.uid){ $("vAction").className="v-action"; $("vAction").textContent="👁️ "+Object.keys(s.views||{}).length+" vues"; $("vAction").onclick=()=>{clearTimeout(timer);el.pause&&el.pause();showViews(currentRows.find(r=>r.id===s.id)||s)}; }
+  else { likeButton(s); $("vAction").onclick=()=>{ const liked=!!s.likes[me.uid]; toggleLike(s.uid,s.id,liked); if(liked)delete s.likes[me.uid];else s.likes[me.uid]=true; likeButton(s); }; addView(s.uid,s.id); }
+}
+$("vClose").onclick=closeViewer;$("vPrev").onclick=()=>step(-1);$("vNext").onclick=()=>step(1);
+async function addView(uid,id){ const row2=currentRows.find(r=>r.uid===uid&&r.id===id); if(uid===me.uid||row2?.views?.[me.uid])return; try{ const name=profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||"Utilisateur"; const photo=profile.photoURL||profile.photo||""; await update(ref(db,`statuses/${uid}/${id}/views/${me.uid}`),{name,photo,at:Date.now()}); }catch(e){} }
+async function toggleLike(uid,id,liked){ try{ const likeRef=ref(db,`statuses/${uid}/${id}/likes/${me.uid}`); if(liked) await set(likeRef,null); else await set(likeRef,{createdAt:Date.now(),name:profile.displayName||"",photo:profile.photoURL||profile.photo||""}); }catch(e){alert("Impossible d'aimer : "+e.message)} }
+function showViews(s){ const views=s.views||{}, likes=s.likes||{}; const modal=document.getElementById("viewsModal"); document.getElementById("viewsTitle").textContent=`👁️ ${Object.keys(views).length} vues • ❤️ ${Object.keys(likes).length} J'aime`; let html=""; if(!Object.keys(views).length) html="<p style='color:var(--muted);padding:10px 0'>Personne n'a encore vu ce statut.</p>"; else { html+="<p style='font-size:12px;color:var(--muted);margin-bottom:8px'>Personnes qui ont vu :</p>"; Object.entries(views).forEach(([uid,v])=>{ const liked=!!likes[uid]; html+=`<div class="viewer-row"><img src="${esc(v.photo||AVATAR(v.name))}"><div><b>${esc(v.name||"Utilisateur")}</b><small>${ago(v.at)}</small></div><span class="tag ${liked?"liked":""}">${liked?"❤️ A aimé":"👁️ A vu"}</span></div>`; }); } Object.entries(likes).forEach(([uid,l])=>{ if(views[uid]) return; html+=`<div class="viewer-row"><img src="${esc(l.photo||AVATAR(l.name))}"><div><b>${esc(l.name||"Utilisateur")}</b><small>A aimé</small></div><span class="tag liked">❤️ A aimé</span></div>`; }); document.getElementById("viewsList").innerHTML=html; modal.classList.add("show"); }
 window.publishStatus=async()=>{
- const text=document.getElementById("statusText").value.trim();
- const btn=document.getElementById("publishBtn");
+ const text=document.getElementById("statusText").value.trim(); const btn=document.getElementById("publishBtn");
  if(!text&&!selectedPhotoFile){alert("Écris un message ou choisis une photo ou une vidéo.");return}
  btn.disabled=true;btn.textContent="Publication...";
  try{
   let imageURL="", mediaType="";
-  if(selectedPhotoFile){
-    mediaType=selectedPhotoFile.type.startsWith("video/")?"video":"image";
-    btn.textContent=mediaType==="video"?"Téléversement de la vidéo... (patiente)":"Téléversement de la photo...";
-    imageURL=await uploadUserFile(selectedPhotoFile,"statuses");
-  }
+  if(selectedPhotoFile){ mediaType=selectedPhotoFile.type.startsWith("video/")?"video":"image"; btn.textContent=mediaType==="video"?"Téléversement de la vidéo... (patiente)":"Téléversement de la photo..."; imageURL=await uploadUserFile(selectedPhotoFile,"statuses"); }
   const newRef=push(ref(db,"statuses/"+me.uid));
   await set(newRef,{ text, imageURL, mediaType, createdAt:Date.now(), expiresAt:Date.now()+86400000, displayName:profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||profile.nom||me.displayName||"Utilisateur", photoURL:profile.photoURL||profile.photo||"", views:{}, likes:{} });
-  document.getElementById("statusText").value=""; selectedPhotoFile=null;
-  if(previewObjectURL)URL.revokeObjectURL(previewObjectURL);previewObjectURL="";
-  document.getElementById("filePhoto").value="";
-  document.getElementById("previewImg").removeAttribute("src");document.getElementById("previewImg").style.display="none";
-  document.getElementById("previewVid").removeAttribute("src");document.getElementById("previewVid").style.display="none";
-  document.getElementById("chooseTxt").textContent="📷 Choisir une photo ou une vidéo";
-  closeModal();
- }catch(e){console.error("Publication statut:",e);alert("Publication impossible : "+(e.code||e.message)+"\nVérifie les règles Realtime Database et Storage.");}
+  document.getElementById("statusText").value=""; selectedPhotoFile=null; if(previewObjectURL)URL.revokeObjectURL(previewObjectURL);previewObjectURL=""; document.getElementById("filePhoto").value=""; document.getElementById("previewImg").removeAttribute("src");document.getElementById("previewImg").style.display="none"; document.getElementById("previewVid").removeAttribute("src");document.getElementById("previewVid").style.display="none"; document.getElementById("chooseTxt").textContent="📷 Choisir une photo ou une vidéo"; closeModal();
+ }catch(e){alert("Publication impossible : "+(e.code||e.message));}
  finally{btn.disabled=false;btn.textContent="Publier mon statut"}
 };
-
-// ===== CHAINES =====
+/* ===== CHAINES - TON CODE QUI FONCTIONNE ===== */
 function listenChannels(){
  const grid=document.getElementById("channelsGrid");
  onValue(ref(db,"channels"),snap=>{
-  const rows=Object.values(snap.val()||{}).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));
+  const rows=Object.entries(snap.val()||{}).map(([id,c])=>({id,...c})).sort((a,b)=>Number(b.createdAt||0)-Number(a.createdAt||0));
   document.getElementById("channelCount").textContent=rows.length+(rows.length>1?" chaînes":" chaîne");
-  grid.innerHTML=rows.map(c=>`<div class="channel-square"><img src="${esc(c.photoURL||"https://ui-avatars.com/api/?name="+encodeURIComponent(c.name||"C")+"&background=087bff&color=fff")}" alt=""><b>${esc(c.name||"Chaîne")}</b></div>`).join("");
+  if(!rows.length){ grid.innerHTML='<div class="empty" style="grid-column:1/-1">Aucune chaîne pour le moment.</div>'; return; }
+  grid.innerHTML=rows.map(c=>`<div class="channel-square" onclick="location.href='chaine.html?id=${esc(c.id)}'"><img src="${esc(c.photoURL||AVATAR(c.name))}" alt=""><b>${esc(c.name||"Chaîne")}</b></div>`).join("");
  },e=>{ grid.innerHTML='<div class="empty" style="grid-column:1/-1">Impossible de charger les chaînes.</div>'; });
 }
-
 window.createChannel=async()=>{
- const name=document.getElementById("channelName").value.trim();
- const file=document.getElementById("channelPhoto").files[0];
- const btn=document.getElementById("createChannelBtn");
+ const name=document.getElementById("channelName").value.trim(); const file=document.getElementById("channelPhoto").files[0]; const btn=document.getElementById("createChannelBtn");
  if(!name){alert("Mets un nom pour ta chaîne.");return}
  btn.disabled=true;btn.textContent="Création...";
  try{
   const photoURL=file?await uploadUserFile(file,"channels"):"";
-  await set(push(ref(db,"channels")),{name,photoURL,ownerId:me.uid,createdAt:Date.now()});
-  document.getElementById("channelName").value="";
-  document.getElementById("channelPhoto").value="";
-  document.getElementById("channelPhotoTxt").textContent="📷 Choisir une photo";
-  closeChannelModal();
+  const newRef=push(ref(db,"channels"));
+  await set(newRef,{name,photoURL,ownerId:me.uid,createdAt:Date.now()});
+  document.getElementById("channelName").value=""; document.getElementById("channelPhoto").value=""; document.getElementById("channelPhotoTxt").textContent="📷 Choisir une photo"; closeChannelModal();
+  location.href='chaine.html?id='+newRef.key;
  }catch(e){alert("Création impossible : "+(e.code||e.message))}
  finally{btn.disabled=false;btn.textContent="Créer ma chaîne"}
 };
