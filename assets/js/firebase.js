@@ -379,9 +379,40 @@ async function compressImage(file, maxSide = 1600, quality = 0.82) {
   }
 }
 
+/* Images -> enregistrées directement dans la Realtime Database (data URL JPEG compressée).
+   Pas de Cloudinary ni de Storage pour les photos : tout reste dans la base. */
+async function imageToDataURL(file, maxSide = 1000, maxBytes = 350 * 1024) {
+  const readRaw = () => new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = () => rej(new Error("Lecture de l'image impossible."));
+    r.readAsDataURL(file);
+  });
+  try {
+    const bmp = await createImageBitmap(file);
+    let side = maxSide, quality = 0.75, out = "";
+    for (let i = 0; i < 6; i++) {
+      const scale = Math.min(1, side / Math.max(bmp.width, bmp.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(bmp.width * scale));
+      canvas.height = Math.max(1, Math.round(bmp.height * scale));
+      canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      out = canvas.toDataURL("image/jpeg", quality);
+      if (out.length * 0.75 <= maxBytes) return out;
+      side = Math.round(side * 0.8); quality = Math.max(0.5, quality - 0.05);
+    }
+    return out;
+  } catch (e) {
+    const raw = await readRaw();
+    if (raw.length * 0.75 > maxBytes * 2) throw new Error("Image trop lourde ou format non pris en charge. Choisis une photo JPG ou PNG.");
+    return raw;
+  }
+}
+
 export async function uploadUserFile(file, folder = "media") {
   const user = auth.currentUser;
   if (!user) throw new Error("Connexion requise.");
+  if (file && /^image\//i.test(file.type)) return await imageToDataURL(file);
   if (CLOUDINARY_CLOUD_NAME === "TON_CLOUD_NAME" || !CLOUDINARY_UPLOAD_PRESET) {
     throw new Error("Cloudinary n'est pas encore configuré dans firebase.js.");
   }
