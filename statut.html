@@ -233,9 +233,10 @@ document.getElementById("fileChannelPhoto").onchange=e=>{
 
 // ===== STATUTS - VERSION CORRIGEE (ne plante plus si users/ bloqué) =====
 function listenStatuses(){
+ const profiles={}; let version=0;
  onValue(ref(db,"statuses"),async snap=>{
+  const mine=++version;
   try{
-   list.innerHTML="";
    if(!snap.exists()){list.innerHTML='<div class="empty"><b>◉</b>Aucun statut pour le moment.</div>';count.textContent="0 statut";return}
    const rows=[]; const data=snap.val();
    for(const [uid,items] of Object.entries(data)){
@@ -251,10 +252,11 @@ function listenStatuses(){
    currentRows=rows;
    count.textContent=rows.length+(rows.length>1?" statuts":" statut");
    if(!rows.length){list.innerHTML='<div class="empty"><b>◉</b>Aucun statut récent.</div>';return}
-   const profiles={};
-   for(const uid of [...new Set(rows.map(x=>x.uid))]){
+   for(const uid of [...new Set(rows.map(x=>x.uid))].filter(u=>!profiles[u])){
      try{const p=await get(ref(db,"users/"+uid)); profiles[uid]=p.exists()?p.val():{};}catch(e){profiles[uid]={};}
    }
+   if(mine!==version)return;
+   list.innerHTML="";
    rows.forEach(s=>{
     try{
      const p=profiles[s.uid]||{};
@@ -292,6 +294,8 @@ function listenStatuses(){
 }
 
 async function addView(uid,id){
+  const row=currentRows.find(r=>r.uid===uid&&r.id===id);
+  if(uid===me.uid||row?.views?.[me.uid])return;
   try{
     const name=profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||"Utilisateur";
     const photo=profile.photoURL||profile.photo||"";
@@ -335,7 +339,8 @@ window.publishStatus=async()=>{
   if(selectedPhotoFile){
     mediaType=selectedPhotoFile.type.startsWith("video/")?"video":"image";
     btn.textContent=mediaType==="video"?"Téléversement de la vidéo... (patiente)":"Téléversement de la photo...";
-    imageURL=await uploadUserFile(selectedPhotoFile,"statuses");
+    const label=btn.textContent;
+    imageURL=await uploadUserFile(selectedPhotoFile,"statuses",p=>{btn.textContent=label+" "+p+" %"});
   }
   const newRef=push(ref(db,"statuses/"+me.uid));
   await set(newRef,{ text, imageURL, mediaType, createdAt:Date.now(), expiresAt:Date.now()+86400000, displayName:profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||profile.nom||me.displayName||"Utilisateur", photoURL:profile.photoURL||profile.photo||"", views:{}, likes:{} });
