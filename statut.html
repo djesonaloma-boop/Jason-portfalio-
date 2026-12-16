@@ -292,7 +292,7 @@ window.publishStatus=async()=>{
   document.getElementById("previewVid").removeAttribute("src");document.getElementById("previewVid").style.display="none";
   document.getElementById("chooseTxt").textContent="📷 Choisir une photo ou une vidéo";
   closeModal();
- }catch(e){console.error("Publication statut:",e);alert("Publication impossible : "+(e.code||e.message)+"\nVérifie les règles Realtime Database et Storage.");}
+ }catch(e){console.error("Publication statut:",e);alert("Publication impossible : "+(e.code||e.message)+"\nVérifie les règles Realtime Database (bloc genesix publié ?).");}
  finally{btn.disabled=false;btn.textContent="Publier mon statut"}
 };
 </script>
