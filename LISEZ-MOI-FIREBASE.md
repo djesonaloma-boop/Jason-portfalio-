@@ -28,3 +28,8 @@ La clé privée du compte de service (dans `backend/firebase.js` de Davbot) n'a 
 
 ## Icônes
 - `assets/js/icons.js` remplace les pictogrammes texte par de vraies icônes SVG ; les emojis du contenu sont conservés.
+
+## Correctifs : fichiers, statuts et appels
+- **Obligatoire** : publier le nouveau bloc `"genesix"` de `database.rules.genesix.json` dans Realtime Database → Règles (garder les règles Davbot hors de ce bloc).
+- Cloudinary : preset `genesix` en mode « Unsigned ». Pour ouvrir les PDF/ZIP : Settings → Security → « Allow delivery of PDF and ZIP files ».
+- Appels : sonnent quand GENESIX est ouvert. Application fermée : il faut un serveur de notifications push (non inclus). Sur réseau mobile, un serveur TURN peut être nécessaire (`assets/js/calls.js`, `ICE`).
