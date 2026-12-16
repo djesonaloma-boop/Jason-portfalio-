@@ -166,8 +166,8 @@ document.getElementById("filePhoto").onchange=e=>{
   const f=e.target.files[0]; if(!f) return;
   const isVideo=f.type.startsWith("video/");
   if(!isVideo&&!f.type.startsWith("image/")){alert("Choisis une photo ou une vidéo.");e.target.value="";return;}
-  if(!isVideo&&f.size>20*1024*1024){alert("Image trop volumineuse (20 Mo maximum).");e.target.value="";return;}
-  if(isVideo&&f.size>100*1024*1024){alert("Vidéo trop lourde (100 Mo maximum). Choisis une vidéo plus courte.");e.target.value="";return;}
+  if(!isVideo&&f.size>15*1024*1024){alert("Image trop volumineuse (15 Mo maximum).");e.target.value="";return;}
+  if(isVideo&&f.size>50*1024*1024){alert("Vidéo trop lourde (50 Mo maximum). Choisis une vidéo plus courte.");e.target.value="";return;}
   selectedPhotoFile=f;
   if(previewObjectURL)URL.revokeObjectURL(previewObjectURL);
   previewObjectURL=URL.createObjectURL(f);
@@ -281,8 +281,7 @@ window.publishStatus=async()=>{
   if(selectedPhotoFile){
     mediaType=selectedPhotoFile.type.startsWith("video/")?"video":"image";
     btn.textContent=mediaType==="video"?"Téléversement de la vidéo... (patiente)":"Téléversement de la photo...";
-    const label=btn.textContent;
-    imageURL=await uploadUserFile(selectedPhotoFile,"statuses",p=>{btn.textContent=label+" "+p+" %"});
+    imageURL=await uploadUserFile(selectedPhotoFile,"statuses");
   }
   const newRef=push(ref(db,"statuses/"+me.uid));
   await set(newRef,{ text, imageURL, mediaType, createdAt:Date.now(), expiresAt:Date.now()+86400000, displayName:profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||profile.nom||me.displayName||"Utilisateur", photoURL:profile.photoURL||profile.photo||"", views:{}, likes:{} });
@@ -293,7 +292,7 @@ window.publishStatus=async()=>{
   document.getElementById("previewVid").removeAttribute("src");document.getElementById("previewVid").style.display="none";
   document.getElementById("chooseTxt").textContent="📷 Choisir une photo ou une vidéo";
   closeModal();
- }catch(e){console.error("Publication statut:",e);alert("Publication impossible : "+(e.code||e.message)+"\nVérifie les règles Realtime Database et Storage.");}
+ }catch(e){console.error("Publication statut:",e);alert("Publication impossible : "+(e.code||e.message)+"\nVérifie les règles Realtime Database (bloc genesix publié ?).");}
  finally{btn.disabled=false;btn.textContent="Publier mon statut"}
 };
 </script>
