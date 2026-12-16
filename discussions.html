@@ -584,7 +584,6 @@ button {
 </div>
 
 <section class="status-section">
-  <div id="homeStatuses" style="display:flex;gap:12px;overflow-x:auto;padding:0 18px 12px"></div>
   <div class="section-title">
     <h3>Statuts</h3>
     <a href="statut.html">Voir tout →</a>
@@ -973,26 +972,5 @@ document.querySelectorAll(".filter").forEach(button => {
 </script>
 
 <script src="./assets/js/icons.js" defer></script>
-<script type="module">
-import {auth,db,ref,onValue,onAuthStateChanged} from "./assets/js/firebase.js";
-const bar=document.getElementById("homeStatuses");let stop=null;
-onAuthStateChanged(auth,user=>{
- if(stop){stop();stop=null}
- if(!user)return;
- stop=onValue(ref(db,"statuses"),snap=>{
-  bar.innerHTML="";
-  Object.entries(snap.val()||{}).forEach(([uid,items])=>{
-   const recent=Object.values(items||{}).filter(s=>s&&Date.now()-Number(s.createdAt||0)<86400000).sort((a,b)=>b.createdAt-a.createdAt);
-   if(!recent.length)return;
-   const s=recent[0],a=document.createElement("a");
-   a.href="statut.html";a.style.cssText="flex:none;width:64px;text-align:center;text-decoration:none;color:var(--text);font-size:11px";
-   const img=document.createElement("img");img.alt="";img.style.cssText="width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid #00cfff";
-   img.src=s.photoURL||"https://ui-avatars.com/api/?name="+encodeURIComponent(s.displayName||"G")+"&background=087bff&color=fff";
-   const n=document.createElement("div");n.textContent=uid===user.uid?"Moi":(s.displayName||"Membre");n.style.cssText="white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
-   a.append(img,n);bar.appendChild(a);
-  });
- },e=>console.warn("Statuts :",e));
-});
-</script>
 </body>
 </html>
