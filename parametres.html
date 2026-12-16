@@ -17,140 +17,431 @@
 --primary:#00cfff;
 --border:rgba(0,207,255,.15);
 }
+
 body.white{
---bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;
---text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef;
+--bg:#f3f6fb;
+--surface:#fff;
+--surface2:#edf1f7;
+--text:#142033;
+--muted:#77849a;
+--border:#e0e6ef;
 }
+
 body.black{
---bg:#000;--surface:#101010;--surface2:#1b1b1b;
---text:#fff;--muted:#999;--primary:#00cfff;--border:#292929;
+--bg:#000;
+--surface:#101010;
+--surface2:#1b1b1b;
+--text:#fff;
+--muted:#999;
+--border:#292929;
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+-webkit-tap-highlight-color:transparent
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+min-height:100vh;
+transition:background .2s,color .2s
+}
+
 button,input,textarea,select{font-family:inherit}
 button{cursor:pointer}
-.app{max-width:650px;margin:auto;padding-bottom:100px}
+
+.app{
+max-width:650px;
+margin:auto;
+padding-bottom:100px
+}
+
 header{
-position:sticky;top:0;z-index:10;background:var(--surface);
-padding:15px 18px;display:flex;align-items:center;
-justify-content:space-between;border-bottom:1px solid var(--border)
+position:sticky;
+top:0;
+z-index:10;
+background:var(--surface);
+padding:15px 18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--border)
 }
-.brand{display:flex;align-items:center;gap:11px}
+
+.brand{
+display:flex;
+align-items:center;
+gap:11px
+}
+
 .logo{
-width:43px;height:43px;border-radius:14px;
+width:43px;
+height:43px;
+border-radius:14px;
 background:linear-gradient(135deg,#006dff,#00d4ff);
-display:grid;place-items:center;color:white;font-size:24px;font-weight:bold
+display:grid;
+place-items:center;
+color:white;
+font-size:24px;
+font-weight:bold
 }
+
 h1{font-size:21px;letter-spacing:1px}
 h1 span{color:var(--primary)}
-small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:4px}
-.icon-btn{
-width:42px;height:42px;border:1px solid var(--border);
-background:var(--surface2);color:var(--text);border-radius:13px;font-size:21px
+
+small{
+display:block;
+color:var(--muted);
+font-size:9px;
+letter-spacing:1.5px;
+margin-top:4px
 }
+
+.icon-btn{
+width:42px;
+height:42px;
+border:1px solid var(--border);
+background:var(--surface2);
+color:var(--text);
+border-radius:13px;
+font-size:21px
+}
+
 .heading{padding:25px 18px 18px}
 .heading h2{font-size:27px}
-.heading p{font-size:12px;color:var(--muted);margin-top:7px}
-.account{
-margin:0 18px 22px;padding:17px;background:var(--surface);
-border:1px solid var(--border);border-radius:18px;
-display:flex;align-items:center;gap:13px
+.heading p{
+font-size:12px;
+color:var(--muted);
+margin-top:7px
 }
-.avatar{width:57px;height:57px;border-radius:50%;object-fit:cover;background:var(--surface2)}
+
+.account{
+margin:0 18px 22px;
+padding:17px;
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:18px;
+display:flex;
+align-items:center;
+gap:13px
+}
+
+.avatar{
+width:57px;
+height:57px;
+border-radius:50%;
+object-fit:cover;
+background:var(--surface2)
+}
+
 .account-info{flex:1;min-width:0}
 .account-info strong{font-size:14px}
-.account-info p{font-size:11px;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+
+.account-info p{
+font-size:11px;
+color:var(--muted);
+margin-top:6px;
+overflow-wrap:anywhere
+}
+
 .edit-profile{
-border:1px solid var(--border);background:var(--surface2);
-color:var(--primary);padding:10px;border-radius:10px;font-size:11px
+border:1px solid var(--border);
+background:var(--surface2);
+color:var(--primary);
+padding:10px;
+border-radius:10px;
+font-size:11px
 }
+
 .group{margin:0 18px 22px}
+
 .group h3{
-font-size:11px;color:var(--primary);margin:0 0 10px 5px;
-text-transform:uppercase;letter-spacing:1.3px
+font-size:11px;
+color:var(--primary);
+margin:0 0 10px 5px;
+text-transform:uppercase;
+letter-spacing:1.3px
 }
+
 .item{
-width:100%;padding:14px;background:var(--surface);
-border:1px solid var(--border);border-radius:14px;color:var(--text);
-display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:8px;
+width:100%;
+padding:14px;
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:14px;
+color:var(--text);
+display:flex;
+align-items:center;
+gap:12px;
+text-align:left;
+margin-bottom:8px
 }
+
 button.item{appearance:none}
 .item:active{transform:scale(.985)}
+
 .symbol{
-width:39px;height:39px;border-radius:12px;background:var(--surface2);
-display:grid;place-items:center;font-size:19px;flex-shrink:0
+width:39px;
+height:39px;
+border-radius:12px;
+background:var(--surface2);
+display:grid;
+place-items:center;
+font-size:19px;
+flex-shrink:0
 }
+
 .label{flex:1;min-width:0}
 .label strong{font-size:13px}
-.label p{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.5}
+
+.label p{
+font-size:10px;
+color:var(--muted);
+margin-top:5px;
+line-height:1.5;
+overflow-wrap:anywhere
+}
+
 .arrow{color:var(--muted);font-size:21px}
 .danger{color:#ff647c}
+
 .switch{
-width:43px;height:24px;border-radius:30px;background:#39465a;
-position:relative;flex-shrink:0;transition:.2s
+width:43px;
+height:24px;
+border-radius:30px;
+background:#39465a;
+position:relative;
+flex-shrink:0;
+transition:.2s
 }
+
 .switch:after{
-content:"";position:absolute;width:18px;height:18px;
-border-radius:50%;background:white;left:3px;top:3px;transition:.2s
+content:"";
+position:absolute;
+width:18px;
+height:18px;
+border-radius:50%;
+background:white;
+left:3px;
+top:3px;
+transition:.2s
 }
+
 .switch.on{background:var(--primary)}
 .switch.on:after{left:22px}
-.footer{text-align:center;color:var(--muted);font-size:10px;padding:20px;line-height:1.9}
-.footer strong{color:var(--primary)}
-.modal{
-display:none;position:fixed;inset:0;background:#000b;z-index:30;
-align-items:flex-end;justify-content:center
+
+.footer{
+text-align:center;
+color:var(--muted);
+font-size:10px;
+padding:20px;
+line-height:1.9
 }
+
+.footer strong{color:var(--primary)}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#000b;
+z-index:30;
+align-items:flex-end;
+justify-content:center
+}
+
 .modal.show{display:flex}
+
 .panel{
-width:100%;max-width:650px;max-height:85vh;overflow:auto;
-background:var(--surface);border-radius:23px 23px 0 0;
+width:100%;
+max-width:650px;
+max-height:85vh;
+overflow:auto;
+background:var(--surface);
+border-radius:23px 23px 0 0;
 padding:23px 18px 35px
 }
+
 .panel h3{margin-bottom:9px;font-size:19px}
-.panel>p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:17px}
+
+.panel>p{
+font-size:12px;
+color:var(--muted);
+line-height:1.6;
+margin-bottom:17px
+}
+
 .theme-options{display:flex;gap:9px}
+
 .theme-options button{
-flex:1;padding:15px 5px;border-radius:12px;
-border:1px solid var(--border);background:var(--surface2);color:var(--text)
+flex:1;
+padding:15px 5px;
+border-radius:12px;
+border:1px solid var(--border);
+background:var(--surface2);
+color:var(--text)
 }
+
 .close{
-width:100%;padding:14px;margin-top:15px;background:var(--surface2);
-color:var(--text);border:1px solid var(--border);border-radius:12px
+width:100%;
+padding:14px;
+margin-top:15px;
+background:var(--surface2);
+color:var(--text);
+border:1px solid var(--border);
+border-radius:12px
 }
+
 .field{margin-bottom:14px}
-.field label{display:block;font-size:12px;margin-bottom:7px}
+
+.field label{
+display:block;
+font-size:12px;
+margin-bottom:7px
+}
+
 .field input,.field textarea,.field select{
-width:100%;padding:14px;border-radius:12px;
-border:1px solid var(--border);background:var(--surface2);
-color:var(--text);outline:none;font-size:13px
+width:100%;
+padding:14px;
+border-radius:12px;
+border:1px solid var(--border);
+background:var(--surface2);
+color:var(--text);
+outline:none;
+font-size:13px
 }
+
 .field textarea{min-height:110px;resize:vertical}
+
 .primary-btn{
-width:100%;padding:15px;border:0;border-radius:12px;
+width:100%;
+padding:15px;
+border:0;
+border-radius:12px;
 background:linear-gradient(135deg,#0077ff,#00cfff);
-color:white;font-weight:bold;font-size:13px
+color:white;
+font-weight:bold;
+font-size:13px
 }
+
+.primary-btn:disabled{opacity:.6}
+
 .notice{
-padding:13px;border-radius:12px;background:var(--surface2);
-border:1px solid var(--border);font-size:11px;color:var(--muted);
-line-height:1.6;margin-bottom:15px
+padding:13px;
+border-radius:12px;
+background:var(--surface2);
+border:1px solid var(--border);
+font-size:11px;
+color:var(--muted);
+line-height:1.6;
+margin-bottom:15px
 }
+
 .bottom-nav{
-position:fixed;bottom:0;left:50%;transform:translateX(-50%);
-width:100%;max-width:650px;height:75px;background:var(--surface);
-border-top:1px solid var(--border);display:flex;
-justify-content:space-around;align-items:center;z-index:20;
+position:fixed;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:100%;
+max-width:650px;
+height:75px;
+background:var(--surface);
+border-top:1px solid var(--border);
+display:flex;
+justify-content:space-around;
+align-items:center;
+z-index:20;
 padding-bottom:env(safe-area-inset-bottom)
 }
-.nav-item{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:10px}
-.nav-item b{display:block;font-size:21px;margin-bottom:5px}
+
+.nav-item{
+flex:1;
+text-align:center;
+text-decoration:none;
+color:var(--muted);
+font-size:10px
+}
+
+.nav-item b{
+display:block;
+font-size:21px;
+margin-bottom:5px
+}
+
 .nav-item.active{color:var(--primary)}
-.item:focus-visible,button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+.item:focus-visible,button:focus-visible{
+outline:2px solid var(--primary);
+outline-offset:2px
+}
+
+/* COULEURS */
+
+.color-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin:15px 0
+}
+
+.color-choice{
+border:1px solid var(--border);
+border-radius:12px;
+padding:10px 4px;
+background:var(--surface2);
+color:var(--text);
+font-size:11px
+}
+
+.color-dot{
+width:30px;
+height:30px;
+border-radius:50%;
+margin:0 auto 7px;
+border:2px solid #ffffff35
+}
+
+.color-choice.selected{
+outline:2px solid var(--primary)
+}
+
+#customColorPicker{
+width:100%;
+height:55px;
+padding:5px;
+border-radius:12px;
+background:var(--surface2);
+border:1px solid var(--border)
+}
+
+/* ANDROID */
+
+.device-value{color:var(--primary)!important}
+
+.battery-progress{
+height:8px;
+background:var(--surface2);
+border-radius:20px;
+overflow:hidden;
+margin-top:9px
+}
+
+.battery-progress div{
+height:100%;
+width:0%;
+background:var(--primary);
+border-radius:20px;
+transition:width .4s
+}
 </style>
 </head>
 
 <body>
+
 <div class="app">
 
 <header>
@@ -165,8 +456,8 @@ padding-bottom:env(safe-area-inset-bottom)
 </header>
 
 <section class="heading">
- <h2>Paramètres</h2>
- <p>Gérez votre compte et personnalisez GENESIX.</p>
+ <h2 data-i18n="settings">Paramètres</h2>
+ <p data-i18n="settings_desc">Gérez votre compte et personnalisez GENESIX.</p>
 </section>
 
 <div class="account">
@@ -177,351 +468,867 @@ padding-bottom:env(safe-area-inset-bottom)
   <strong id="accountName">Mon compte</strong>
   <p id="accountEmail">Chargement du compte...</p>
  </div>
- <button class="edit-profile" onclick="go('parametres-profil.html')">Modifier</button>
+ <button class="edit-profile" onclick="go('parametres-profil.html')" data-i18n="edit">Modifier</button>
 </div>
 
+<!-- IA -->
 <section class="group">
- <h3>Intelligence artificielle</h3>
+ <h3 data-i18n="ai">Intelligence artificielle</h3>
 
  <button class="item" onclick="go('assistant.html')">
   <span class="symbol">🤖</span>
-  <span class="label"><strong>Assistant IA GENESIX</strong>
-  <p>Discuter avec votre assistant intelligent</p></span>
+  <span class="label"><strong data-i18n="assistant">Assistant IA GENESIX</strong>
+  <p data-i18n="assistant_desc">Discuter avec votre assistant intelligent</p></span>
   <span class="arrow">›</span>
  </button>
 
  <div class="item" onclick="toggleSetting('aiSuggestions')">
   <span class="symbol">✨</span>
-  <span class="label"><strong>Suggestions intelligentes</strong>
-  <p>Recevoir des suggestions de réponses</p></span>
+  <span class="label"><strong data-i18n="suggestions">Suggestions intelligentes</strong>
+  <p data-i18n="suggestions_desc">Recevoir des suggestions de réponses</p></span>
   <span class="switch" id="aiSuggestions"></span>
  </div>
 
  <div class="item" onclick="toggleSetting('aiWriting')">
   <span class="symbol">✍️</span>
-  <span class="label"><strong>Aide à la rédaction</strong>
-  <p>Activer les propositions de textes</p></span>
+  <span class="label"><strong data-i18n="writing">Aide à la rédaction</strong>
+  <p data-i18n="writing_desc">Activer les propositions de textes</p></span>
   <span class="switch" id="aiWriting"></span>
  </div>
 
  <button class="item" onclick="go('assistant.html')">
   <span class="symbol">⚙️</span>
-  <span class="label"><strong>Paramètres de l'assistant IA</strong>
-  <p>Accéder à l'assistant GENESIX</p></span>
+  <span class="label"><strong data-i18n="ai_settings">Paramètres de l'assistant IA</strong>
+  <p data-i18n="ai_settings_desc">Accéder à l'assistant GENESIX</p></span>
   <span class="arrow">›</span>
  </button>
 </section>
 
+<!-- STATUTS -->
 <section class="group">
- <h3>Statuts et visibilité</h3>
+ <h3 data-i18n="status_visibility">Statuts et visibilité</h3>
 
  <button class="item" onclick="go('statut.html')">
   <span class="symbol">◉</span>
-  <span class="label"><strong>Mes statuts</strong>
-  <p>Publier, consulter et gérer vos statuts</p></span>
+  <span class="label"><strong data-i18n="my_status">Mes statuts</strong>
+  <p data-i18n="my_status_desc">Publier, consulter et gérer vos statuts</p></span>
   <span class="arrow">›</span>
  </button>
 
  <button class="item" onclick="go('boostage-statut.html')">
   <span class="symbol">🚀</span>
-  <span class="label"><strong>Boostage des statuts</strong>
-  <p>Découvrir les options pour augmenter la visibilité</p></span>
+  <span class="label"><strong data-i18n="boost">Boostage des statuts</strong>
+  <p data-i18n="boost_desc">Découvrir les options pour augmenter la visibilité</p></span>
   <span class="arrow">›</span>
  </button>
 
  <button class="item" onclick="go('qui-peut-voir-mes-statuts.html')">
   <span class="symbol">👁️</span>
-  <span class="label"><strong>Qui peut voir mes statuts ?</strong>
-  <p>Choisir les personnes autorisées à voir vos publications</p></span>
+  <span class="label"><strong data-i18n="who_status">Qui peut voir mes statuts ?</strong>
+  <p data-i18n="who_status_desc">Choisir les personnes autorisées à voir vos publications</p></span>
   <span class="arrow">›</span>
  </button>
 
  <button class="item" onclick="go('reaction-jaime.html')">
   <span class="symbol">❤️</span>
-  <span class="label"><strong>Réactions et mentions J'aime</strong>
-  <p>Gérer les interactions avec vos statuts</p></span>
+  <span class="label"><strong data-i18n="reactions">Réactions et mentions J'aime</strong>
+  <p data-i18n="reactions_desc">Gérer les interactions avec vos statuts</p></span>
   <span class="arrow">›</span>
  </button>
 </section>
 
+<!-- NOTIFICATIONS -->
 <section class="group">
- <h3>Notifications</h3>
+ <h3 data-i18n="notifications_group">Notifications</h3>
 
  <button class="item" onclick="go('notifications.html')">
   <span class="symbol">🔔</span>
-  <span class="label"><strong>Centre de notifications</strong>
-  <p>Consulter vos notifications</p></span>
+  <span class="label"><strong data-i18n="notification_center">Centre de notifications</strong>
+  <p data-i18n="notification_center_desc">Consulter vos notifications</p></span>
   <span class="arrow">›</span>
  </button>
 
  <div class="item" onclick="toggleSetting('notifications')">
   <span class="symbol">🔔</span>
-  <span class="label"><strong>Notifications</strong>
-  <p>Activer les préférences de notifications</p></span>
+  <span class="label"><strong data-i18n="notifications">Notifications</strong>
+  <p data-i18n="notifications_desc">Activer les préférences de notifications</p></span>
   <span class="switch" id="notifications"></span>
  </div>
 
  <div class="item" onclick="toggleSetting('messageSounds')">
   <span class="symbol">🔊</span>
-  <span class="label"><strong>Sons des messages</strong>
-  <p>Activer les sons de notification</p></span>
+  <span class="label"><strong data-i18n="sounds">Sons des messages</strong>
+  <p data-i18n="sounds_desc">Activer les sons de notification</p></span>
   <span class="switch" id="messageSounds"></span>
  </div>
 
  <div class="item" onclick="toggleSetting('vibration')">
   <span class="symbol">📳</span>
-  <span class="label"><strong>Vibrations</strong>
-  <p>Activer les vibrations si disponibles</p></span>
+  <span class="label"><strong data-i18n="vibration">Vibrations</strong>
+  <p data-i18n="vibration_desc">Activer les vibrations si disponibles</p></span>
   <span class="switch" id="vibration"></span>
  </div>
 </section>
 
+<!-- COMPTE -->
 <section class="group">
- <h3>Compte et confidentialité</h3>
+ <h3 data-i18n="account_privacy">Compte et confidentialité</h3>
 
  <button class="item" onclick="go('profil.html')">
   <span class="symbol">👤</span>
-  <span class="label"><strong>Mon profil</strong>
-  <p>Nom, photo et informations personnelles</p></span>
+  <span class="label"><strong data-i18n="profile">Mon profil</strong>
+  <p data-i18n="profile_desc">Nom, photo et informations personnelles</p></span>
   <span class="arrow">›</span>
  </button>
 
  <button class="item" onclick="go('parametres-profil.html')">
   <span class="symbol">📝</span>
-  <span class="label"><strong>Modifier mon profil</strong>
-  <p>Modifier vos informations personnelles</p></span>
+  <span class="label"><strong data-i18n="edit_profile">Modifier mon profil</strong>
+  <p data-i18n="edit_profile_desc">Modifier vos informations personnelles</p></span>
   <span class="arrow">›</span>
  </button>
 
  <button class="item" onclick="go('confidentialite.html')">
   <span class="symbol">🔒</span>
-  <span class="label"><strong>Confidentialité</strong>
-  <p>Dernière présence, photo et statut</p></span>
+  <span class="label"><strong data-i18n="privacy">Confidentialité</strong>
+  <p data-i18n="privacy_desc">Dernière présence, photo et statut</p></span>
   <span class="arrow">›</span>
  </button>
 
  <button class="item" onclick="go('securite-comptes.html')">
   <span class="symbol">🛡️</span>
-  <span class="label"><strong>Sécurité du compte</strong>
-  <p>Options de protection de votre compte</p></span>
+  <span class="label"><strong data-i18n="security">Sécurité du compte</strong>
+  <p data-i18n="security_desc">Options de protection de votre compte</p></span>
   <span class="arrow">›</span>
  </button>
 
  <button class="item" onclick="go('appareils-connectes.html')">
   <span class="symbol">📱</span>
-  <span class="label"><strong>Appareils connectés</strong>
-  <p>Consulter les appareils associés au compte</p></span>
+  <span class="label"><strong data-i18n="devices">Appareils connectés</strong>
+  <p data-i18n="devices_desc">Consulter les appareils associés au compte</p></span>
   <span class="arrow">›</span>
  </button>
 
  <button class="item" onclick="go('bloques.html')">
   <span class="symbol">🚫</span>
-  <span class="label"><strong>Contacts bloqués</strong>
-  <p>Gérer les personnes bloquées</p></span>
+  <span class="label"><strong data-i18n="blocked">Contacts bloqués</strong>
+  <p data-i18n="blocked_desc">Gérer les personnes bloquées</p></span>
   <span class="arrow">›</span>
  </button>
 </section>
 
+<!-- PERSONNALISATION -->
 <section class="group">
- <h3>Personnalisation</h3>
+ <h3 data-i18n="personalization">Personnalisation</h3>
 
  <button class="item" onclick="openThemes()">
   <span class="symbol">🎨</span>
-  <span class="label"><strong>Apparence et thèmes</strong>
-  <p>Bleu nuit, blanc ou noir</p></span>
+  <span class="label"><strong data-i18n="appearance">Apparence et thèmes</strong>
+  <p data-i18n="appearance_desc">Bleu nuit, blanc, noir et couleurs personnalisées</p></span>
   <span class="arrow">›</span>
  </button>
 
  <button class="item" onclick="openLanguage()">
   <span class="symbol">🌍</span>
-  <span class="label"><strong>Langue de l'application</strong>
-  <p>Choisir la langue de GENESIX</p></span>
+  <span class="label"><strong data-i18n="language">Langue de l'application</strong>
+  <p data-i18n="language_desc">Choisir la langue de GENESIX</p></span>
   <span class="arrow">›</span>
  </button>
 
  <button class="item" onclick="openFont()">
   <span class="symbol">🔠</span>
-  <span class="label"><strong>Taille du texte</strong>
-  <p>Adapter la lecture à votre écran</p></span>
+  <span class="label"><strong data-i18n="font_size">Taille du texte</strong>
+  <p data-i18n="font_desc">Adapter la lecture à votre écran</p></span>
   <span class="arrow">›</span>
  </button>
 </section>
 
+<!-- ANDROID -->
 <section class="group">
- <h3>Stockage et données</h3>
+ <h3 data-i18n="android">Système Android</h3>
+
+ <div class="item">
+  <span class="symbol">📱</span>
+  <span class="label">
+   <strong data-i18n="phone_name">Nom du téléphone</strong>
+   <p id="androidDevice" class="device-value">Détection...</p>
+  </span>
+ </div>
+
+ <div class="item">
+  <span class="symbol">🤖</span>
+  <span class="label">
+   <strong data-i18n="android_version">Version Android</strong>
+   <p id="androidVersion" class="device-value">Détection...</p>
+  </span>
+ </div>
+
+ <div class="item">
+  <span class="symbol">🔋</span>
+  <span class="label">
+   <strong data-i18n="battery">Batterie du téléphone</strong>
+   <p id="androidBattery" class="device-value">Vérification...</p>
+   <div class="battery-progress"><div id="batteryBar"></div></div>
+  </span>
+ </div>
+
+ <div class="item">
+  <span class="symbol">⚡</span>
+  <span class="label">
+   <strong data-i18n="battery_status">État de la batterie</strong>
+   <p id="batteryStatus">Vérification...</p>
+  </span>
+ </div>
+
+ <div class="item">
+  <span class="symbol">🖥️</span>
+  <span class="label">
+   <strong data-i18n="screen">Écran du téléphone</strong>
+   <p id="androidScreen">Chargement...</p>
+  </span>
+ </div>
+
+ <div class="item">
+  <span class="symbol">🌐</span>
+  <span class="label">
+   <strong data-i18n="browser">Navigateur</strong>
+   <p id="androidBrowser">Chargement...</p>
+  </span>
+ </div>
+
+ <div class="item">
+  <span class="symbol">📶</span>
+  <span class="label">
+   <strong data-i18n="internet">Connexion Internet</strong>
+   <p id="androidNetwork">Vérification...</p>
+  </span>
+ </div>
+
+ <div class="item">
+  <span class="symbol">💾</span>
+  <span class="label">
+   <strong data-i18n="storage">Stockage du navigateur</strong>
+   <p id="androidStorage">Chargement...</p>
+  </span>
+ </div>
+
+ <div class="item">
+  <span class="symbol">⚙️</span>
+  <span class="label">
+   <strong data-i18n="processor">Processeur</strong>
+   <p id="androidCPU">Chargement...</p>
+  </span>
+ </div>
+
+ <div class="item">
+  <span class="symbol">🧠</span>
+  <span class="label">
+   <strong data-i18n="ram">Mémoire RAM</strong>
+   <p id="androidRAM">Chargement...</p>
+  </span>
+ </div>
+
+ <div class="item">
+  <span class="symbol">🌍</span>
+  <span class="label">
+   <strong data-i18n="phone_language">Langue du téléphone</strong>
+   <p id="androidLanguage">Chargement...</p>
+  </span>
+ </div>
+
+ <div class="item">
+  <span class="symbol">📡</span>
+  <span class="label">
+   <strong data-i18n="connection_type">Type de connexion</strong>
+   <p id="androidConnectionType">Détection...</p>
+  </span>
+ </div>
+
+ <button class="item" onclick="loadAndroidInfo()">
+  <span class="symbol">🔄</span>
+  <span class="label">
+   <strong data-i18n="refresh">Actualiser les informations</strong>
+   <p data-i18n="refresh_desc">Relancer la détection du téléphone</p>
+  </span>
+  <span class="arrow">›</span>
+ </button>
+</section>
+
+<!-- STOCKAGE -->
+<section class="group">
+ <h3 data-i18n="storage_data">Stockage et données</h3>
 
  <button class="item" onclick="go('stockage.html')">
   <span class="symbol">💾</span>
-  <span class="label"><strong>Stockage et médias</strong>
-  <p>Gérer les photos, vidéos et fichiers</p></span>
+  <span class="label"><strong data-i18n="media_storage">Stockage et médias</strong><p data-i18n="media_storage_desc">Gérer les photos, vidéos et fichiers</p></span>
   <span class="arrow">›</span>
  </button>
 
  <div class="item" onclick="toggleSetting('autoDownload')">
   <span class="symbol">⬇️</span>
-  <span class="label"><strong>Téléchargement automatique</strong>
-  <p>Préférence de téléchargement des médias</p></span>
+  <span class="label"><strong data-i18n="auto_download">Téléchargement automatique</strong><p data-i18n="auto_download_desc">Préférence de téléchargement des médias</p></span>
   <span class="switch" id="autoDownload"></span>
  </div>
 
  <button class="item" onclick="clearSearchHistory()">
   <span class="symbol">🧹</span>
-  <span class="label"><strong>Effacer l'historique de recherche</strong>
-  <p>Supprimer les recherches enregistrées sur cet appareil</p></span>
+  <span class="label"><strong data-i18n="clear_history">Effacer l'historique de recherche</strong><p data-i18n="clear_history_desc">Supprimer les recherches enregistrées sur cet appareil</p></span>
   <span class="arrow">›</span>
  </button>
 </section>
 
+<!-- SUPPORT -->
 <section class="group">
- <h3>Support et assistance</h3>
+ <h3 data-i18n="support">Support et assistance</h3>
 
  <button class="item" onclick="openSupport()">
   <span class="symbol">✉️</span>
-  <span class="label"><strong>Envoyer un message au support</strong>
-  <p>Écrire directement à l'équipe GENESIX</p></span>
+  <span class="label"><strong data-i18n="contact_support">Envoyer un message au support</strong><p data-i18n="contact_support_desc">Écrire directement à l'équipe GENESIX</p></span>
   <span class="arrow">›</span>
  </button>
 
  <button class="item" onclick="go('aide.html')">
   <span class="symbol">❓</span>
-  <span class="label"><strong>Centre d'aide</strong>
-  <p>Consulter les réponses aux questions fréquentes</p></span>
+  <span class="label"><strong data-i18n="help">Centre d'aide</strong><p data-i18n="help_desc">Consulter les réponses aux questions fréquentes</p></span>
   <span class="arrow">›</span>
  </button>
 
  <button class="item" onclick="go('signiale.html')">
   <span class="symbol">⚠️</span>
-  <span class="label"><strong>Signaler un problème</strong>
-  <p>Faire un signalement à notre équipe</p></span>
+  <span class="label"><strong data-i18n="report">Signaler un problème</strong><p data-i18n="report_desc">Faire un signalement à notre équipe</p></span>
   <span class="arrow">›</span>
  </button>
 
  <button class="item" onclick="go('a-propos-de-genesix.html')">
   <span class="symbol">ℹ️</span>
-  <span class="label"><strong>À propos de GENESIX</strong>
-  <p>Version, informations et conditions</p></span>
+  <span class="label"><strong data-i18n="about">À propos de GENESIX</strong><p data-i18n="about_desc">Version, informations et conditions</p></span>
   <span class="arrow">›</span>
  </button>
 </section>
 
+<!-- SESSION -->
 <section class="group">
- <h3>Session</h3>
+ <h3 data-i18n="session">Session</h3>
+
  <button class="item danger" id="logoutBtn">
   <span class="symbol">↪</span>
-  <span class="label"><strong>Se déconnecter</strong>
-  <p>Fermer votre session sur cet appareil</p></span>
+  <span class="label"><strong data-i18n="logout">Se déconnecter</strong><p data-i18n="logout_desc">Fermer votre session sur cet appareil</p></span>
   <span class="arrow">›</span>
  </button>
 </section>
 
 <div class="footer">
  GENESIX © 2026<br>
- Créé par <strong>Jason Aloma 🇨🇩</strong><br>
+ <span data-i18n="created_by">Créé par</span>
+ <strong>Jason Aloma 🇨🇩</strong><br>
  Kinshasa · RDC
 </div>
 </div>
 
+<!-- NAVIGATION -->
 <nav class="bottom-nav">
- <a class="nav-item" href="discussions.html"><b>💬</b>Messages</a>
- <a class="nav-item" href="statut.html"><b>◉</b>Statuts</a>
- <a class="nav-item" href="appels.html"><b>☎</b>Appels</a>
- <a class="nav-item" href="contacts.html"><b>♧</b>Contacts</a>
- <a class="nav-item active" href="parametres.html"><b>⚙</b>Paramètres</a>
+ <a class="nav-item" href="discussions.html"><b>💬</b><span data-i18n="messages">Messages</span></a>
+ <a class="nav-item" href="statut.html"><b>◉</b><span data-i18n="statuses">Statuts</span></a>
+ <a class="nav-item" href="appels.html"><b>☎</b><span data-i18n="calls">Appels</span></a>
+ <a class="nav-item" href="contacts.html"><b>♧</b><span data-i18n="contacts">Contacts</span></a>
+ <a class="nav-item active" href="parametres.html"><b>⚙</b><span data-i18n="settings">Paramètres</span></a>
 </nav>
 
+<!-- THEMES -->
 <div class="modal" id="themeModal">
  <div class="panel">
-  <h3>Choisir un thème</h3>
-  <p>Personnalisez les couleurs de votre application.</p>
+  <h3 data-i18n="choose_theme">Choisir un thème</h3>
+  <p data-i18n="choose_theme_desc">Personnalisez les couleurs de votre application.</p>
+
   <div class="theme-options">
-   <button onclick="setTheme('dark')">🌌<br>Bleu nuit</button>
-   <button onclick="setTheme('white')">☀️<br>Blanc</button>
-   <button onclick="setTheme('black')">🌑<br>Noir</button>
+   <button onclick="setTheme('dark')">🌌<br><span data-i18n="night_blue">Bleu nuit</span></button>
+   <button onclick="setTheme('white')">☀️<br><span data-i18n="white">Blanc</span></button>
+   <button onclick="setTheme('black')">🌑<br><span data-i18n="black">Noir</span></button>
   </div>
-  <button class="close" onclick="closeModal('themeModal')">Fermer</button>
+
+  <h3 style="margin-top:23px" data-i18n="my_colors">Mes couleurs</h3>
+  <div class="color-grid" id="colorGrid"></div>
+
+  <div class="field" style="margin-top:18px">
+   <label data-i18n="custom_color">Créer ma propre couleur</label>
+   <input type="color" id="customColorPicker" value="#00cfff">
+  </div>
+
+  <button class="primary-btn" onclick="applyPickerColor()" data-i18n="apply_color">Appliquer ma couleur</button>
+  <button class="close" onclick="closeModal('themeModal')" data-i18n="close">Fermer</button>
  </div>
 </div>
 
+<!-- LANGUE -->
 <div class="modal" id="languageModal">
  <div class="panel">
-  <h3>Langue de GENESIX</h3>
-  <p>Votre choix sera enregistré sur cet appareil. La traduction complète nécessite les fichiers de langue de l'application.</p>
+  <h3 data-i18n="app_language">Langue de GENESIX</h3>
+  <p data-i18n="choose_language_desc">Choisissez la langue de votre application.</p>
+
   <div class="field">
    <select id="languageSelect">
-    <option value="fr">Français</option>
-    <option value="en">English</option>
-    <option value="ln">Lingala</option>
-    <option value="sw">Kiswahili</option>
-    <option value="pt">Português</option>
+    <option value="fr">🇫🇷 Français</option>
+    <option value="en">🇬🇧 English</option>
    </select>
   </div>
-  <button class="primary-btn" onclick="saveLanguage()">Enregistrer</button>
-  <button class="close" onclick="closeModal('languageModal')">Fermer</button>
+
+  <button class="primary-btn" onclick="saveLanguage()" data-i18n="save">Enregistrer</button>
+  <button class="close" onclick="closeModal('languageModal')" data-i18n="close">Fermer</button>
  </div>
 </div>
 
+<!-- TAILLE TEXTE -->
 <div class="modal" id="fontModal">
  <div class="panel">
-  <h3>Taille du texte</h3>
-  <p>Choisissez la taille de texte de l'application.</p>
+  <h3 data-i18n="font_size">Taille du texte</h3>
+  <p data-i18n="font_desc_modal">Choisissez la taille de texte de l'application.</p>
+
   <div class="field">
    <select id="fontSelect">
-    <option value="13px">Petit</option>
-    <option value="15px">Normal</option>
-    <option value="17px">Grand</option>
-    <option value="19px">Très grand</option>
+    <option value="13px" data-i18n="small">Petit</option>
+    <option value="15px" data-i18n="normal">Normal</option>
+    <option value="17px" data-i18n="large">Grand</option>
+    <option value="19px" data-i18n="extra_large">Très grand</option>
    </select>
   </div>
-  <button class="primary-btn" onclick="saveFont()">Appliquer</button>
-  <button class="close" onclick="closeModal('fontModal')">Fermer</button>
+
+  <button class="primary-btn" onclick="saveFont()" data-i18n="apply">Appliquer</button>
+  <button class="close" onclick="closeModal('fontModal')" data-i18n="close">Fermer</button>
  </div>
 </div>
 
+<!-- SUPPORT -->
 <div class="modal" id="supportModal">
  <div class="panel">
-  <h3>Contacter le support GENESIX</h3>
-  <p>Expliquez-nous votre problème ou envoyez votre demande à notre équipe.</p>
-  <div class="notice">Votre message sera associé à votre compte GENESIX. Ne partagez jamais votre mot de passe ni vos codes de vérification.</div>
+  <h3 data-i18n="contact_genesix">Contacter le support GENESIX</h3>
+  <p data-i18n="contact_desc">Expliquez-nous votre problème ou envoyez votre demande à notre équipe.</p>
+
+  <div class="notice" data-i18n="support_notice">
+   Votre message sera associé à votre compte GENESIX. Ne partagez jamais votre mot de passe ni vos codes de vérification.
+  </div>
+
   <form id="supportForm">
    <div class="field">
-    <label for="supportSubject">Sujet</label>
+    <label for="supportSubject" data-i18n="subject">Sujet</label>
     <select id="supportSubject" required>
-     <option value="">Choisir un sujet</option>
-     <option>Problème de compte</option>
-     <option>Problème de connexion</option>
-     <option>Problème de messages</option>
-     <option>Problème de statut</option>
-     <option>Suggestion d'amélioration</option>
-     <option>Autre demande</option>
+     <option value="" data-i18n="choose_subject">Choisir un sujet</option>
+     <option value="account" data-i18n="subject_account">Problème de compte</option>
+     <option value="login" data-i18n="subject_login">Problème de connexion</option>
+     <option value="messages" data-i18n="subject_messages">Problème de messages</option>
+     <option value="status" data-i18n="subject_status">Problème de statut</option>
+     <option value="suggestion" data-i18n="subject_suggestion">Suggestion d'amélioration</option>
+     <option value="other" data-i18n="subject_other">Autre demande</option>
     </select>
    </div>
+
    <div class="field">
-    <label for="supportMessage">Votre message</label>
-    <textarea id="supportMessage" placeholder="Écrivez votre message ici..." required minlength="5"></textarea>
+    <label for="supportMessage" data-i18n="your_message">Votre message</label>
+    <textarea id="supportMessage" data-i18n-placeholder="message_placeholder" placeholder="Écrivez votre message ici..." required minlength="5"></textarea>
    </div>
-   <button class="primary-btn" id="sendSupport" type="submit">Envoyer au support</button>
+
+   <button class="primary-btn" id="sendSupport" type="submit" data-i18n="send_support">Envoyer au support</button>
   </form>
-  <button class="close" onclick="closeModal('supportModal')">Fermer</button>
+
+  <button class="close" onclick="closeModal('supportModal')" data-i18n="close">Fermer</button>
  </div>
 </div>
 
 <script>
+/* TRADUCTIONS FRANÇAIS / ANGLAIS */
+
+const translations={
+fr:{
+settings:"Paramètres",
+settings_desc:"Gérez votre compte et personnalisez GENESIX.",
+edit:"Modifier",
+ai:"Intelligence artificielle",
+assistant:"Assistant IA GENESIX",
+assistant_desc:"Discuter avec votre assistant intelligent",
+suggestions:"Suggestions intelligentes",
+suggestions_desc:"Recevoir des suggestions de réponses",
+writing:"Aide à la rédaction",
+writing_desc:"Activer les propositions de textes",
+ai_settings:"Paramètres de l'assistant IA",
+ai_settings_desc:"Accéder à l'assistant GENESIX",
+status_visibility:"Statuts et visibilité",
+my_status:"Mes statuts",
+my_status_desc:"Publier, consulter et gérer vos statuts",
+boost:"Boostage des statuts",
+boost_desc:"Découvrir les options pour augmenter la visibilité",
+who_status:"Qui peut voir mes statuts ?",
+who_status_desc:"Choisir les personnes autorisées à voir vos publications",
+reactions:"Réactions et mentions J'aime",
+reactions_desc:"Gérer les interactions avec vos statuts",
+notifications_group:"Notifications",
+notification_center:"Centre de notifications",
+notification_center_desc:"Consulter vos notifications",
+notifications:"Notifications",
+notifications_desc:"Activer les préférences de notifications",
+sounds:"Sons des messages",
+sounds_desc:"Activer les sons de notification",
+vibration:"Vibrations",
+vibration_desc:"Activer les vibrations si disponibles",
+account_privacy:"Compte et confidentialité",
+profile:"Mon profil",
+profile_desc:"Nom, photo et informations personnelles",
+edit_profile:"Modifier mon profil",
+edit_profile_desc:"Modifier vos informations personnelles",
+privacy:"Confidentialité",
+privacy_desc:"Dernière présence, photo et statut",
+security:"Sécurité du compte",
+security_desc:"Options de protection de votre compte",
+devices:"Appareils connectés",
+devices_desc:"Consulter les appareils associés au compte",
+blocked:"Contacts bloqués",
+blocked_desc:"Gérer les personnes bloquées",
+personalization:"Personnalisation",
+appearance:"Apparence et thèmes",
+appearance_desc:"Bleu nuit, blanc, noir et couleurs personnalisées",
+language:"Langue de l'application",
+language_desc:"Choisir la langue de GENESIX",
+font_size:"Taille du texte",
+font_desc:"Adapter la lecture à votre écran",
+android:"Système Android",
+phone_name:"Nom du téléphone",
+android_version:"Version Android",
+battery:"Batterie du téléphone",
+battery_status:"État de la batterie",
+screen:"Écran du téléphone",
+browser:"Navigateur",
+internet:"Connexion Internet",
+storage:"Stockage du navigateur",
+processor:"Processeur",
+ram:"Mémoire RAM",
+phone_language:"Langue du téléphone",
+connection_type:"Type de connexion",
+refresh:"Actualiser les informations",
+refresh_desc:"Relancer la détection du téléphone",
+storage_data:"Stockage et données",
+media_storage:"Stockage et médias",
+media_storage_desc:"Gérer les photos, vidéos et fichiers",
+auto_download:"Téléchargement automatique",
+auto_download_desc:"Préférence de téléchargement des médias",
+clear_history:"Effacer l'historique de recherche",
+clear_history_desc:"Supprimer les recherches enregistrées sur cet appareil",
+support:"Support et assistance",
+contact_support:"Envoyer un message au support",
+contact_support_desc:"Écrire directement à l'équipe GENESIX",
+help:"Centre d'aide",
+help_desc:"Consulter les réponses aux questions fréquentes",
+report:"Signaler un problème",
+report_desc:"Faire un signalement à notre équipe",
+about:"À propos de GENESIX",
+about_desc:"Version, informations et conditions",
+session:"Session",
+logout:"Se déconnecter",
+logout_desc:"Fermer votre session sur cet appareil",
+messages:"Messages",
+statuses:"Statuts",
+calls:"Appels",
+contacts:"Contacts",
+created_by:"Créé par",
+choose_theme:"Choisir un thème",
+choose_theme_desc:"Personnalisez les couleurs de votre application.",
+night_blue:"Bleu nuit",
+white:"Blanc",
+black:"Noir",
+my_colors:"Mes couleurs",
+custom_color:"Créer ma propre couleur",
+apply_color:"Appliquer ma couleur",
+close:"Fermer",
+app_language:"Langue de GENESIX",
+choose_language_desc:"Choisissez la langue de votre application.",
+save:"Enregistrer",
+font_desc_modal:"Choisissez la taille de texte de l'application.",
+small:"Petit",
+normal:"Normal",
+large:"Grand",
+extra_large:"Très grand",
+apply:"Appliquer",
+contact_genesix:"Contacter le support GENESIX",
+contact_desc:"Expliquez-nous votre problème ou envoyez votre demande à notre équipe.",
+support_notice:"Votre message sera associé à votre compte GENESIX. Ne partagez jamais votre mot de passe ni vos codes de vérification.",
+subject:"Sujet",
+choose_subject:"Choisir un sujet",
+subject_account:"Problème de compte",
+subject_login:"Problème de connexion",
+subject_messages:"Problème de messages",
+subject_status:"Problème de statut",
+subject_suggestion:"Suggestion d'amélioration",
+subject_other:"Autre demande",
+your_message:"Votre message",
+message_placeholder:"Écrivez votre message ici...",
+send_support:"Envoyer au support",
+loading:"Chargement...",
+detecting:"Détection...",
+checking:"Vérification...",
+not_available:"Non disponible",
+connected:"Connecté à Internet",
+offline:"Hors ligne",
+charging:"En charge",
+on_battery:"Sur batterie",
+browser_storage:"Mo estimés disponibles dans le stockage du navigateur",
+cores:"cœurs déclarés",
+created:"Créé par",
+phone_unknown:"Appareil Android",
+not_android:"Appareil non identifié comme Android",
+android_not_reported:"Non communiquée par le navigateur",
+network_unknown:"Non communiqué",
+custom_blue:"Bleu",
+red:"Rouge",
+yellow:"Jaune",
+brown:"Marron",
+green:"Vert",
+purple:"Violet",
+pink:"Rose",
+orange:"Orange",
+turquoise:"Turquoise",
+grey:"Gris",
+clear_confirm:"Effacer l'historique de recherche enregistré sur cet appareil ?",
+history_cleared:"Historique local effacé.",
+logout_confirm:"Voulez-vous vraiment vous déconnecter de GENESIX ?",
+support_sent:"Votre message a été envoyé au support GENESIX.",
+support_error:"Impossible d'envoyer le message. Vérifiez votre connexion et les règles Firebase.",
+login_required:"Vous devez être connecté pour envoyer un message.",
+choose_valid:"Veuillez choisir un sujet et écrire un message.",
+logout_error:"Erreur de déconnexion : "
+},
+
+en:{
+settings:"Settings",
+settings_desc:"Manage your account and customize GENESIX.",
+edit:"Edit",
+ai:"Artificial Intelligence",
+assistant:"GENESIX AI Assistant",
+assistant_desc:"Chat with your intelligent assistant",
+suggestions:"Smart Suggestions",
+suggestions_desc:"Receive reply suggestions",
+writing:"Writing Assistance",
+writing_desc:"Enable writing suggestions",
+ai_settings:"AI Assistant Settings",
+ai_settings_desc:"Access GENESIX Assistant",
+status_visibility:"Status and Visibility",
+my_status:"My Status",
+my_status_desc:"Publish, view and manage your status",
+boost:"Status Boost",
+boost_desc:"Discover options to increase visibility",
+who_status:"Who can see my status?",
+who_status_desc:"Choose who can see your posts",
+reactions:"Reactions and Likes",
+reactions_desc:"Manage interactions with your status",
+notifications_group:"Notifications",
+notification_center:"Notification Center",
+notification_center_desc:"View your notifications",
+notifications:"Notifications",
+notifications_desc:"Enable notification preferences",
+sounds:"Message Sounds",
+sounds_desc:"Enable notification sounds",
+vibration:"Vibrations",
+vibration_desc:"Enable vibrations when available",
+account_privacy:"Account and Privacy",
+profile:"My Profile",
+profile_desc:"Name, photo and personal information",
+edit_profile:"Edit My Profile",
+edit_profile_desc:"Edit your personal information",
+privacy:"Privacy",
+privacy_desc:"Last seen, photo and status",
+security:"Account Security",
+security_desc:"Account protection options",
+devices:"Connected Devices",
+devices_desc:"View devices linked to your account",
+blocked:"Blocked Contacts",
+blocked_desc:"Manage blocked people",
+personalization:"Personalization",
+appearance:"Appearance and Themes",
+appearance_desc:"Dark blue, white, black and custom colors",
+language:"App Language",
+language_desc:"Choose GENESIX language",
+font_size:"Text Size",
+font_desc:"Adjust reading to your screen",
+android:"Android System",
+phone_name:"Phone Name",
+android_version:"Android Version",
+battery:"Phone Battery",
+battery_status:"Battery Status",
+screen:"Phone Screen",
+browser:"Browser",
+internet:"Internet Connection",
+storage:"Browser Storage",
+processor:"Processor",
+ram:"RAM Memory",
+phone_language:"Phone Language",
+connection_type:"Connection Type",
+refresh:"Refresh Information",
+refresh_desc:"Refresh phone detection",
+storage_data:"Storage and Data",
+media_storage:"Storage and Media",
+media_storage_desc:"Manage photos, videos and files",
+auto_download:"Automatic Download",
+auto_download_desc:"Media download preferences",
+clear_history:"Clear Search History",
+clear_history_desc:"Delete searches saved on this device",
+support:"Support and Help",
+contact_support:"Contact Support",
+contact_support_desc:"Write directly to the GENESIX team",
+help:"Help Center",
+help_desc:"View frequently asked questions",
+report:"Report a Problem",
+report_desc:"Send a report to our team",
+about:"About GENESIX",
+about_desc:"Version, information and terms",
+session:"Session",
+logout:"Log Out",
+logout_desc:"Sign out from this device",
+messages:"Messages",
+statuses:"Status",
+calls:"Calls",
+contacts:"Contacts",
+created_by:"Created by",
+choose_theme:"Choose a Theme",
+choose_theme_desc:"Customize your application colors.",
+night_blue:"Dark Blue",
+white:"White",
+black:"Black",
+my_colors:"My Colors",
+custom_color:"Create My Own Color",
+apply_color:"Apply My Color",
+close:"Close",
+app_language:"GENESIX Language",
+choose_language_desc:"Choose your application language.",
+save:"Save",
+font_desc_modal:"Choose the application text size.",
+small:"Small",
+normal:"Normal",
+large:"Large",
+extra_large:"Extra Large",
+apply:"Apply",
+contact_genesix:"Contact GENESIX Support",
+contact_desc:"Tell us about your problem or send your request to our team.",
+support_notice:"Your message will be linked to your GENESIX account. Never share your password or verification codes.",
+subject:"Subject",
+choose_subject:"Choose a subject",
+subject_account:"Account problem",
+subject_login:"Login problem",
+subject_messages:"Messaging problem",
+subject_status:"Status problem",
+subject_suggestion:"Improvement suggestion",
+subject_other:"Other request",
+your_message:"Your Message",
+message_placeholder:"Write your message here...",
+send_support:"Send to Support",
+loading:"Loading...",
+detecting:"Detecting...",
+checking:"Checking...",
+not_available:"Not available",
+connected:"Connected to the Internet",
+offline:"Offline",
+charging:"Charging",
+on_battery:"On battery",
+browser_storage:"Estimated available browser storage",
+cores:"declared cores",
+created:"Created by",
+phone_unknown:"Android Device",
+not_android:"Device not identified as Android",
+android_not_reported:"Not reported by browser",
+network_unknown:"Not reported",
+custom_blue:"Blue",
+red:"Red",
+yellow:"Yellow",
+brown:"Brown",
+green:"Green",
+purple:"Purple",
+pink:"Pink",
+orange:"Orange",
+turquoise:"Turquoise",
+grey:"Grey",
+clear_confirm:"Clear search history saved on this device?",
+history_cleared:"Local history cleared.",
+logout_confirm:"Do you really want to log out of GENESIX?",
+support_sent:"Your message has been sent to GENESIX Support.",
+support_error:"Unable to send the message. Check your connection and Firebase rules.",
+login_required:"You must be logged in to send a message.",
+choose_valid:"Please choose a subject and write a message.",
+logout_error:"Logout error: "
+}
+};
+
+/* LANGUE ACTIVE */
+
+let currentLanguage=localStorage.getItem("genesix_language")||"fr";
+
+if(!translations[currentLanguage])currentLanguage="fr";
+
+function tr(key){
+ return translations[currentLanguage][key]||
+ translations.fr[key]||key;
+}
+
+/* TRADUIRE L'INTERFACE */
+
+function applyLanguage(lang){
+ if(!translations[lang])lang="fr";
+
+ currentLanguage=lang;
+ localStorage.setItem("genesix_language",lang);
+ document.documentElement.lang=lang;
+
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  const value=translations[lang][key];
+
+  if(value!==undefined){
+   el.textContent=value;
+  }
+ });
+
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+  const key=el.dataset.i18nPlaceholder;
+  const value=translations[lang][key];
+
+  if(value!==undefined){
+   el.placeholder=value;
+  }
+ });
+
+ const select=document.getElementById("languageSelect");
+ if(select)select.value=lang;
+
+ updateDeviceLanguage();
+}
+
+function saveLanguage(){
+ const lang=document.getElementById("languageSelect").value;
+ applyLanguage(lang);
+ closeModal("languageModal");
+}
+
+/* NAVIGATION */
+
 function go(page){
  location.href=page;
 }
 
-function setTheme(t){
- document.body.classList.remove("white","black");
- if(t==="white")document.body.classList.add("white");
- if(t==="black")document.body.classList.add("black");
- localStorage.setItem("genesix_theme",t);
- closeModal("themeModal");
+/* MODALES */
+
+function openThemes(){
+ document.getElementById("themeModal").classList.add("show");
 }
-function openThemes(){document.getElementById("themeModal").classList.add("show")}
-function openLanguage(){document.getElementById("languageModal").classList.add("show")}
-function openFont(){document.getElementById("fontModal").classList.add("show")}
-function openSupport(){document.getElementById("supportModal").classList.add("show")}
-function closeModal(id){document.getElementById(id).classList.remove("show")}
+
+function openLanguage(){
+ document.getElementById("languageModal").classList.add("show");
+}
+
+function openFont(){
+ document.getElementById("fontModal").classList.add("show");
+}
+
+function openSupport(){
+ document.getElementById("supportModal").classList.add("show");
+}
+
+function closeModal(id){
+ document.getElementById(id).classList.remove("show");
+}
 
 document.querySelectorAll(".modal").forEach(modal=>{
  modal.addEventListener("click",e=>{
@@ -529,54 +1336,355 @@ document.querySelectorAll(".modal").forEach(modal=>{
  });
 });
 
-function toggleSetting(id){
- const el=document.getElementById(id);
- const on=!el.classList.contains("on");
- el.classList.toggle("on",on);
- localStorage.setItem("genesix_setting_"+id,on?"true":"false");
-}
+/* COULEURS */
 
-function loadSettings(){
- ["aiSuggestions","aiWriting","notifications","messageSounds","vibration","autoDownload"].forEach(id=>{
-  const on=localStorage.getItem("genesix_setting_"+id);
-  document.getElementById(id).classList.toggle("on",on==="true");
+const colors=[
+ {name:"custom_blue",value:"#087BFF"},
+ {name:"red",value:"#F04452"},
+ {name:"yellow",value:"#FFD43B"},
+ {name:"black",value:"#222222"},
+ {name:"brown",value:"#895129"},
+ {name:"green",value:"#16B86A"},
+ {name:"purple",value:"#9254DE"},
+ {name:"pink",value:"#F05A9D"},
+ {name:"orange",value:"#FF8A24"},
+ {name:"turquoise",value:"#00CFC8"},
+ {name:"grey",value:"#87909D"},
+ {name:"white",value:"#FFFFFF"}
+];
+
+function renderColors(){
+ const grid=document.getElementById("colorGrid");
+ const active=localStorage.getItem("genesix_custom_color");
+
+ grid.innerHTML="";
+
+ colors.forEach(c=>{
+  const btn=document.createElement("button");
+  btn.className="color-choice"+(active===c.value?" selected":"");
+
+  const dot=document.createElement("div");
+  dot.className="color-dot";
+  dot.style.background=c.value;
+
+  const label=document.createElement("span");
+  label.textContent=tr(c.name);
+
+  btn.appendChild(dot);
+  btn.appendChild(label);
+
+  btn.onclick=()=>setCustomColor(c.value);
+  grid.appendChild(btn);
  });
 }
 
-function saveLanguage(){
- localStorage.setItem("genesix_language",document.getElementById("languageSelect").value);
- alert("Langue enregistrée. Les traductions seront appliquées lorsque les fichiers de langue seront disponibles.");
- closeModal("languageModal");
+function applyColor(color,save=true){
+ document.body.classList.remove("white","black");
+
+ document.documentElement.style.setProperty("--primary",color);
+ document.documentElement.style.setProperty("--border",color+"35");
+
+ if(save){
+  localStorage.setItem("genesix_theme","custom");
+  localStorage.setItem("genesix_custom_color",color);
+ }
+
+ renderColors();
 }
+
+function setCustomColor(color){
+ applyColor(color,true);
+ closeModal("themeModal");
+}
+
+function applyPickerColor(){
+ const color=document.getElementById("customColorPicker").value;
+ setCustomColor(color);
+}
+
+function setTheme(theme){
+ document.body.classList.remove("white","black");
+
+ document.documentElement.style.removeProperty("--primary");
+ document.documentElement.style.removeProperty("--border");
+
+ localStorage.removeItem("genesix_custom_color");
+
+ if(theme==="white")document.body.classList.add("white");
+ if(theme==="black")document.body.classList.add("black");
+
+ localStorage.setItem("genesix_theme",theme);
+
+ renderColors();
+ closeModal("themeModal");
+}
+
+function loadTheme(){
+ const theme=localStorage.getItem("genesix_theme")||"dark";
+ const color=localStorage.getItem("genesix_custom_color");
+
+ document.body.classList.remove("white","black");
+ document.documentElement.style.removeProperty("--primary");
+ document.documentElement.style.removeProperty("--border");
+
+ if(theme==="white")document.body.classList.add("white");
+ if(theme==="black")document.body.classList.add("black");
+
+ if(theme==="custom"&&color){
+  applyColor(color,false);
+ }
+
+ renderColors();
+}
+
+/* OPTIONS */
+
+function toggleSetting(id){
+ const el=document.getElementById(id);
+ if(!el)return;
+
+ const on=!el.classList.contains("on");
+
+ el.classList.toggle("on",on);
+
+ localStorage.setItem(
+  "genesix_setting_"+id,
+  on?"true":"false"
+ );
+}
+
+function loadSettings(){
+ [
+  "aiSuggestions",
+  "aiWriting",
+  "notifications",
+  "messageSounds",
+  "vibration",
+  "autoDownload"
+ ].forEach(id=>{
+  const on=localStorage.getItem("genesix_setting_"+id);
+  const el=document.getElementById(id);
+
+  if(el)el.classList.toggle("on",on==="true");
+ });
+}
+
+/* TEXTE */
+
 function saveFont(){
  const size=document.getElementById("fontSelect").value;
+
  localStorage.setItem("genesix_font_size",size);
  document.documentElement.style.fontSize=size;
+
  closeModal("fontModal");
 }
+
+/* HISTORIQUE */
+
 function clearSearchHistory(){
- if(!confirm("Effacer l'historique de recherche enregistré sur cet appareil ?"))return;
+ if(!confirm(tr("clear_confirm")))return;
+
  localStorage.removeItem("genesix_search_history");
- alert("Historique local effacé.");
+ alert(tr("history_cleared"));
 }
 
+/* ANDROID */
+
+const deviceText=(id,value)=>{
+ const el=document.getElementById(id);
+ if(el)el.textContent=value;
+};
+
+let batteryInstance=null;
+
+function updateDeviceLanguage(){
+ deviceText(
+  "androidLanguage",
+  navigator.language||tr("not_available")
+ );
+}
+
+async function loadAndroidInfo(){
+
+ const ua=navigator.userAgent||"";
+ const isAndroid=/Android/i.test(ua);
+
+ deviceText(
+  "androidDevice",
+  isAndroid?tr("phone_unknown"):tr("not_android")
+ );
+
+ const version=ua.match(/Android\s([\d.]+)/i);
+
+ deviceText(
+  "androidVersion",
+  version?"Android "+version[1]:tr("android_not_reported")
+ );
+
+ if(navigator.userAgentData?.getHighEntropyValues){
+  try{
+   const data=await navigator.userAgentData.getHighEntropyValues([
+    "model","platformVersion"
+   ]);
+
+   if(data.model)deviceText("androidDevice",data.model);
+
+   if(data.platformVersion){
+    deviceText("androidVersion","Android "+data.platformVersion);
+   }
+  }catch(e){}
+ }
+
+ deviceText(
+  "androidScreen",
+  `${screen.width} × ${screen.height} px · DPR ${window.devicePixelRatio}`
+ );
+
+ let browser="Unknown";
+
+ if(/Edg/i.test(ua))browser="Microsoft Edge";
+ else if(/Chrome/i.test(ua))browser="Google Chrome";
+ else if(/Firefox/i.test(ua))browser="Mozilla Firefox";
+ else if(/Safari/i.test(ua))browser="Safari";
+
+ deviceText("androidBrowser",browser);
+
+ function updateNetwork(){
+  deviceText(
+   "androidNetwork",
+   navigator.onLine?tr("connected"):tr("offline")
+  );
+ }
+
+ updateNetwork();
+
+ const connection=navigator.connection||
+ navigator.mozConnection||
+ navigator.webkitConnection;
+
+ deviceText(
+  "androidConnectionType",
+  connection?
+  (connection.effectiveType||connection.type||tr("network_unknown")):
+  tr("network_unknown")
+ );
+
+ if(connection){
+  connection.addEventListener("change",()=>{
+   deviceText(
+    "androidConnectionType",
+    connection.effectiveType||connection.type||tr("network_unknown")
+   );
+  });
+ }
+
+ updateDeviceLanguage();
+
+ deviceText(
+  "androidCPU",
+  navigator.hardwareConcurrency?
+  navigator.hardwareConcurrency+" "+tr("cores"):
+  tr("not_available")
+ );
+
+ deviceText(
+  "androidRAM",
+  navigator.deviceMemory?
+  navigator.deviceMemory+" GB":
+  tr("not_available")
+ );
+
+ if(navigator.storage?.estimate){
+  try{
+   const data=await navigator.storage.estimate();
+   const free=Math.max(0,(data.quota||0)-(data.usage||0));
+
+   deviceText(
+    "androidStorage",
+    data.quota?
+    (free/1024/1024).toFixed(1)+" MB · "+tr("browser_storage"):
+    tr("not_available")
+   );
+  }catch(e){
+   deviceText("androidStorage",tr("not_available"));
+  }
+ }else{
+  deviceText("androidStorage",tr("not_available"));
+ }
+
+ if(navigator.getBattery){
+  try{
+   if(!batteryInstance){
+    batteryInstance=await navigator.getBattery();
+
+    const updateBattery=()=>{
+     const percent=Math.round(batteryInstance.level*100);
+
+     deviceText("androidBattery",percent+"%");
+     deviceText(
+      "batteryStatus",
+      batteryInstance.charging?tr("charging"):tr("on_battery")
+     );
+
+     const bar=document.getElementById("batteryBar");
+     if(bar)bar.style.width=percent+"%";
+    };
+
+    batteryInstance.addEventListener("levelchange",updateBattery);
+    batteryInstance.addEventListener("chargingchange",updateBattery);
+   }
+
+   const percent=Math.round(batteryInstance.level*100);
+
+   deviceText("androidBattery",percent+"%");
+   deviceText(
+    "batteryStatus",
+    batteryInstance.charging?tr("charging"):tr("on_battery")
+   );
+
+   document.getElementById("batteryBar").style.width=percent+"%";
+
+  }catch(e){
+   deviceText("androidBattery",tr("not_available"));
+   deviceText("batteryStatus",tr("not_available"));
+  }
+ }else{
+  deviceText("androidBattery",tr("not_available"));
+  deviceText("batteryStatus",tr("not_available"));
+ }
+}
+
+window.addEventListener("online",()=>{
+ deviceText("androidNetwork",tr("connected"));
+});
+
+window.addEventListener("offline",()=>{
+ deviceText("androidNetwork",tr("offline"));
+});
+
+/* INITIALISATION */
+
 (function(){
- const t=localStorage.getItem("genesix_theme")||"dark";
- if(t==="white")document.body.classList.add("white");
- if(t==="black")document.body.classList.add("black");
+ loadTheme();
  loadSettings();
 
- const lang=localStorage.getItem("genesix_language");
- if(lang)document.getElementById("languageSelect").value=lang;
+ const lang=localStorage.getItem("genesix_language")||"fr";
+
+ applyLanguage(lang);
 
  const font=localStorage.getItem("genesix_font_size");
+
  if(font){
   document.documentElement.style.fontSize=font;
   document.getElementById("fontSelect").value=font;
  }
 })();
+
+loadAndroidInfo();
 </script>
 
+<!-- FIREBASE -->
 <script type="module">
 import {
  auth,db,ref,get,onAuthStateChanged,signOut,push,set
@@ -590,27 +1698,39 @@ onAuthStateChanged(auth,async user=>{
   location.replace("login.html");
   return;
  }
+
  currentUser=user;
- $("accountEmail").textContent=user.email||user.phoneNumber||"Compte GENESIX";
+
+ $("accountEmail").textContent=
+  user.email||user.phoneNumber||"Compte GENESIX";
 
  try{
   const snap=await get(ref(db,"users/"+user.uid));
   const p=snap.exists()?snap.val():{};
-  $("accountName").textContent=
-   p.displayName||[p.prenom,p.nom].filter(Boolean).join(" ")||"Mon compte";
 
-  $("accountPhoto").src=p.photoURL||p.photo||
+  $("accountName").textContent=
+   p.displayName||
+   [p.prenom,p.nom].filter(Boolean).join(" ")||
+   "Mon compte";
+
+  $("accountPhoto").src=
+   p.photoURL||p.photo||
    "https://ui-avatars.com/api/?name=G&background=087bff&color=fff";
+
  }catch(e){
   console.error("Erreur profil:",e);
  }
 });
 
+/* SUPPORT FIREBASE */
+
 $("supportForm").addEventListener("submit",async e=>{
  e.preventDefault();
 
+ const language=localStorage.getItem("genesix_language")||"fr";
+
  if(!currentUser){
-  alert("Vous devez être connecté pour envoyer un message.");
+  alert(translations[language].login_required);
   return;
  }
 
@@ -618,16 +1738,19 @@ $("supportForm").addEventListener("submit",async e=>{
  const message=$("supportMessage").value.trim();
 
  if(!subject||message.length<5){
-  alert("Veuillez choisir un sujet et écrire un message.");
+  alert(translations[language].choose_valid);
   return;
  }
 
  const button=$("sendSupport");
+
  button.disabled=true;
- button.textContent="Envoi en cours...";
+ button.textContent=translations[language].loading;
 
  try{
-  const messageRef=push(ref(db,"supportMessages/"+currentUser.uid));
+  const messageRef=push(
+   ref(db,"supportMessages/"+currentUser.uid)
+  );
 
   await set(messageRef,{
    uid:currentUser.uid,
@@ -640,28 +1763,40 @@ $("supportForm").addEventListener("submit",async e=>{
 
   $("supportMessage").value="";
   $("supportSubject").value="";
+
   closeModal("supportModal");
-  alert("Votre message a été envoyé au support GENESIX.");
+
+  alert(translations[language].support_sent);
+
  }catch(error){
   console.error(error);
-  alert("Impossible d'envoyer le message. Vérifiez votre connexion et les règles Firebase.");
+  alert(translations[language].support_error);
+
  }finally{
   button.disabled=false;
-  button.textContent="Envoyer au support";
+  button.textContent=translations[
+   localStorage.getItem("genesix_language")||"fr"
+  ].send_support;
  }
 });
 
+/* DECONNEXION */
+
 $("logoutBtn").addEventListener("click",async()=>{
- if(!confirm("Voulez-vous vraiment vous déconnecter de GENESIX ?"))return;
+ const language=localStorage.getItem("genesix_language")||"fr";
+
+ if(!confirm(translations[language].logout_confirm))return;
+
  try{
   await signOut(auth);
   location.replace("login.html");
  }catch(e){
-  alert("Erreur de déconnexion : "+e.message);
+  alert(translations[language].logout_error+e.message);
  }
 });
 </script>
 
 <script src="./assets/js/icons.js" defer></script>
+
 </body>
 </html>
