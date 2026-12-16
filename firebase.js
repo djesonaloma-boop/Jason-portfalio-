@@ -379,40 +379,9 @@ async function compressImage(file, maxSide = 1600, quality = 0.82) {
   }
 }
 
-/* Images -> enregistrées directement dans la Realtime Database (data URL JPEG compressée).
-   Pas de Cloudinary ni de Storage pour les photos : tout reste dans la base. */
-async function imageToDataURL(file, maxSide = 1000, maxBytes = 350 * 1024) {
-  const readRaw = () => new Promise((res, rej) => {
-    const r = new FileReader();
-    r.onload = () => res(r.result);
-    r.onerror = () => rej(new Error("Lecture de l'image impossible."));
-    r.readAsDataURL(file);
-  });
-  try {
-    const bmp = await createImageBitmap(file);
-    let side = maxSide, quality = 0.75, out = "";
-    for (let i = 0; i < 6; i++) {
-      const scale = Math.min(1, side / Math.max(bmp.width, bmp.height));
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.round(bmp.width * scale));
-      canvas.height = Math.max(1, Math.round(bmp.height * scale));
-      canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
-      out = canvas.toDataURL("image/jpeg", quality);
-      if (out.length * 0.75 <= maxBytes) return out;
-      side = Math.round(side * 0.8); quality = Math.max(0.5, quality - 0.05);
-    }
-    return out;
-  } catch (e) {
-    const raw = await readRaw();
-    if (raw.length * 0.75 > maxBytes * 2) throw new Error("Image trop lourde ou format non pris en charge. Choisis une photo JPG ou PNG.");
-    return raw;
-  }
-}
-
-export async function uploadUserFile(file, folder = "media") {
+export async function uploadUserFile(file, folder = "media", onProgress) {
   const user = auth.currentUser;
   if (!user) throw new Error("Connexion requise.");
-  if (file && /^image\//i.test(file.type)) return await imageToDataURL(file);
   if (CLOUDINARY_CLOUD_NAME === "TON_CLOUD_NAME" || !CLOUDINARY_UPLOAD_PRESET) {
     throw new Error("Cloudinary n'est pas encore configuré dans firebase.js.");
   }
@@ -424,20 +393,27 @@ export async function uploadUserFile(file, folder = "media") {
   form.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
   form.append("folder", `genesix/${user.uid}/${folder}`);
 
-  let res;
-  try {
-    res = await fetch(
-      `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`,
-      { method: "POST", body: form }
-    );
-  } catch (e) {
-    throw new Error("Impossible de joindre Cloudinary (connexion coupée, fichier trop lourd ou api.cloudinary.com bloqué par le réseau / bloqueur de pub). Réessaie avec le Wi-Fi.");
-  }
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.secure_url) {
-    throw new Error((data.error && data.error.message) || "Envoi échoué (" + res.status + ").");
-  }
-  return data.secure_url;
+  /* Limites de l'offre gratuite Cloudinary : vidéo/audio 100 Mo, image et document 10 Mo. */
+  const isMedia = /^(video|audio)\//.test(file.type || "");
+  const maxMb = isMedia ? 100 : 10;
+  if (file.size > maxMb * 1024 * 1024) throw new Error("Fichier trop volumineux (maximum " + maxMb + " Mo).");
+
+  /* XMLHttpRequest (et non fetch) pour afficher le pourcentage envoyé. */
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`);
+    if (onProgress) xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 100));
+    };
+    xhr.onload = () => {
+      let data = {};
+      try { data = JSON.parse(xhr.responseText); } catch (e) {}
+      if (xhr.status >= 200 && xhr.status < 300 && data.secure_url) resolve(data.secure_url);
+      else reject(new Error("Cloudinary : " + ((data.error && data.error.message) || "envoi échoué (" + xhr.status + ")")));
+    };
+    xhr.onerror = () => reject(new Error("Impossible de joindre Cloudinary (connexion coupée ou bloquée). Réessaie avec le Wi-Fi."));
+    xhr.send(form);
+  });
 }
 
 /* -------------------------------------------------------------------------
@@ -491,3 +467,6 @@ try {
   window.GenesixFirebase = { app, auth, db, storage, ref, loginWithEmail, registerWithEmail, logout, conversationIdFor,
     authErrorMessage, registerPushToken, uploadUserFile, registerDevice };
 } catch (e) {}
+
+/* Appels : la sonnerie doit fonctionner sur toutes les pages connectées. */
+if (typeof document !== "undefined") import("./calls.js").catch((e) => console.warn("Appels indisponibles :", e));
