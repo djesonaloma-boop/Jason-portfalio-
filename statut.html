@@ -52,58 +52,31 @@ textarea.field{resize:vertical;min-height:100px}
 .panel label{font-size:12px;color:var(--muted)}
 .panel .primary{width:100%;padding:15px;margin-top:8px}
 .close{width:100%;padding:13px;margin-top:10px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:12px}
+/* Choix photo */
 .choose{border:2px dashed var(--border);border-radius:14px;padding:20px;text-align:center;margin:8px 0 13px;cursor:pointer}
 .choose img,.choose video{width:100%;max-height:250px;object-fit:cover;border-radius:12px;display:none}
 .status-video{width:100%;max-height:420px;border-radius:13px;margin-top:12px;background:#000}
 .choose span{font-size:14px}
+/* Liste vues */
 .viewer-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
 .viewer-row img{width:40px;height:40px;border-radius:50%;object-fit:cover}
 .viewer-row b{font-size:13px;display:block}.viewer-row small{color:var(--muted);font-size:11px}
 .viewer-row .tag{margin-left:auto;font-size:11px;background:var(--surface2);padding:5px 10px;border-radius:20px}
 .viewer-row .tag.liked{color:#ff5b82}
-/* ===== CHAINES - PETITS CARRES ===== */
-.channels-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.channel-square{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;text-align:center;cursor:pointer;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.channel-square:active{transform:scale(.97)}
-.channel-square img{width:64px;height:64px;border-radius:16px;object-fit:cover;background:var(--surface2);border:2px solid var(--primary)}
-.channel-square b{font-size:14px;line-height:1.2;display:block;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.channel-square p{font-size:11px;color:var(--muted);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.channel-square small{font-size:11px;background:var(--surface2);padding:5px 10px;border-radius:20px;color:var(--text)}
-.channel-square.mine{border-color:var(--primary)}
-.btn-create-channel{width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#0077ff,#00cfff);color:#fff;font-weight:bold;font-size:15px}
-.btn-create-channel:active{transform:scale(.98)}
 .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:650px;min-height:76px;background:var(--surface);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;z-index:10;padding:10px 3px calc(10px + env(safe-area-inset-bottom))}
 .nav-item{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
 .nav-item b{font-size:21px}.nav-item.active{color:var(--primary)}
+/* Plein écran photo statut */
 .full{position:fixed;inset:0;background:#000;z-index:50;display:none;align-items:center;justify-content:center}
 .full.show{display:flex}.full img{max-width:100%;max-height:100%;object-fit:contain}
 .full button{position:absolute;top:15px;right:15px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:20px}
 input[type=file]{display:none}
-/* ===== LISTE DES STATUTS ===== */
-.row{display:flex;align-items:center;gap:15px;padding:11px 18px;cursor:pointer}
-.row .txt{flex:1;min-width:0}.row strong{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row p{font-size:13px;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ring{position:relative;width:60px;height:60px;border-radius:50%;flex:none;padding:3px}
-.ring .in{position:relative;width:100%;height:100%;border-radius:50%;border:2px solid var(--bg);overflow:hidden;background:#12415f;display:grid;place-items:center;color:#fff;font-size:8px;text-align:center}
-.ring .in img{width:100%;height:100%;object-fit:cover}.ring .in span{padding:5px;overflow:hidden;max-height:100%;line-height:1.2}
-.ring .add-badge{position:absolute;right:0;bottom:0;width:22px;height:22px;border-radius:50%;background:var(--primary);color:#00121d;border:2px solid var(--bg);display:grid;place-items:center;font-weight:bold;font-size:15px}
-.sub-title{padding:14px 18px 4px;font-size:13px;color:var(--muted)}
-.title{padding:18px 18px 6px;font-size:21px;display:flex;justify-content:space-between;align-items:center}.title span{font-size:11px;color:var(--muted);font-weight:normal}
-.more{display:flex;gap:35px;width:100%;padding:13px 40px;background:none;border:0;color:var(--muted);font-size:15px;text-align:left}
-.fabs{position:fixed;right:max(16px,calc(50% - 309px));bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;display:flex;flex-direction:column;align-items:center;gap:13px}
-.fabs button{border:0;border-radius:16px;background:var(--surface2);color:var(--text);width:46px;height:46px;font-size:20px;box-shadow:0 5px 16px #0007}
-.fabs button.main{width:58px;height:58px;background:linear-gradient(135deg,#0077ff,#00cfff);color:#fff;font-size:24px}
-/* ===== LECTURE PLEIN ECRAN ===== */
-.viewer{display:none;position:fixed;inset:0;z-index:15;background:#000;color:#fff;flex-direction:column}.viewer.show{display:flex}
-.bars{display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 10px 8px}.bars i{flex:1;height:3px;border-radius:3px;background:#ffffff44;overflow:hidden}.bars b{display:block;height:100%;width:0;background:#fff}
-.v-head{display:flex;align-items:center;gap:10px;padding:4px 12px}.v-head img{width:40px;height:40px;border-radius:50%;object-fit:cover}.v-head div{flex:1}.v-head small{color:#bbb;letter-spacing:0;font-size:11px}
-.v-head button{background:none;border:0;color:#fff;font-size:24px;padding:6px}
-.v-body{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}.v-body img,.v-body video{max-width:100%;max-height:100%}
-.v-body .only-text{padding:30px;font-size:24px;text-align:center;overflow-wrap:anywhere}
-.v-body .tap{position:absolute;top:0;bottom:70px;width:30%;background:none;border:0}.v-body .prev{left:0}.v-body .next{right:0}
-.v-caption{text-align:center;padding:10px 18px;font-size:15px;overflow-wrap:anywhere}
-.v-action{align-self:center;margin:6px 0 calc(18px + env(safe-area-inset-bottom));padding:11px 24px;border-radius:24px;border:0;background:#1e242e;color:#fff;font-size:15px}.v-action.liked{color:#ff5b82}
-#viewsModal{z-index:20}
+/* CHAINES : petits carrés */
+.channels-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.channel-square{aspect-ratio:1;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;color:var(--text)}
+.channel-square img{width:48%;aspect-ratio:1;border-radius:12px;object-fit:cover;background:var(--surface2)}
+.channel-square b{font-size:11px;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-channel{width:100%;margin-top:14px;padding:15px}
 </style>
 </head>
 <body>
@@ -113,29 +86,33 @@ input[type=file]{display:none}
  <button class="icon-btn" onclick="location.href='parametres.html'">⚙</button>
 </header>
 
-<h2 class="title">Statut</h2>
-<div id="myRow"></div>
-<div id="statusList"><div class="empty">Chargement des statuts...</div></div>
+<section class="heading"><h2>Statuts</h2><p>Découvrez les moments partagés par vos contacts. Disparaît après 24h.</p></section>
 
-<h2 class="title">Chaînes <span id="channelCount">0 chaîne</span></h2>
-<div id="channelsGrid"><div class="empty">Chargement des chaînes...</div></div>
-<div class="section" style="padding-right:90px"><button class="btn-create-channel" onclick="openChannelModal()">＋ Créer une chaîne</button></div>
+<section class="section">
+ <div class="section-title"><h3>Mon statut</h3><span>Visible pendant 24 heures</span></div>
+ <div class="my-status">
+  <div class="add">
+   <img id="myPhoto" class="avatar" src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff">
+   <button class="plus" onclick="openModal()">+</button>
+  </div>
+  <div class="info"><strong>Ajouter un statut</strong><p>Partagez une photo ou une pensée.</p></div>
+  <button class="primary" onclick="openModal()">Créer</button>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-title"><h3>Statuts récents</h3><span id="statusCount">0 statut</span></div>
+ <div class="status-list" id="statusList"><div class="empty">Chargement des statuts...</div></div>
+</section>
+
+<section class="section">
+ <div class="section-title"><h3>📢 Chaînes</h3><span id="channelCount">0 chaîne</span></div>
+ <div class="channels-grid" id="channelsGrid"></div>
+ <button class="primary btn-channel" onclick="openChannelModal()">＋ Créer une chaîne</button>
+</section>
 </div>
 
-<div class="fabs">
- <button title="Statut écrit" onclick="openModal();document.getElementById('statusText').focus()">✏️</button>
- <button class="main" title="Photo ou vidéo" onclick="openModal();document.getElementById('filePhoto').click()">📷</button>
-</div>
-
-<div class="viewer" id="viewer">
- <div class="bars" id="vBars"></div>
- <div class="v-head"><button id="vClose">‹</button><img id="vPhoto" alt=""><div><b id="vName"></b><small id="vTime"></small></div></div>
- <div class="v-body"><div id="vMedia" style="display:contents"></div><button class="tap prev" id="vPrev" aria-label="Précédent"></button><button class="tap next" id="vNext" aria-label="Suivant"></button></div>
- <div class="v-caption" id="vCaption"></div>
- <button class="v-action" id="vAction"></button>
-</div>
-
-<!-- MODAL CREER STATUT -->
+<!-- MODAL CREER -->
 <div class="modal" id="createModal">
  <div class="panel">
   <h3>＋ Publier un statut</h3>
@@ -156,16 +133,11 @@ input[type=file]{display:none}
 <div class="modal" id="channelModal">
  <div class="panel">
   <h3>📢 Créer une chaîne</h3>
-  <label>Nom de la chaîne *</label>
-  <input id="channelName" class="field" maxlength="50" placeholder="Ex: GENESIX Officiel, Musique RDC...">
-  <label>Description</label>
-  <textarea id="channelDesc" class="field" maxlength="300" placeholder="De quoi parle ta chaîne ?"></textarea>
-  <label>Photo de la chaîne (galerie)</label>
-  <div class="choose" id="chooseChannelBox">
-    <img id="previewChannelImg">
-    <span id="chooseChannelTxt">📷 Choisir une photo pour la chaîne</span>
-  </div>
-  <input type="file" id="fileChannelPhoto" accept="image/*">
+  <label>Nom de la chaîne</label>
+  <input id="channelName" class="field" maxlength="50" placeholder="Nom de ta chaîne">
+  <label>Photo de la chaîne (facultatif)</label>
+  <div class="choose" onclick="document.getElementById('channelPhoto').click()"><span id="channelPhotoTxt">📷 Choisir une photo</span></div>
+  <input type="file" id="channelPhoto" accept="image/*" onchange="document.getElementById('channelPhotoTxt').textContent=this.files[0]?'Photo choisie ✅':'📷 Choisir une photo'">
   <button class="primary" id="createChannelBtn" onclick="createChannel()">Créer ma chaîne</button>
   <button class="close" onclick="closeChannelModal()">Annuler</button>
  </div>
@@ -179,6 +151,9 @@ input[type=file]{display:none}
   <button class="close" onclick="closeViews()">Fermer</button>
  </div>
 </div>
+
+<!-- PHOTO EN GRAND -->
+<div class="full" id="full"><img id="fullImg"><button onclick="document.getElementById('full').classList.remove('show')">✕</button></div>
 
 <nav class="bottom-nav">
  <a class="nav-item" href="discussions.html"><b>💬</b>Messages</a>
@@ -200,8 +175,8 @@ function closeChannelModal(){document.getElementById("channelModal").classList.r
 <script type="module">
 import {auth,db,ref,onValue,onAuthStateChanged,get,push,set,update,uploadUserFile} from "./assets/js/firebase.js";
 const list=document.getElementById("statusList");
+const count=document.getElementById("statusCount");
 let me=null, profile={}, selectedPhotoFile=null, previewObjectURL="", currentRows=[];
-let selectedChannelFile=null, channelPreviewURL="";
 
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function ago(ts){ const d=Math.max(0,Date.now()-Number(ts||Date.now())); if(d<60000)return "À l'instant"; if(d<3600000)return Math.floor(d/60000)+" min"; if(d<86400000)return Math.floor(d/3600000)+" h"; return new Date(Number(ts)).toLocaleDateString("fr-FR"); }
@@ -214,14 +189,14 @@ onAuthStateChanged(auth,async user=>{
  listenChannels();
 });
 
-// CHOISIR PHOTO STATUT
+// ✅ CHOISIR PHOTO DANS GALERIE - PAS DE LIEN
 document.getElementById("chooseBox").onclick=()=>document.getElementById("filePhoto").click();
 document.getElementById("filePhoto").onchange=e=>{
   const f=e.target.files[0]; if(!f) return;
   const isVideo=f.type.startsWith("video/");
   if(!isVideo&&!f.type.startsWith("image/")){alert("Choisis une photo ou une vidéo.");e.target.value="";return;}
   if(!isVideo&&f.size>15*1024*1024){alert("Image trop volumineuse (15 Mo maximum).");e.target.value="";return;}
-  if(isVideo&&f.size>50*1024*1024){alert("Vidéo trop lourde (50 Mo maximum).");e.target.value="";return;}
+  if(isVideo&&f.size>50*1024*1024){alert("Vidéo trop lourde (50 Mo maximum). Choisis une vidéo plus courte.");e.target.value="";return;}
   selectedPhotoFile=f;
   if(previewObjectURL)URL.revokeObjectURL(previewObjectURL);
   previewObjectURL=URL.createObjectURL(f);
@@ -231,179 +206,69 @@ document.getElementById("filePhoto").onchange=e=>{
   document.getElementById("chooseTxt").textContent=(isVideo?"Vidéo choisie":"Photo choisie")+" ✅ - Cliquer pour changer";
 };
 
-// CHOISIR PHOTO CHAINE
-document.getElementById("chooseChannelBox").onclick=()=>document.getElementById("fileChannelPhoto").click();
-document.getElementById("fileChannelPhoto").onchange=e=>{
-  const f=e.target.files[0]; if(!f) return;
-  if(!f.type.startsWith("image/")){alert("Choisis une photo.");e.target.value="";return;}
-  if(f.size>5*1024*1024){alert("Photo trop lourde (5 Mo max).");e.target.value="";return;}
-  selectedChannelFile=f;
-  if(channelPreviewURL) URL.revokeObjectURL(channelPreviewURL);
-  channelPreviewURL=URL.createObjectURL(f);
-  const img=document.getElementById("previewChannelImg");
-  img.src=channelPreviewURL; img.style.display="block";
-  document.getElementById("chooseChannelTxt").textContent="Photo choisie ✅ - Cliquer pour changer";
-};
-
-// ===== STATUTS : une ligne par personne =====
-const profiles={}; let showAll=false;
-const AVATAR=n=>"https://ui-avatars.com/api/?name="+encodeURIComponent(n||"G")+"&background=087bff&color=fff";
-const $=id=>document.getElementById(id);
-
 function listenStatuses(){
- let version=0;
  onValue(ref(db,"statuses"),async snap=>{
-  const mine=++version;
-  try{
-   const rows=[];
-   for(const [uid,items] of Object.entries(snap.val()||{})){
-    for(const [id,s] of Object.entries(items||{})){
-     const ts=Number(s&&s.createdAt)||0;
-     if(ts&&Date.now()-ts<86400000) rows.push({...s,uid,id,createdAt:ts});
-    }
+  if(!snap.exists()){list.innerHTML='<div class="empty"><b>◉</b>Aucun statut pour le moment.</div>';count.textContent="0 statut";return}
+  const rows=[]; const data=snap.val();
+  for(const [uid,items] of Object.entries(data)){
+   if(!items||typeof items!=="object")continue;
+   for(const [id,s] of Object.entries(items)){
+    if(!s||Date.now()-Number(s.createdAt||0)>86400000)continue; // 24H
+    rows.push({uid,id,...s});
    }
-   for(const uid of [...new Set(rows.map(x=>x.uid))].filter(u=>!profiles[u])){
-     try{const p=await get(ref(db,"users/"+uid)); profiles[uid]=p.val()||{};}catch(e){profiles[uid]={};}
-   }
-   if(mine!==version)return;
-   currentRows=rows.sort((a,b)=>a.createdAt-b.createdAt);
-   renderList();
-  }catch(e){ list.innerHTML='<div class="empty">Erreur d\'affichage : '+esc(e.message)+'</div>'; }
+  }
+  rows.sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));
+  currentRows=rows;
+  count.textContent=rows.length+(rows.length>1?" statuts":" statut");
+  if(!rows.length){list.innerHTML='<div class="empty"><b>◉</b>Aucun statut récent.</div>';return}
+  const profiles={};
+  await Promise.all([...new Set(rows.map(x=>x.uid))].map(async uid=>{ try{const p=await get(ref(db,"users/"+uid));profiles[uid]=p.exists()?p.val():{}}catch(e){profiles[uid]={}} }));
+  list.innerHTML="";
+  rows.forEach(s=>{
+   const p=profiles[s.uid]||{};
+   const name=s.displayName||p.displayName||[p.prenom,p.nom].filter(Boolean).join(" ")||p.nom||"Utilisateur GENESIX";
+   const photo=s.photoURL||p.photoURL||p.photo||"https://ui-avatars.com/api/?name=G&background=087bff&color=fff";
+   const likes=s.likes||{}; const views=s.views||{};
+   const liked=!!(likes[me.uid]);
+   const viewCount=Object.keys(views).length;
+   const card=document.createElement("article");
+   card.className="status-card";
+   card.innerHTML=`
+    <div class="status-user">
+     <img class="avatar" src="${esc(photo)}" alt="">
+     <div class="info"><strong>${esc(name)}</strong><p>${esc(ago(s.createdAt))} • Reste ${Math.max(0,24-Math.floor((Date.now()-s.createdAt)/3600000))}h</p></div>
+    </div>
+    ${s.text?`<div class="status-content">${esc(s.text)}</div>`:""}
+    ${s.imageURL?(s.mediaType==="video"?`<video class="status-video" src="${esc(s.imageURL)}" controls playsinline preload="metadata"></video>`:`<img class="status-image" src="${esc(s.imageURL)}" alt="Statut">`):""}
+    <div class="status-actions">
+     <button class="like ${liked?"liked":""}">${liked?"♥":"♡"} J'aime</button>
+     <button class="views">👁️ ${viewCount}</button>
+     <small>${Object.keys(likes).length} J'aime • ${viewCount} vues</small>
+    </div>`;
+   // 👁️ CLIQUER IMAGE = VOIR + COMPTER VUE
+   const imgEl=card.querySelector(".status-image");
+   const vidEl=card.querySelector(".status-video");
+   if(vidEl) vidEl.addEventListener("play",()=>addView(s.uid,s.id),{once:true});
+   if(imgEl) imgEl.onclick=()=>{ addView(s.uid,s.id); document.getElementById("fullImg").src=s.imageURL; document.getElementById("full").classList.add("show"); };
+   // 👁️ CLIQUER BOUTON VUES = VOIR QUI A VU + QUI A AIMÉ
+   card.querySelector(".views").onclick=()=>showViews(s);
+   card.querySelector(".like").addEventListener("click",()=>toggleLike(s.uid,s.id,liked));
+   list.appendChild(card);
+   // ✅ On compte la vue automatiquement quand le statut s'affiche, sauf si c'est mon propre statut
+   if(s.uid!==me.uid && !views[me.uid]) addView(s.uid,s.id);
+  });
  },e=>{ list.innerHTML='<div class="empty">Impossible de charger les statuts.</div>'; });
 }
 
-function nameOf(uid,s){const p=profiles[uid]||{};return (s&&s.displayName)||p.displayName||[p.prenom,p.nom].filter(Boolean).join(" ")||"Utilisateur GENESIX"}
-function photoOf(uid,s){const p=profiles[uid]||{};return (s&&s.photoURL)||p.photoURL||p.photo||AVATAR(nameOf(uid,s))}
-function when(ts){
-  const d=Date.now()-ts;
-  if(d<60000)return "À l'instant";
-  if(d<3600000){const m=Math.floor(d/60000);return "il y a "+m+" minute"+(m>1?"s":"")}
-  const t=new Date(ts),h=t.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
-  return t.toDateString()===new Date().toDateString()?h:"Hier, "+h;
-}
-const seen=s=>s.uid===me.uid||!!s.views?.[me.uid];
-
-/* Anneau coupé en autant de parts qu'il y a de statuts : bleu = pas encore vu */
-function ring(items){
-  const n=items.length, step=360/n, gap=n>1?Math.min(8,step/3):0;
-  const parts=items.map((s,i)=>{const c=seen(s)&&s.uid!==me.uid?"#66738a":"#00cfff";return `${c} ${i*step}deg ${(i+1)*step-gap}deg, transparent ${(i+1)*step-gap}deg ${(i+1)*step}deg`});
-  const last=items[n-1];
-  let inner;
-  if(last.imageURL){
-    /* Cloudinary fournit la miniature d'une vidéo en changeant l'extension */
-    const src=last.mediaType==="video"?last.imageURL.replace(/\.[a-z0-9]+$/i,".jpg"):last.imageURL;
-    inner=`<img src="${esc(src)}" alt="">`;
-  } else inner=`<span>${esc(String(last.text||"").slice(0,70))}</span>`;
-  return `<div class="ring" style="background:conic-gradient(${parts.join(",")})"><div class="in">${inner}</div></div>`;
-}
-
-function row(html,onclick){const d=document.createElement("div");d.className="row";d.innerHTML=html;d.onclick=onclick;return d}
-
-function renderList(){
-  const groups={};
-  currentRows.forEach(s=>(groups[s.uid]=groups[s.uid]||[]).push(s));
-
-  const own=groups[me.uid];
-  const myPhoto=profile.photoURL||profile.photo||AVATAR(profile.displayName);
-  $("myRow").replaceChildren(row(
-    (own?ring(own):`<div class="ring"><div class="in"><img src="${esc(myPhoto)}" alt=""></div><span class="add-badge">+</span></div>`)+
-    `<div class="txt"><strong>Mon statut</strong><p>${own?esc(when(own[own.length-1].createdAt)):"Ajouter un statut"}</p></div>`,
-    ()=>own?openViewer(own):openModal()));
-
-  const others=Object.entries(groups).filter(([uid])=>uid!==me.uid).map(([,items])=>items)
-    .sort((a,b)=>b[b.length-1].createdAt-a[a.length-1].createdAt);
-  const recent=others.filter(g=>g.some(s=>!seen(s))), old=others.filter(g=>g.every(seen));
-
-  list.innerHTML="";
-  if(!others.length){list.innerHTML='<div class="empty">Aucun statut récent de vos contacts.</div>';return}
-  let left=showAll?Infinity:3, hidden=0;
-  [["Mises à jour récentes",recent],["Mises à jour vues",old]].forEach(([title,set])=>{
-    if(!set.length)return;
-    const shown=set.slice(0,Math.max(0,left)); left-=shown.length; hidden+=set.length-shown.length;
-    if(!shown.length)return;
-    const h=document.createElement("div");h.className="sub-title";h.textContent=title;list.appendChild(h);
-    shown.forEach(items=>{
-      const last=items[items.length-1];
-      list.appendChild(row(ring(items)+`<div class="txt"><strong>${esc(nameOf(last.uid,last))}</strong><p>${esc(when(last.createdAt))}</p></div>`,()=>openViewer(items)));
-    });
-  });
-  if(hidden){
-    const b=document.createElement("button");b.className="more";b.textContent="⌄  Voir "+hidden+" de plus";
-    b.onclick=()=>{showAll=true;renderList()};list.appendChild(b);
-  }
-}
-
-// ===== LECTURE D'UN STATUT =====
-let story=[], index=0, timer=null;
-function openViewer(items){
-  story=items.map(s=>({...s,likes:{...(s.likes||{})}}));
-  index=Math.max(0,story.findIndex(s=>!seen(s)));
-  $("viewer").classList.add("show");
-  showStory();
-}
-function closeViewer(){clearTimeout(timer);$("vMedia").replaceChildren();$("viewer").classList.remove("show")}
-function step(d){
-  index+=d;
-  if(index>=story.length)return closeViewer();
-  index=Math.max(0,index);
-  showStory();
-}
-function progress(i,seconds){
-  const bar=$("vBars").children[i]?.firstChild;
-  if(!bar)return;
-  bar.style.transition="none";bar.style.width="0";bar.offsetWidth;
-  bar.style.transition="width "+seconds+"s linear";bar.style.width="100%";
-}
-function likeButton(s){
-  const b=$("vAction"),liked=!!s.likes[me.uid];
-  b.className="v-action"+(liked?" liked":"");
-  b.textContent=(liked?"♥":"♡")+" J'aime";
-}
-function showStory(){
-  clearTimeout(timer);
-  const s=story[index], i=index;
-  $("vBars").innerHTML=story.map((_,n)=>`<i><b style="width:${n<i?100:0}%"></b></i>`).join("");
-  $("vPhoto").src=photoOf(s.uid,s);
-  $("vName").textContent=s.uid===me.uid?"Mon statut":nameOf(s.uid,s);
-  $("vTime").textContent=when(s.createdAt);
-  $("vCaption").textContent=s.imageURL?(s.text||""):"";
-  let el;
-  if(s.imageURL&&s.mediaType==="video"){
-    el=document.createElement("video");el.src=s.imageURL;el.playsInline=true;el.autoplay=true;el.controls=true;
-    el.onloadedmetadata=()=>{if(isFinite(el.duration))progress(i,el.duration)};
-    el.onended=()=>step(1);
-  } else {
-    if(s.imageURL){el=document.createElement("img");el.src=s.imageURL;el.alt="Statut"}
-    else{el=document.createElement("div");el.className="only-text";el.textContent=s.text||""}
-    progress(i,6);timer=setTimeout(()=>step(1),6000);
-  }
-  $("vMedia").replaceChildren(el);
-  if(s.uid===me.uid){
-    $("vAction").className="v-action";
-    $("vAction").textContent="👁️ "+Object.keys(s.views||{}).length+" vues";
-    $("vAction").onclick=()=>{clearTimeout(timer);el.pause&&el.pause();showViews(currentRows.find(r=>r.id===s.id)||s)};
-  } else {
-    likeButton(s);
-    $("vAction").onclick=()=>{
-      const liked=!!s.likes[me.uid];
-      toggleLike(s.uid,s.id,liked);
-      if(liked)delete s.likes[me.uid];else s.likes[me.uid]=true;
-      likeButton(s);
-    };
-    addView(s.uid,s.id);
-  }
-}
-$("vClose").onclick=closeViewer;$("vPrev").onclick=()=>step(-1);$("vNext").onclick=()=>step(1);
-
+// ✅ ENREGISTRER VUE
 async function addView(uid,id){
-  const row=currentRows.find(r=>r.uid===uid&&r.id===id);
-  if(uid===me.uid||row?.views?.[me.uid])return;
   try{
     const name=profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||"Utilisateur";
     const photo=profile.photoURL||profile.photo||"";
     await update(ref(db,`statuses/${uid}/${id}/views/${me.uid}`),{name,photo,at:Date.now()});
   }catch(e){}
 }
+
 async function toggleLike(uid,id,liked){
  try{
   const likeRef=ref(db,`statuses/${uid}/${id}/likes/${me.uid}`);
@@ -411,6 +276,8 @@ async function toggleLike(uid,id,liked){
   else await set(likeRef,{createdAt:Date.now(),name:profile.displayName||"",photo:profile.photoURL||profile.photo||""});
  }catch(e){alert("Impossible d'aimer : "+e.message)}
 }
+
+// ✅ MONTRER QUI A VU + QUI A AIMÉ
 function showViews(s){
   const views=s.views||{}, likes=s.likes||{};
   const modal=document.getElementById("viewsModal");
@@ -424,6 +291,7 @@ function showViews(s){
       html+=`<div class="viewer-row"><img src="${esc(v.photo||"https://ui-avatars.com/api/?name=G&background=087bff&color=fff")}"><div><b>${esc(v.name||"Utilisateur")}</b><small>${ago(v.at)}</small></div><span class="tag ${liked?"liked":""}">${liked?"❤️ A aimé":"👁️ A vu"}</span></div>`;
     });
   }
+  // Ceux qui ont aimé mais pas vu (rare)
   Object.entries(likes).forEach(([uid,l])=>{
     if(views[uid]) return;
     html+=`<div class="viewer-row"><img src="${esc(l.photo||"https://ui-avatars.com/api/?name=G&background=087bff&color=fff")}"><div><b>${esc(l.name||"Utilisateur")}</b><small>A aimé</small></div><span class="tag liked">❤️ A aimé</span></div>`;
@@ -431,6 +299,7 @@ function showViews(s){
   document.getElementById("viewsList").innerHTML=html;
   modal.classList.add("show");
 }
+
 window.publishStatus=async()=>{
  const text=document.getElementById("statusText").value.trim();
  const btn=document.getElementById("publishBtn");
@@ -441,8 +310,7 @@ window.publishStatus=async()=>{
   if(selectedPhotoFile){
     mediaType=selectedPhotoFile.type.startsWith("video/")?"video":"image";
     btn.textContent=mediaType==="video"?"Téléversement de la vidéo... (patiente)":"Téléversement de la photo...";
-    const label=btn.textContent;
-    imageURL=await uploadUserFile(selectedPhotoFile,"statuses",p=>{btn.textContent=label+" "+p+" %"});
+    imageURL=await uploadUserFile(selectedPhotoFile,"statuses");
   }
   const newRef=push(ref(db,"statuses/"+me.uid));
   await set(newRef,{ text, imageURL, mediaType, createdAt:Date.now(), expiresAt:Date.now()+86400000, displayName:profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||profile.nom||me.displayName||"Utilisateur", photoURL:profile.photoURL||profile.photo||"", views:{}, likes:{} });
@@ -453,66 +321,35 @@ window.publishStatus=async()=>{
   document.getElementById("previewVid").removeAttribute("src");document.getElementById("previewVid").style.display="none";
   document.getElementById("chooseTxt").textContent="📷 Choisir une photo ou une vidéo";
   closeModal();
- }catch(e){alert("Publication impossible : "+(e.code||e.message));}
+ }catch(e){console.error("Publication statut:",e);alert("Publication impossible : "+(e.code||e.message)+"\nVérifie les règles Realtime Database et Storage.");}
  finally{btn.disabled=false;btn.textContent="Publier mon statut"}
 };
 
-// ===== CHAINES - PETITS CARRES =====
+// ===== CHAINES =====
 function listenChannels(){
-  const grid=document.getElementById("channelsGrid");
-  const cCount=document.getElementById("channelCount");
-  onValue(ref(db,"channels"),snap=>{
-    grid.innerHTML="";
-    if(!snap.exists()){
-      grid.innerHTML='<div class="empty"><b>📢</b>Aucune chaîne pour le moment.<br>Crée la première !</div>';
-      cCount.textContent="0 chaîne";
-      return;
-    }
-    const rows=[];
-    Object.entries(snap.val()).forEach(([id,c])=>{ if(c&&typeof c==="object") rows.push({id,...c}); });
-    rows.sort((a,b)=>Number(b.createdAt||0)-Number(a.createdAt||0));
-    cCount.textContent=rows.length+(rows.length>1?" chaînes":" chaîne");
-    rows.forEach(c=>{
-      const subs=c.subscribers?Object.keys(c.subscribers).length:0;
-      grid.appendChild(row(
-        `<div class="ring"><div class="in"><img src="${esc(c.photoURL||c.photo||AVATAR(c.name))}" alt=""></div></div>
-         <div class="txt"><strong>${esc(c.name||"Chaîne")}</strong><p>${esc(c.description||(subs+" abonné"+(subs>1?"s":"")))}</p></div>`,
-        ()=>location.href="chaine.html?id="+encodeURIComponent(c.id)));
-    });
-  });
+ const grid=document.getElementById("channelsGrid");
+ onValue(ref(db,"channels"),snap=>{
+  const rows=Object.values(snap.val()||{}).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));
+  document.getElementById("channelCount").textContent=rows.length+(rows.length>1?" chaînes":" chaîne");
+  grid.innerHTML=rows.map(c=>`<div class="channel-square"><img src="${esc(c.photoURL||"https://ui-avatars.com/api/?name="+encodeURIComponent(c.name||"C")+"&background=087bff&color=fff")}" alt=""><b>${esc(c.name||"Chaîne")}</b></div>`).join("");
+ },e=>{ grid.innerHTML='<div class="empty" style="grid-column:1/-1">Impossible de charger les chaînes.</div>'; });
 }
 
 window.createChannel=async()=>{
-  const name=document.getElementById("channelName").value.trim();
-  const desc=document.getElementById("channelDesc").value.trim();
-  const btn=document.getElementById("createChannelBtn");
-  if(!name){alert("Mets un nom pour ta chaîne.");return;}
-  btn.disabled=true; btn.textContent="Création...";
-  try{
-    let photoURL="";
-    if(selectedChannelFile){
-      btn.textContent="Téléversement photo...";
-      photoURL=await uploadUserFile(selectedChannelFile,"channels");
-    }
-    const newRef=push(ref(db,"channels"));
-    const ownerName=profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||"Utilisateur";
-    await set(newRef,{
-      name, description:desc, photoURL,
-      ownerId:me.uid, ownerName, ownerPhoto:profile.photoURL||profile.photo||"",
-      createdAt:Date.now(),
-      subscribers:{[me.uid]:{name:ownerName, at:Date.now()}}
-    });
-    document.getElementById("channelName").value="";
-    document.getElementById("channelDesc").value="";
-    selectedChannelFile=null;
-    document.getElementById("fileChannelPhoto").value="";
-    document.getElementById("previewChannelImg").removeAttribute("src");
-    document.getElementById("previewChannelImg").style.display="none";
-    document.getElementById("chooseChannelTxt").textContent="📷 Choisir une photo pour la chaîne";
-    closeChannelModal();
-    location.href='chaine.html?id='+newRef.key;
-  }catch(e){ alert("Création impossible : "+(e.code||e.message)); }
-  finally{ btn.disabled=false; btn.textContent="Créer ma chaîne"; }
+ const name=document.getElementById("channelName").value.trim();
+ const file=document.getElementById("channelPhoto").files[0];
+ const btn=document.getElementById("createChannelBtn");
+ if(!name){alert("Mets un nom pour ta chaîne.");return}
+ btn.disabled=true;btn.textContent="Création...";
+ try{
+  const photoURL=file?await uploadUserFile(file,"channels"):"";
+  await set(push(ref(db,"channels")),{name,photoURL,ownerId:me.uid,createdAt:Date.now()});
+  document.getElementById("channelName").value="";
+  document.getElementById("channelPhoto").value="";
+  document.getElementById("channelPhotoTxt").textContent="📷 Choisir une photo";
+  closeChannelModal();
+ }catch(e){alert("Création impossible : "+(e.code||e.message))}
+ finally{btn.disabled=false;btn.textContent="Créer ma chaîne"}
 };
 </script>
 <script src="./assets/js/icons.js" defer></script>
