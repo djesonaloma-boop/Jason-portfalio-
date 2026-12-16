@@ -54,7 +54,10 @@
       "userCalls": {
         "$uid": {
           ".read": "auth != null && auth.uid === $uid",
-          ".write": "auth != null && auth.uid === $uid"
+          ".write": "auth != null && auth.uid === $uid",
+          "$callId": {
+            ".write": "auth != null && (auth.uid === $uid || (!data.exists() && newData.child('otherUid').val() === auth.uid))"
+          }
         }
       },
       "media": {
@@ -93,9 +96,27 @@
           ".write": "auth != null && newData.child('members').child(auth.uid).val() === true && (!data.exists() || data.child('members').child(auth.uid).val() === true)",
           "messages": {
             "$mid": {
-              ".validate": "newData.hasChildren(['from','createdAt']) && newData.child('from').val() === auth.uid && ((newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 2000) || (newData.child('url').isString() && newData.child('url').val().length < 900000))"
+              ".validate": "newData.hasChildren(['from','createdAt']) && (data.exists() ? newData.child('from').val() === data.child('from').val() : newData.child('from').val() === auth.uid) && (!data.exists() || data.child('from').val() === auth.uid || (newData.child('text').val() === data.child('text').val() && newData.child('url').val() === data.child('url').val())) && (newData.child('url').isString() ? newData.child('url').val().beginsWith('https://') : (newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 2000))"
             }
           }
+        }
+      },
+      "presence": {
+        ".read": "auth != null",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid"
+        }
+      },
+      "incomingCalls": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && (auth.uid === $uid || (newData.exists() && newData.child('from').val() === auth.uid && (!data.exists() || data.child('from').val() === auth.uid || data.child('at').val() < now - 60000)) || (!newData.exists() && data.child('from').val() === auth.uid))"
+        }
+      },
+      "calls": {
+        "$callId": {
+          ".read": "auth != null && (data.child('from').val() === auth.uid || data.child('to').val() === auth.uid)",
+          ".write": "auth != null && ((!data.exists() && newData.child('from').val() === auth.uid) || data.child('from').val() === auth.uid || data.child('to').val() === auth.uid)"
         }
       }
     }

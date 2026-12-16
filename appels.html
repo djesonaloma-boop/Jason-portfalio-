@@ -56,7 +56,8 @@ button{cursor:pointer;font-family:inherit}.icon-btn{width:42px;height:42px;borde
 const t=localStorage.getItem("genesix_theme")||"dark";if(t==="white")document.body.classList.add("white");if(t==="black")document.body.classList.add("black");
 </script>
 <script type="module">
-import {auth,db,ref,onValue,onAuthStateChanged,get} from "./assets/js/firebase.js";
+import {auth,db,ref,onValue,onAuthStateChanged,get,update} from "./assets/js/firebase.js";
+import {startCall} from "./assets/js/calls.js";
 const list=document.getElementById("callList");let calls=[];let filter="all";let me=null;
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function dateLabel(ts){if(!ts)return "";const d=new Date(Number(ts));if(isNaN(d))return "";return d.toLocaleDateString("fr-FR")+" · "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}
@@ -76,7 +77,8 @@ function render(){
     <p class="${missed?"missed":""}">${direction} ${missed?"Appel manqué":c.status==="outgoing"?"Appel émis":"Appel reçu"} <span class="call-type">· ${type}</span></p>
     <p>${esc(dateLabel(c.createdAt))}</p>
    </div>
-   <button class="call-btn" title="Ouvrir la conversation" onclick="location.href='conversation.html?uid=${encodeURIComponent(c.otherUid||"")}'">${c.type==="video"?"▣":"☎"}</button>`;
+   <button class="call-btn" title="Rappeler">${c.type==="video"?"▣":"☎"}</button>`;
+  row.querySelector(".call-btn").onclick=()=>{if(c.otherUid)startCall(c.otherUid,c.type||"audio")};
   list.appendChild(row);
  });
 }
@@ -99,6 +101,8 @@ onAuthStateChanged(auth,user=>{
    try{const p=await get(ref(db,"users/"+uid));if(p.exists()){const v=p.val();calls.forEach(c=>{if(c.otherUid===uid){c.name=c.name||v.displayName||[v.prenom,v.nom].filter(Boolean).join(" ")||v.nom;c.photo=c.photo||v.photoURL||v.photo}})}}catch(e){}
   }));
   render();
+  const unseen={};calls.forEach(c=>{if(c.status==="missed"&&!c.seen)unseen[c.id+"/seen"]=true});
+  if(Object.keys(unseen).length)update(ref(db,"userCalls/"+user.uid),unseen).catch(()=>{});
  },err=>{console.error(err);list.innerHTML='<div class="empty">Impossible de charger les appels. Vérifiez les règles Firebase.</div>'});
 });
 </script>
