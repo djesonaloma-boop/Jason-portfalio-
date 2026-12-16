@@ -82,6 +82,18 @@ function beep() {
   o.start(); o.stop(audioCtx.currentTime + 0.8);
 }
 function ring() { stopRing(); beep(); ringLoop = setInterval(beep, 1600); }
+/* Tonalité entendue par celui qui appelle : « tuuut… tuuut… » */
+function tone() {
+  unlockAudio();
+  if (!audioCtx) return;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime;
+  o.frequency.value = 425;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.2, t + 0.05);
+  g.gain.setValueAtTime(0.2, t + 1.4); g.gain.linearRampToValueAtTime(0, t + 1.5);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t + 1.5);
+}
+function ringback() { stopRing(); tone(); ringLoop = setInterval(tone, 4000); }
 function stopRing() { clearInterval(ringLoop); ringLoop = null; if (navigator.vibrate) navigator.vibrate(0); }
 
 /* ---------- outils ---------- */
@@ -175,8 +187,13 @@ export async function startCall(other, type = "audio") {
     const person = await personOf(other);
     current.stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: type === "video" });
     if (call !== current) return current.stream.getTracks().forEach((t) => t.stop());
-    screen(person, type, "Appel en cours...", [button("✖", "Annuler", "no", () => hangUp())]);
+    screen(person, type, "Appel...", [button("✖", "Annuler", "no", () => hangUp())]);
     ui.local.srcObject = current.stream;
+    ringback();
+    /* En ligne : « Appel en cours » ; hors ligne : « Appel ». */
+    current.stops.push(watchPresence(other, (online) => {
+      if (call === current && !current.answered) ui.status.textContent = online ? "Appel en cours..." : "Appel...";
+    }));
 
     current.id = push(ref(db, "calls")).key;
     const path = "calls/" + current.id;
@@ -194,7 +211,6 @@ export async function startCall(other, type = "audio") {
     try { await set(ref(db, "incomingCalls/" + other), { callId: current.id, from: me, at: now }); }
     catch (e) { current.answered = false; return hangUp("Ligne occupée"); }
     if (call !== current) return;
-    ui.status.textContent = "Ça sonne...";
 
     current.stops.push(onValue(ref(db, path + "/status"), (s) => {
       if (call !== current) return;
@@ -205,6 +221,7 @@ export async function startCall(other, type = "audio") {
       if (!s.val() || call !== current || current.answered) return;
       current.answered = true;
       clearTimeout(current.timer);
+      stopRing();
       ui.status.textContent = "Connexion...";
       ui.buttons.replaceChildren(...liveButtons());
       await remoteDescription(current, s.val());
