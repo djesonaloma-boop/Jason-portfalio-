@@ -105,11 +105,6 @@ input[type=file]{display:none}
 .v-action{align-self:center;margin:6px 0 calc(18px + env(safe-area-inset-bottom));padding:11px 24px;border-radius:24px;border:0;background:#1e242e;color:#fff;font-size:15px}.v-action.liked{color:#ff5b82}
 #viewsModal{z-index:20}
 </style>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<script src="pwa.js" defer></script>
 </head>
 <body>
 <div class="app">
@@ -203,8 +198,9 @@ function closeChannelModal(){document.getElementById("channelModal").classList.r
 </script>
 
 <script type="module">
-import {auth,db,ref,onValue,onAuthStateChanged,get,push,set,update,uploadUserFile} from "./assets/js/firebase.js";
+import {auth,db,ref,onValue,onAuthStateChanged,get,push,set,update,uploadUserFile,loadFile} from "./assets/js/firebase.js";
 const list=document.getElementById("statusList");
+const boosted=s=>Number(s?.boost?.until||0)>Date.now();
 let me=null, profile={}, selectedPhotoFile=null, previewObjectURL="", currentRows=[];
 let selectedChannelFile=null, channelPreviewURL="";
 
@@ -221,15 +217,25 @@ onAuthStateChanged(auth,async user=>{
 
 // CHOISIR PHOTO STATUT
 document.getElementById("chooseBox").onclick=()=>document.getElementById("filePhoto").click();
-document.getElementById("filePhoto").onchange=e=>{
+document.getElementById("filePhoto").onchange=async e=>{
   const f=e.target.files[0]; if(!f) return;
   const isVideo=f.type.startsWith("video/");
   if(!isVideo&&!f.type.startsWith("image/")){alert("Choisis une photo ou une vidéo.");e.target.value="";return;}
   if(!isVideo&&f.size>15*1024*1024){alert("Image trop volumineuse (15 Mo maximum).");e.target.value="";return;}
   if(isVideo&&f.size>50*1024*1024){alert("Vidéo trop lourde (50 Mo maximum).");e.target.value="";return;}
-  selectedPhotoFile=f;
+  const publish=document.getElementById("publishBtn");
+  let copy;
+  publish.disabled=true;
+  try{copy=await loadFile(f)}
+  catch(err){
+    selectedPhotoFile=null;e.target.value="";
+    alert("Impossible de lire ce fichier. S'il est dans le cloud (Google Photos, Drive), télécharge-le d'abord sur ton téléphone puis choisis-le de nouveau.");
+    return;
+  }
+  finally{publish.disabled=false}
+  selectedPhotoFile=copy;
   if(previewObjectURL)URL.revokeObjectURL(previewObjectURL);
-  previewObjectURL=URL.createObjectURL(f);
+  previewObjectURL=URL.createObjectURL(copy);
   const img=document.getElementById("previewImg"), vid=document.getElementById("previewVid");
   if(isVideo){img.removeAttribute("src");img.style.display="none";vid.src=previewObjectURL;vid.style.display="block";}
   else{vid.removeAttribute("src");vid.style.display="none";img.src=previewObjectURL;img.style.display="block";}
@@ -238,13 +244,15 @@ document.getElementById("filePhoto").onchange=e=>{
 
 // CHOISIR PHOTO CHAINE
 document.getElementById("chooseChannelBox").onclick=()=>document.getElementById("fileChannelPhoto").click();
-document.getElementById("fileChannelPhoto").onchange=e=>{
+document.getElementById("fileChannelPhoto").onchange=async e=>{
   const f=e.target.files[0]; if(!f) return;
   if(!f.type.startsWith("image/")){alert("Choisis une photo.");e.target.value="";return;}
   if(f.size>5*1024*1024){alert("Photo trop lourde (5 Mo max).");e.target.value="";return;}
-  selectedChannelFile=f;
+  let copy;
+  try{copy=await loadFile(f)}catch(err){alert("Impossible de lire cette photo. Télécharge-la d'abord sur ton téléphone.");return}
+  selectedChannelFile=copy;
   if(channelPreviewURL) URL.revokeObjectURL(channelPreviewURL);
-  channelPreviewURL=URL.createObjectURL(f);
+  channelPreviewURL=URL.createObjectURL(copy);
   const img=document.getElementById("previewChannelImg");
   img.src=channelPreviewURL; img.style.display="block";
   document.getElementById("chooseChannelTxt").textContent="Photo choisie ✅ - Cliquer pour changer";
@@ -264,7 +272,7 @@ function listenStatuses(){
    for(const [uid,items] of Object.entries(snap.val()||{})){
     for(const [id,s] of Object.entries(items||{})){
      const ts=Number(s&&s.createdAt)||0;
-     if(ts&&Date.now()-ts<86400000) rows.push({...s,uid,id,createdAt:ts});
+     if(ts&&(Date.now()-ts<86400000||boosted(s))) rows.push({...s,uid,id,createdAt:ts});
     }
    }
    for(const uid of [...new Set(rows.map(x=>x.uid))].filter(u=>!profiles[u])){
@@ -316,7 +324,7 @@ function renderList(){
     ()=>own?openViewer(own):openModal()));
 
   const others=Object.entries(groups).filter(([uid])=>uid!==me.uid).map(([,items])=>items)
-    .sort((a,b)=>b[b.length-1].createdAt-a[a.length-1].createdAt);
+    .sort((a,b)=>Number(b.some(boosted))-Number(a.some(boosted))||b[b.length-1].createdAt-a[a.length-1].createdAt);
   const recent=others.filter(g=>g.some(s=>!seen(s))), old=others.filter(g=>g.every(seen));
 
   list.innerHTML="";
@@ -329,7 +337,7 @@ function renderList(){
     const h=document.createElement("div");h.className="sub-title";h.textContent=title;list.appendChild(h);
     shown.forEach(items=>{
       const last=items[items.length-1];
-      list.appendChild(row(ring(items)+`<div class="txt"><strong>${esc(nameOf(last.uid,last))}</strong><p>${esc(when(last.createdAt))}</p></div>`,()=>openViewer(items)));
+      list.appendChild(row(ring(items)+`<div class="txt"><strong>${esc(nameOf(last.uid,last))}</strong><p>${items.some(boosted)?"🚀 Sponsorisé · ":""}${esc(when(last.createdAt))}</p></div>`,()=>openViewer(items)));
     });
   });
   if(hidden){
@@ -436,6 +444,18 @@ function showViews(s){
   document.getElementById("viewsList").innerHTML=html;
   modal.classList.add("show");
 }
+async function smallImage(file){
+ const bmp=await createImageBitmap(file);
+ for(const [side,q] of [[900,.65],[720,.55],[540,.5]]){
+  const k=Math.min(1,side/Math.max(bmp.width,bmp.height));
+  const c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(bmp.width*k));c.height=Math.max(1,Math.round(bmp.height*k));
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+  const url=c.toDataURL("image/jpeg",q);
+  if(url.length<200000)return url;
+ }
+ throw new Error("Photo trop lourde pour le mode léger. Réessaie avec une meilleure connexion.");
+}
 window.publishStatus=async()=>{
  const text=document.getElementById("statusText").value.trim();
  const btn=document.getElementById("publishBtn");
@@ -447,7 +467,14 @@ window.publishStatus=async()=>{
     mediaType=selectedPhotoFile.type.startsWith("video/")?"video":"image";
     btn.textContent=mediaType==="video"?"Téléversement de la vidéo... (patiente)":"Téléversement de la photo...";
     const label=btn.textContent;
-    imageURL=await uploadUserFile(selectedPhotoFile,"statuses",p=>{btn.textContent=label+" "+p+" %"});
+    try{
+      imageURL=await uploadUserFile(selectedPhotoFile,"statuses",p=>{btn.textContent=label+" "+p+" %"});
+    }catch(err){
+      /* Cloudinary injoignable : la photo est réduite et enregistrée avec le statut. */
+      if(!err.network||mediaType!=="image")throw err;
+      btn.textContent="Envoi en mode léger...";
+      imageURL=await smallImage(selectedPhotoFile);
+    }
   }
   const newRef=push(ref(db,"statuses/"+me.uid));
   await set(newRef,{ text, imageURL, mediaType, createdAt:Date.now(), expiresAt:Date.now()+86400000, displayName:profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||profile.nom||me.displayName||"Utilisateur", photoURL:profile.photoURL||profile.photo||"", views:{}, likes:{} });

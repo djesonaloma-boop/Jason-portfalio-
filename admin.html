@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Administration</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;font-size:14px}
+main{max-width:700px;margin:auto;padding:14px 14px 50px}
+header{position:sticky;top:0;z-index:5;background:#0b1425;border-bottom:1px solid #1d3b57}
+header h1{font-size:17px;padding:14px}header h1 span{color:#00cfff}
+nav{display:flex;gap:7px;overflow-x:auto;padding:0 10px 10px}
+button{font:inherit;cursor:pointer;border:1px solid #29445e;background:#101e34;color:#f4f8ff;border-radius:10px;padding:9px 12px}
+button.on,button.go{background:linear-gradient(90deg,#0077ff,#00cfff);border:0;color:#00111d;font-weight:bold}
+button.red{color:#ff7b8b;border-color:#ff7b8b55}
+nav button{white-space:nowrap}
+input,textarea{width:100%;padding:12px;margin:6px 0;background:#071323;border:1px solid #29445e;border-radius:10px;color:#fff;font:inherit}
+.card{background:#0c1b2d;border:1px solid #1d3b57;border-radius:14px;padding:13px;margin:10px 0;overflow-wrap:anywhere}
+.card small,.muted{color:#8ea6bf;font-size:12px;line-height:1.6}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats .card{margin:0;text-align:center}.stats b{display:block;font-size:28px;color:#00cfff}
+img.thumb,video.thumb{max-width:100%;max-height:200px;border-radius:10px;margin-top:8px;display:block}
+.center{max-width:390px;margin:12vh auto;padding:0 18px;text-align:center}
+.center button{width:100%;margin-top:8px}
+label.check{display:flex;gap:10px;align-items:center;margin:12px 0}label.check input{width:auto}
+code{background:#071323;padding:3px 6px;border-radius:6px;user-select:all}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="center" id="gate">
+  <h2>🔐 Administration GENESIX</h2>
+  <form id="codeForm">
+    <input id="code" type="password" placeholder="Code d'accès" autocomplete="off" required>
+    <button class="go">Entrer</button>
+  </form>
+  <form id="loginForm" hidden>
+    <p class="muted">Connecte-toi avec ton compte GENESIX administrateur.</p>
+    <input id="email" type="email" placeholder="E-mail" autocomplete="email" required>
+    <input id="pass" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+    <button class="go">Se connecter</button>
+  </form>
+  <p class="muted" id="gateMsg" style="margin-top:14px"></p>
+</div>
+
+<div id="panel" hidden>
+  <header><h1>GENE<span>SIX</span> · Admin</h1><nav id="tabs"></nav></header>
+  <main id="view"></main>
+</div>
+
+<script type="module">
+import {auth,db,ref,get,set,update,push,remove,onValue,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,authErrorMessage} from "./assets/js/firebase.js";
+
+/* Empreinte du code d'accès. La vraie protection est dans les règles Firebase (genesix/admins). */
+const CODE_HASH="21d337bb9e5222d1acd9f404a44feb89a3ae1800d2547b9d1d6e533c9c16b351";
+
+const $=id=>document.getElementById(id);
+const DAY=86400000;
+const data={users:{},statuses:{},channels:{},reports:{},boostRequests:{},supportMessages:{},supportTickets:{},presence:{},bans:{},settings:{}};
+let unlocked=false,isAdmin=false,me=null,tab="accueil",search="",stops=[],denied="";
+try{unlocked=sessionStorage.getItem("gx_admin")==="1"}catch(e){}
+
+/* Construit un élément sans jamais injecter de HTML venant des utilisateurs */
+function h(tag,attrs={},...kids){
+  const el=document.createElement(tag);
+  Object.entries(attrs).forEach(([k,v])=>{if(k.startsWith("on"))el[k]=v;else if(v!==false&&v!=null)el.setAttribute(k,v)});
+  kids.flat().forEach(c=>{if(c!==null&&c!==undefined&&c!==false&&c!=="")el.append(c)});
+  return el;
+}
+const btn=(label,fn,cls)=>h("button",{class:cls||"",onclick:async e=>{
+  const b=e.currentTarget;b.disabled=true;
+  try{await fn()}catch(err){alert("Action impossible : "+(err.code||err.message))}
+  b.disabled=false;
+}},label);
+const card=(...k)=>h("div",{class:"card"},...k);
+const line=t=>h("div",{},h("small",{},t));
+const date=t=>t?new Date(t).toLocaleString("fr-FR"):"—";
+const list=o=>Object.entries(o||{}).filter(([,v])=>v&&typeof v==="object");
+const newest=a=>a.sort((x,y)=>(y[1].createdAt||0)-(x[1].createdAt||0));
+const nameOf=uid=>{const u=data.users[uid]||{};return u.displayName||[u.prenom,u.nom].filter(Boolean).join(" ")||u.email||uid||"—"};
+
+/* ---------- Accès ---------- */
+$("codeForm").onsubmit=async e=>{
+  e.preventDefault();
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode($("code").value));
+  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  if(hex!==CODE_HASH){$("gateMsg").textContent="Code incorrect.";return}
+  unlocked=true;try{sessionStorage.setItem("gx_admin","1")}catch(err){}
+  $("gateMsg").textContent="";gate();
+};
+$("loginForm").onsubmit=async e=>{
+  e.preventDefault();
+  try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("pass").value)}
+  catch(err){$("gateMsg").textContent=authErrorMessage(err)}
+};
+onAuthStateChanged(auth,user=>{me=user;gate()});
+
+async function gate(){
+  $("codeForm").hidden=unlocked;
+  $("loginForm").hidden=!unlocked||!!me;
+  $("panel").hidden=true;$("gate").hidden=false;
+  stops.forEach(s=>s());stops=[];
+  if(!unlocked||!me)return;
+  try{isAdmin=(await get(ref(db,"admins/"+me.uid))).val()===true}catch(e){isAdmin=false}
+  if(!isAdmin){
+    $("gateMsg").replaceChildren("Ce compte n'est pas encore administrateur. Dans Firebase → Realtime Database, crée ",
+      h("code",{},"genesix/admins/"+me.uid)," avec la valeur ",h("code",{},"true"),
+      " (type booléen), publie les nouvelles règles, puis recharge la page.",
+      h("div",{},btn("Changer de compte",()=>signOut(auth))));
+    return;
+  }
+  $("gate").hidden=true;$("panel").hidden=false;
+  Object.keys(data).forEach(key=>stops.push(onValue(ref(db,key),s=>{data[key]=s.val()||{};refresh()},
+    ()=>{denied="Accès refusé à « "+key+" » : publie les nouvelles règles Firebase.";refresh()})));
+}
+
+/* ---------- Actions ---------- */
+async function notify(uid,title,message){
+  await set(push(ref(db,"notifications/"+uid)),{title,message,type:"system",icon:"🛡️",createdAt:Date.now(),read:false});
+}
+async function warn(uid){
+  const m=prompt("Message d'avertissement à envoyer à "+nameOf(uid)+" :","Tu ne respectes pas les conditions d'utilisation de GENESIX.");
+  if(!m)return;
+  await notify(uid,"Avertissement GENESIX",m);alert("Avertissement envoyé.");
+}
+async function flag(uid){
+  const reason=prompt("Raison du signalement de "+nameOf(uid)+" (laisser vide pour retirer) :",data.users[uid]?.flag?.reason||"");
+  if(reason===null)return;
+  await set(ref(db,"users/"+uid+"/flag"),reason?{reason,at:Date.now()}:null);
+}
+async function block(uid){
+  if(uid===me.uid)return alert("Tu ne peux pas te bloquer toi-même.");
+  if(data.bans[uid]){
+    if(!confirm("Débloquer "+nameOf(uid)+" ?"))return;
+    await set(ref(db,"bans/"+uid),null);
+    await set(ref(db,"users/"+uid+"/blocked"),null);
+  }else{
+    const reason=prompt("Bloquer "+nameOf(uid)+". Raison :","Non-respect des conditions");
+    if(reason===null)return;
+    await set(ref(db,"bans/"+uid),{reason,at:Date.now(),by:me.uid});
+    await set(ref(db,"users/"+uid+"/blocked"),true);
+  }
+}
+async function removeUser(uid){
+  if(uid===me.uid)return alert("Tu ne peux pas te supprimer toi-même.");
+  if(!confirm("Supprimer le profil et les statuts de "+nameOf(uid)+" et bloquer le compte ? C'est définitif."))return;
+  await set(ref(db,"bans/"+uid),{reason:"Compte supprimé",at:Date.now(),by:me.uid,name:nameOf(uid),email:data.users[uid]?.email||""});
+  for(const path of ["statuses","publicProfiles","presence","users"]) await remove(ref(db,path+"/"+uid));
+  alert("Données supprimées. Pour effacer aussi l'identifiant de connexion : Firebase → Authentication → supprimer "+uid);
+}
+async function resetPassword(email){
+  if(!email)return alert("Aucune adresse e-mail.");
+  if(!confirm("Envoyer un e-mail de réinitialisation à "+email+" ?"))return;
+  await sendPasswordResetEmail(auth,email);alert("E-mail envoyé.");
+}
+async function rename(uid){
+  const n=prompt("Nouveau nom affiché :",nameOf(uid));
+  if(!n||!n.trim())return;
+  await update(ref(db,"users/"+uid),{displayName:n.trim()});
+}
+async function boost(uid,id,days){
+  if(!days)days=Number(prompt("Booster pendant combien de jours ?","1"));
+  if(!(days>0))return false;
+  await set(ref(db,`statuses/${uid}/${id}/boost`),{until:Date.now()+days*DAY,by:me.uid});
+  await notify(uid,"Statut boosté 🚀","Ton statut est mis en avant pendant "+days+" jour(s).");
+  return true;
+}
+const statusRows=()=>newest(list(data.statuses).flatMap(([uid,items])=>list(items).map(([id,s])=>[id,{...s,uid}])));
+
+async function setReport(id,status){await update(ref(db,"reports/"+id),{status,handledAt:Date.now()})}
+
+/* ---------- Pages ---------- */
+const userActions=uid=>h("div",{class:"actions"},
+  btn("⚠️ Avertir",()=>warn(uid)),
+  btn("🚩 Signaler",()=>flag(uid)),
+  btn("🔑 Réinitialiser mot de passe",()=>resetPassword(data.users[uid]?.email)),
+  btn("✏️ Renommer",()=>rename(uid)),
+  btn(data.bans[uid]?"✅ Débloquer":"⛔ Bloquer",()=>block(uid),data.bans[uid]?"":"red"),
+  btn("🗑️ Supprimer",()=>removeUser(uid),"red"));
+
+const pages={
+  accueil:["Accueil",()=>{
+    const users=list(data.users),pending=o=>list(o).filter(([,r])=>(r.status||"pending")==="pending").length;
+    const stat=(n,t)=>card(h("b",{},String(n)),h("small",{},t));
+    return [h("div",{class:"stats"},
+      stat(users.length,"Utilisateurs"),
+      stat(list(data.presence).filter(([,p])=>p.online===true).length,"En ligne"),
+      stat(users.filter(([,u])=>Date.now()-(u.createdAt||0)<DAY).length,"Inscrits (24 h)"),
+      stat(Object.keys(data.bans).length,"Bloqués"),
+      stat(statusRows().filter(([,s])=>Date.now()-s.createdAt<DAY).length,"Statuts actifs"),
+      stat(list(data.channels).length,"Chaînes"),
+      stat(pending(data.reports),"Signalements à traiter"),
+      stat(Object.values(data.boostRequests).flatMap(o=>list(o)).filter(([,r])=>r.status==="pending").length,"Boosts à valider")),
+      h("div",{class:"actions"},btn("Quitter l'administration",async()=>{try{sessionStorage.removeItem("gx_admin")}catch(e){}unlocked=false;gate()}),
+        btn("Se déconnecter",()=>signOut(auth),"red"))];
+  }],
+  users:["Utilisateurs",()=>{
+    const box=h("div");
+    const fill=()=>{
+      const q=search.toLowerCase();
+      const found=newest(list(data.users)).filter(([uid,u])=>[nameOf(uid),u.email,u.telephone,uid].join(" ").toLowerCase().includes(q));
+      box.replaceChildren(h("p",{class:"muted"},found.length+" utilisateur(s)"),...found.slice(0,100).map(([uid,u])=>card(
+        h("b",{},(data.bans[uid]?"⛔ ":"")+(u.flag?"🚩 ":"")+nameOf(uid)),
+        line((u.email||"—")+" · "+(u.telephone||"—")),
+        line([u.ville,u.pays].filter(Boolean).join(", ")||"Lieu inconnu"),
+        line("Inscrit : "+date(u.createdAt)+" · Dernière connexion : "+date(u.lastLoginAt)),
+        u.flag?line("Signalé : "+u.flag.reason):null,
+        userActions(uid))));
+    };
+    fill();
+    return [h("input",{id:"search",placeholder:"Chercher un nom, e-mail, téléphone…",value:search,oninput:e=>{search=e.target.value;fill()}}),
+      btn("📢 Envoyer un message à tous",async()=>{
+        const m=prompt("Message à tous les utilisateurs :");
+        if(!m)return;
+        for(const uid of Object.keys(data.users)) await notify(uid,"Message de GENESIX",m);
+        alert("Message envoyé.");
+      },"go"),box];
+  }],
+  statuts:["Statuts",()=>statusRows().slice(0,100).map(([id,s])=>{
+    const boosted=(s.boost?.until||0)>Date.now();
+    const media=!s.imageURL?null:s.mediaType==="video"?h("video",{class:"thumb",src:s.imageURL,controls:"",preload:"none"}):h("img",{class:"thumb",src:s.imageURL,alt:""});
+    return card(h("b",{},nameOf(s.uid)),line(date(s.createdAt)+" · "+Object.keys(s.views||{}).length+" vues · "+Object.keys(s.likes||{}).length+" J'aime"),
+      h("div",{},s.text||""),media,boosted?line("🚀 Boosté jusqu'au "+date(s.boost.until)):null,
+      h("div",{class:"actions"},
+        btn(boosted?"Arrêter le boost":"🚀 Booster",()=>boosted?set(ref(db,`statuses/${s.uid}/${id}/boost`),null):boost(s.uid,id)),
+        btn("🗑️ Supprimer",async()=>{if(confirm("Supprimer ce statut ?"))await remove(ref(db,`statuses/${s.uid}/${id}`))},"red")));
+  })],
+  boosts:["Boosts",()=>newest(list(data.boostRequests).flatMap(([uid,o])=>list(o).map(([id,r])=>[id,{...r,uid}]))).map(([id,r])=>{
+    const path=`boostRequests/${r.uid}/${id}`;
+    return card(h("b",{},nameOf(r.uid)),line(r.plan+" · "+(r.price?r.price+" FC":"Sur demande")+" · "+r.paymentMethod+" "+(r.paymentPhone||"")),
+      h("div",{},r.statusInfo||""),line(date(r.createdAt)+" · État : "+r.status),
+      r.status==="pending"?h("div",{class:"actions"},
+        btn("✅ Paiement reçu : booster",async()=>{
+          const last=statusRows().find(([,s])=>s.uid===r.uid);
+          if(!last)return alert("Cet utilisateur n'a aucun statut.");
+          if(!confirm("Booster son dernier statut : « "+(last[1].text||"photo / vidéo")+" » ? (Pour en choisir un autre, va dans Statuts.)"))return;
+          const days={"24 heures":1,"3 jours":3,"7 jours":7}[r.plan];
+          if(await boost(r.uid,last[0],days))await update(ref(db,path),{status:"approved"});
+        },"go"),
+        btn("Refuser",async()=>{await update(ref(db,path),{status:"rejected"});await notify(r.uid,"Demande de boost","Ta demande de boost a été refusée.")},"red")):null);
+  })],
+  signalements:["Signalements",()=>newest(list(data.reports)).map(([id,r])=>{
+    const from=r.reporterUid||r.from;
+    const typed=String(r.target||"").replace(/^@/,"").trim().toLowerCase();
+    const target=r.to||(data.users[r.target]?r.target:list(data.users).find(([uid])=>typed&&nameOf(uid).toLowerCase()===typed)?.[0]);
+    return card(h("b",{},"🚨 "+(r.type||"Discussion")+" · "+(r.status||"pending")),line("Par : "+nameOf(from)+" · "+date(r.createdAt)),
+      line("Visé : "+(target?nameOf(target):r.target||"—")+(r.reference?" · Réf. "+r.reference:"")),
+      h("div",{},r.description||r.reason||""),
+      target?userActions(target):null,
+      h("div",{class:"actions"},btn("✔️ Traité",()=>setReport(id,"resolved")),
+        btn("Supprimer le signalement",async()=>{if(confirm("Supprimer ?"))await remove(ref(db,"reports/"+id))},"red")));
+  })],
+  chaines:["Chaînes",()=>newest(list(data.channels)).map(([id,c])=>card(h("b",{},c.name||"Chaîne"),
+    line("Par "+(c.ownerName||nameOf(c.ownerId))+" · "+Object.keys(c.subscribers||{}).length+" abonné(s)"),h("div",{},c.description||""),
+    h("div",{class:"actions"},btn("🗑️ Supprimer",async()=>{if(confirm("Supprimer cette chaîne ?"))await remove(ref(db,"channels/"+id))},"red"))))],
+  aide:["Messages d'aide",()=>newest(["supportMessages","supportTickets"].flatMap(node=>list(data[node]).flatMap(([uid,o])=>
+    /* supportMessages peut contenir des envois directs ou groupés par utilisateur */
+    list(o).map(([id,m])=>[id,{...m,uid,path:`${node}/${uid}/${id}`}])))).map(([,m])=>card(
+      h("b",{},m.title||m.subject||"Demande"),line(nameOf(m.uid)+" · "+date(m.createdAt)+" · "+(m.status||"")),h("div",{},m.message||""),
+      h("div",{class:"actions"},btn("↩️ Répondre",async()=>{
+        const a=prompt("Ta réponse :");if(!a)return;
+        await notify(m.uid,"Réponse de l'assistance",a);await update(ref(db,m.path),{status:"resolved"});
+      },"go"),btn("✔️ Résolu",()=>update(ref(db,m.path),{status:"resolved"})))))],
+  reglages:["Paramètres",()=>{
+    const s=data.settings,prices=s.boostPrices||{};
+    const check=(key,label,value)=>h("label",{class:"check"},h("input",{type:"checkbox",id:key,...(value?{checked:""}:{})}),label);
+    const num=(id,label,v)=>[line(label),h("input",{id,type:"number",min:"0",value:String(v)})];
+    return [card(
+      check("maintenance","🛠️ Mode maintenance (application fermée)",s.maintenance===true),
+      check("registrationsOpen","Autoriser les inscriptions",s.registrationsOpen!==false),
+      check("statusesEnabled","Autoriser la publication de statuts",s.statusesEnabled!==false),
+      check("channelsEnabled","Autoriser la création de chaînes",s.channelsEnabled!==false),
+      line("📢 Annonce affichée à tous (vide = aucune)"),h("textarea",{id:"announcement",maxlength:"200"},s.announcement||""),
+      num("p1","Prix boost 24 heures (FC)",prices["24 heures"]||1000),
+      num("p3","Prix boost 3 jours (FC)",prices["3 jours"]||2500),
+      num("p7","Prix boost 7 jours (FC)",prices["7 jours"]||5000),
+      h("div",{class:"actions"},btn("Enregistrer",async()=>{
+        await set(ref(db,"settings"),{
+          maintenance:$("maintenance").checked,registrationsOpen:$("registrationsOpen").checked,
+          statusesEnabled:$("statusesEnabled").checked,channelsEnabled:$("channelsEnabled").checked,
+          announcement:$("announcement").value.trim(),
+          boostPrices:{"24 heures":Number($("p1").value),"3 jours":Number($("p3").value),"7 jours":Number($("p7").value)}
+        });
+        alert("Paramètres enregistrés.");
+      },"go")))];
+  }]
+};
+
+function render(){
+  $("tabs").replaceChildren(...Object.entries(pages).map(([key,[label]])=>
+    h("button",{class:key===tab?"on":"",onclick:()=>{tab=key;render()}},label)));
+  const content=pages[tab][1]();
+  $("view").replaceChildren(...(denied?[card(denied)]:[]),...(content.length?content:[h("p",{class:"muted"},"Rien à afficher.")]));
+}
+/* Mise à jour en direct, sans effacer ce que tu es en train de taper */
+let pendingRender=null;
+function refresh(){
+  clearTimeout(pendingRender);
+  pendingRender=setTimeout(()=>{
+    const editing=$("view").contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName);
+    if(!editing&&!(tab==="reglages"&&$("maintenance")))render();
+  },150);
+}
+</script>
+</body>
+</html>

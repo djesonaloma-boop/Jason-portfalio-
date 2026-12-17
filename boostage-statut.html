@@ -29,11 +29,6 @@ button.primary{width:100%;padding:15px;background:linear-gradient(90deg,#0077ff,
 .info{font-size:11px;color:#829bb3;margin-top:12px}
 #result{font-size:13px;line-height:1.5;margin-top:12px}
 </style>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<script src="pwa.js" defer></script>
 </head>
 <body>
 <header><a class="back" href="profil.html">‹</a><strong>🚀 Boostage de statut</strong></header>
@@ -86,11 +81,23 @@ button.primary{width:100%;padding:15px;background:linear-gradient(90deg,#0077ff,
 </main>
 
 <script type="module">
-import {auth,db,ref,push,set,onAuthStateChanged} from "./assets/js/firebase.js";
+import {auth,db,ref,push,set,onValue,onAuthStateChanged} from "./assets/js/firebase.js";
 
 let user=null,plan="24 heures",price=1000;
 const result=document.getElementById("result");
 onAuthStateChanged(auth,u=>{user=u||null});
+
+/* Prix réglés depuis l'administration */
+onValue(ref(db,"settings/boostPrices"),s=>{
+ const prices=s.val()||{};
+ document.querySelectorAll(".plan").forEach(el=>{
+  const p=Number(prices[el.dataset.plan]);
+  if(!p)return;
+  el.dataset.price=p;
+  el.querySelector("b").textContent=p.toLocaleString("fr-FR")+" FC";
+  if(el.classList.contains("active")){price=p;document.getElementById("price").value=p.toLocaleString("fr-FR")+" FC"}
+ });
+},()=>{});
 
 document.querySelectorAll(".plan").forEach(el=>{
  el.addEventListener("click",()=>{

@@ -33,3 +33,12 @@ La clé privée du compte de service (dans `backend/firebase.js` de Davbot) n'a 
 - **Obligatoire** : publier le nouveau bloc `"genesix"` de `database.rules.genesix.json` dans Realtime Database → Règles (garder les règles Davbot hors de ce bloc).
 - Cloudinary : preset `genesix` en mode « Unsigned ». Pour ouvrir les PDF/ZIP : Settings → Security → « Allow delivery of PDF and ZIP files ».
 - Appels : sonnent quand GENESIX est ouvert. Application fermée : il faut un serveur de notifications push (non inclus). Sur réseau mobile, un serveur TURN peut être nécessaire (`assets/js/calls.js`, `ICE`).
+
+## Administration (admin.html)
+1. Realtime Database → Règles : remplacer le bloc `"genesix"` par celui de `database.rules.genesix.json` (garder les règles Davbot) puis Publier.
+2. Ouvrir `admin.html`, entrer le code d'accès, se connecter : la page affiche ton identifiant (UID).
+3. Realtime Database → Données : créer `genesix/admins/<UID>` = `true` (booléen), puis recharger.
+
+Le code d'accès seul ne protège rien (un site statique est lisible par tous) : ce sont les règles et `genesix/admins` qui protègent.
+Les mots de passe ne sont jamais lisibles (Firebase ne les fournit pas) : utiliser « Réinitialiser mot de passe ».
+« Supprimer » efface profil et statuts et bloque le compte ; l'identifiant de connexion se supprime dans Firebase → Authentication.
