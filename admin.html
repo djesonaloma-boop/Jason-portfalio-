@@ -41,9 +41,10 @@ code{background:#071323;padding:3px 6px;border-radius:6px;user-select:all}
   </form>
   <form id="loginForm" hidden>
     <p class="muted">Connecte-toi avec ton compte GENESIX administrateur.</p>
-    <input id="email" type="email" placeholder="E-mail" autocomplete="email" required>
-    <input id="pass" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+    <input id="email" type="email" value="djesonaloma@gmail.com" autocomplete="username" readonly required>
+    <input id="pass" type="password" placeholder="Mot de passe de ton compte" autocomplete="current-password" required>
     <button class="go">Se connecter</button>
+    <button type="button" id="forgot">Mot de passe oublié ou pas encore créé ?</button>
   </form>
   <p class="muted" id="gateMsg" style="margin-top:14px"></p>
 </div>
@@ -54,15 +55,18 @@ code{background:#071323;padding:3px 6px;border-radius:6px;user-select:all}
 </div>
 
 <script type="module">
-import {auth,db,ref,get,set,update,push,remove,onValue,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,authErrorMessage} from "./assets/js/firebase.js";
+import {auth,db,ref,get,set,update,push,remove,onValue,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,sendEmailVerification,authErrorMessage} from "./assets/js/firebase.js";
 
-/* Empreinte du code d'accès. La vraie protection est dans les règles Firebase (genesix/admins). */
+/* Seul ce compte peut administrer (la même adresse est écrite dans les règles Firebase). */
+const ADMIN_EMAIL="djesonaloma@gmail.com";
+
+/* Empreinte du code d'accès. La vraie protection est dans les règles Firebase. */
 const CODE_HASH="21d337bb9e5222d1acd9f404a44feb89a3ae1800d2547b9d1d6e533c9c16b351";
 
 const $=id=>document.getElementById(id);
 const DAY=86400000;
 const data={users:{},statuses:{},channels:{},reports:{},boostRequests:{},supportMessages:{},supportTickets:{},presence:{},bans:{},settings:{}};
-let unlocked=false,isAdmin=false,me=null,tab="accueil",search="",stops=[],denied="";
+let unlocked=false,me=null,tab="accueil",search="",stops=[],denied="";
 try{unlocked=sessionStorage.getItem("gx_admin")==="1"}catch(e){}
 
 /* Construit un élément sans jamais injecter de HTML venant des utilisateurs */
@@ -98,6 +102,12 @@ $("loginForm").onsubmit=async e=>{
   try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("pass").value)}
   catch(err){$("gateMsg").textContent=authErrorMessage(err)}
 };
+$("forgot").onclick=async()=>{
+  try{
+    await sendPasswordResetEmail(auth,ADMIN_EMAIL);
+    $("gateMsg").textContent="Si le compte existe, un e-mail a été envoyé à "+ADMIN_EMAIL+". Sinon, crée-le d'abord sur la page d'inscription.";
+  }catch(err){$("gateMsg").textContent=authErrorMessage(err)}
+};
 onAuthStateChanged(auth,user=>{me=user;gate()});
 
 async function gate(){
@@ -106,12 +116,17 @@ async function gate(){
   $("panel").hidden=true;$("gate").hidden=false;
   stops.forEach(s=>s());stops=[];
   if(!unlocked||!me)return;
-  try{isAdmin=(await get(ref(db,"admins/"+me.uid))).val()===true}catch(e){isAdmin=false}
-  if(!isAdmin){
-    $("gateMsg").replaceChildren("Ce compte n'est pas encore administrateur. Dans Firebase → Realtime Database, crée ",
-      h("code",{},"genesix/admins/"+me.uid)," avec la valeur ",h("code",{},"true"),
-      " (type booléen), publie les nouvelles règles, puis recharge la page.",
-      h("div",{},btn("Changer de compte",()=>signOut(auth))));
+  $("gateMsg").replaceChildren();
+  if(me.email!==ADMIN_EMAIL){
+    $("gateMsg").replaceChildren("Le compte "+me.email+" n'a pas accès à l'administration. ",
+      h("div",{},btn("Me connecter avec "+ADMIN_EMAIL,()=>signOut(auth),"go")));
+    return;
+  }
+  try{await me.reload();await me.getIdToken(true)}catch(e){}
+  if(!me.emailVerified){
+    $("gateMsg").replaceChildren("Confirme d'abord que cette adresse est bien à toi.",
+      h("div",{},btn("Envoyer l'e-mail de vérification",async()=>{await sendEmailVerification(me);alert("E-mail envoyé. Regarde aussi les spams.")},"go")),
+      h("div",{},btn("J'ai cliqué sur le lien",async()=>gate())));
     return;
   }
   $("gate").hidden=true;$("panel").hidden=false;

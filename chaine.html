@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Chaîne</title>
+<style>
+:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--border:rgba(0,207,255,.15)}
+body.white{--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef}
+body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;overflow-wrap:anywhere}
+.app{max-width:650px;margin:auto;padding-bottom:30px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:11px;padding:12px;background:var(--surface);border-bottom:1px solid var(--border)}
+header a{color:var(--primary);text-decoration:none;font-size:28px;padding:0 5px}
+header img{width:44px;height:44px;border-radius:14px;object-fit:cover}
+header div{flex:1;min-width:0}header b{display:block;font-size:16px}header small{color:var(--muted);font-size:12px}
+button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:12px;padding:10px 14px}
+button.primary{border:0;background:linear-gradient(135deg,#0077ff,#00cfff);color:#fff;font-weight:bold}
+button.red{color:#ff5b82}
+button:disabled{opacity:.6}
+.box,.post{margin:12px;padding:15px;background:var(--surface);border:1px solid var(--border);border-radius:17px}
+.box p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+textarea{width:100%;min-height:80px;padding:12px;margin-bottom:10px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:12px;font:inherit;resize:vertical}
+.post .txt{font-size:14px;line-height:1.6;white-space:pre-wrap}
+.post img,.post video,#preview>*{display:block;width:100%;max-height:420px;object-fit:contain;background:#000;border-radius:13px;margin:10px 0}
+.post footer{display:flex;align-items:center;gap:8px;margin-top:12px}
+.post footer small{margin-left:auto;color:var(--muted);font-size:11px}
+.post button.liked{color:#ff5b82}
+.empty{text-align:center;padding:45px 20px;color:var(--muted);line-height:1.7}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <a href="statut.html" aria-label="Retour">←</a>
+  <img id="photo" alt="">
+  <div><b id="name">Chargement...</b><small id="count"></small></div>
+</header>
+
+<section class="box" id="info" hidden>
+  <p id="desc"></p>
+  <div class="actions">
+    <button class="primary" id="follow"></button>
+    <button id="share">🔗 Partager</button>
+    <button id="edit" hidden>✏️ Modifier</button>
+    <button class="red" id="remove" hidden>🗑️ Supprimer la chaîne</button>
+    <button class="red" id="report">🚩 Signaler</button>
+  </div>
+</section>
+
+<section class="box" id="composer" hidden>
+  <textarea id="text" maxlength="2000" placeholder="Écris une publication..."></textarea>
+  <div id="preview"></div>
+  <input type="file" id="file" accept="image/*,video/*" hidden>
+  <div class="actions">
+    <button id="pick">📷 Photo ou vidéo</button>
+    <button class="primary" id="publish">Publier</button>
+  </div>
+</section>
+
+<div id="posts"></div>
+</div>
+
+<script type="module">
+import {auth,db,ref,get,set,update,push,remove,onValue,onAuthStateChanged,uploadUserFile,loadFile} from "./assets/js/firebase.js";
+
+(function(){const t=localStorage.getItem("genesix_theme");if(t==="white"||t==="black")document.body.classList.add(t)})();
+
+const $=id=>document.getElementById(id);
+const id=new URLSearchParams(location.search).get("id")||"";
+let me=null,channel=null,myName="Utilisateur",file=null,previewURL="",stop=null;
+
+function el(tag,props={},...kids){
+  const e=Object.assign(document.createElement(tag),props);
+  e.append(...kids.filter(Boolean));
+  return e;
+}
+const owner=()=>channel.ownerId===me.uid;
+const followers=()=>Object.keys(channel.subscribers||{}).length;
+const avatar=n=>"https://ui-avatars.com/api/?name="+encodeURIComponent(n||"G")+"&background=087bff&color=fff";
+async function attempt(fn){try{await fn()}catch(e){alert("Action impossible : "+(e.code||e.message))}}
+
+function missing(message){
+  channel=null;
+  $("name").textContent="Chaîne";$("count").textContent="";$("photo").hidden=true;
+  $("info").hidden=$("composer").hidden=true;
+  $("posts").replaceChildren(el("div",{className:"empty",textContent:message}));
+}
+
+onAuthStateChanged(auth,async user=>{
+  if(stop){stop();stop=null}
+  if(!user){location.replace("login.html");return}
+  me=user;
+  if(!/^[\w-]+$/.test(id))return missing("Chaîne introuvable.");
+  try{
+    const p=(await get(ref(db,"users/"+me.uid))).val()||{};
+    myName=p.displayName||[p.prenom,p.nom].filter(Boolean).join(" ")||myName;
+  }catch(e){}
+  stop=onValue(ref(db,"channels/"+id),snap=>{
+    const c=snap.val();
+    if(!c||!c.name)return missing("Cette chaîne n'existe plus.");
+    channel=c;render();
+  },()=>missing("Impossible de charger la chaîne. Vérifie les règles Firebase."));
+});
+
+function render(){
+  $("photo").hidden=false;
+  $("photo").src=channel.photoURL||avatar(channel.name);
+  $("name").textContent=channel.name;
+  $("count").textContent=followers()+" abonné"+(followers()>1?"s":"")+" · par "+(channel.ownerName||"Utilisateur");
+  $("desc").textContent=channel.description||"Aucune description.";
+  $("info").hidden=false;
+  $("composer").hidden=!owner();
+  $("edit").hidden=$("remove").hidden=!owner();
+  $("follow").hidden=$("report").hidden=owner();
+  const following=!!channel.subscribers?.[me.uid];
+  $("follow").textContent=following?"✓ Abonné (se désabonner)":"＋ S'abonner";
+
+  const posts=Object.entries(channel.posts||{}).filter(([,p])=>p&&p.createdAt).sort((a,b)=>b[1].createdAt-a[1].createdAt);
+  if(!posts.length){
+    $("posts").replaceChildren(el("div",{className:"empty",textContent:owner()?"Publie ton premier message.":"Aucune publication pour le moment."}));
+    return;
+  }
+  /* on garde les cartes déjà affichées pour ne pas couper une vidéo en lecture */
+  const old=new Map([...$("posts").children].map(c=>[c.dataset.id,c]));
+  const cards=posts.map(([pid,p])=>{
+    let card=old.get(pid);
+    if(!card){
+      card=el("article",{className:"post"});
+      card.dataset.id=pid;
+      if(p.text)card.append(el("div",{className:"txt",textContent:p.text}));
+      if(p.mediaURL)card.append(p.mediaType==="video"
+        ?el("video",{src:p.mediaURL,controls:true,playsInline:true,preload:"metadata"})
+        :el("img",{src:p.mediaURL,alt:"",loading:"lazy"}));
+      card.append(el("footer"));
+    }
+    const liked=!!p.likes?.[me.uid];
+    card.lastElementChild.replaceChildren(...[
+      el("button",{className:liked?"liked":"",textContent:(liked?"♥ ":"♡ ")+Object.keys(p.likes||{}).length,
+        onclick:()=>attempt(()=>set(ref(db,`channels/${id}/posts/${pid}/likes/${me.uid}`),liked?null:true))}),
+      owner()&&el("button",{className:"red",textContent:"🗑️",onclick:()=>{
+        if(confirm("Supprimer cette publication ?"))attempt(()=>remove(ref(db,`channels/${id}/posts/${pid}`)));
+      }}),
+      el("small",{textContent:new Date(p.createdAt).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})})
+    ].filter(Boolean));
+    return card;
+  });
+  /* on ne déplace que ce qui a changé */
+  const box=$("posts");
+  [...box.children].forEach(c=>{if(!cards.includes(c))c.remove()});
+  cards.forEach((c,i)=>{if(box.children[i]!==c)box.insertBefore(c,box.children[i]||null)});
+}
+
+$("follow").onclick=()=>attempt(()=>set(ref(db,`channels/${id}/subscribers/${me.uid}`),
+  channel.subscribers?.[me.uid]?null:{name:myName,at:Date.now()}));
+
+$("share").onclick=async()=>{
+  try{
+    if(navigator.share)await navigator.share({title:channel.name,url:location.href});
+    else{await navigator.clipboard.writeText(location.href);alert("Lien copié.")}
+  }catch(e){}
+};
+
+$("edit").onclick=()=>{
+  const name=prompt("Nom de la chaîne :",channel.name);
+  if(name===null||!name.trim())return;
+  const description=prompt("Description :",channel.description||"");
+  if(description===null)return;
+  attempt(()=>update(ref(db,"channels/"+id),{name:name.trim().slice(0,50),description:description.trim().slice(0,300)}));
+};
+
+$("remove").onclick=()=>{
+  if(!confirm("Supprimer définitivement cette chaîne et ses publications ?"))return;
+  attempt(async()=>{await remove(ref(db,"channels/"+id));location.replace("statut.html")});
+};
+
+$("report").onclick=()=>{
+  const reason=prompt("Pourquoi signaler cette chaîne ?");
+  if(!reason||!reason.trim())return;
+  attempt(async()=>{
+    await set(push(ref(db,"reports")),{reporterUid:me.uid,type:"channel",target:channel.ownerId||"",reference:id,
+      description:reason.trim(),status:"pending",createdAt:Date.now()});
+    alert("Signalement envoyé.");
+  });
+};
+
+function clearFile(){
+  file=null;$("file").value="";$("preview").replaceChildren();
+  if(previewURL)URL.revokeObjectURL(previewURL);
+  previewURL="";
+}
+$("pick").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+  const f=e.target.files[0];
+  if(!f)return;
+  clearFile();
+  const video=f.type.startsWith("video/");
+  if(!video&&!f.type.startsWith("image/"))return alert("Choisis une photo ou une vidéo.");
+  if(f.size>(video?50:15)*1024*1024)return alert(video?"Vidéo trop lourde (50 Mo maximum).":"Image trop volumineuse (15 Mo maximum).");
+  $("publish").disabled=true;
+  try{
+    file=await loadFile(f);
+    previewURL=URL.createObjectURL(file);
+    $("preview").replaceChildren(el(video?"video":"img",{src:previewURL,controls:video}));
+  }catch(err){
+    alert("Impossible de lire ce fichier. Télécharge-le d'abord sur ton téléphone puis réessaie.");
+  }
+  $("publish").disabled=false;
+};
+
+$("publish").onclick=async()=>{
+  const text=$("text").value.trim(),button=$("publish");
+  if(!text&&!file)return alert("Écris un message ou choisis une photo ou une vidéo.");
+  button.disabled=$("pick").disabled=true;
+  button.textContent="Publication...";
+  await attempt(async()=>{
+    let mediaURL="",mediaType="";
+    if(file){
+      mediaType=file.type.startsWith("video/")?"video":"image";
+      mediaURL=await uploadUserFile(file,"channels",p=>{button.textContent="Envoi "+p+" %"});
+    }
+    await set(push(ref(db,`channels/${id}/posts`)),{text,mediaURL,mediaType,createdAt:Date.now()});
+    $("text").value="";clearFile();
+  });
+  button.disabled=$("pick").disabled=false;
+  button.textContent="Publier";
+};
+</script>
+<script src="./assets/js/icons.js" defer></script>
+</body>
+</html>
