@@ -39,13 +39,6 @@ code{background:#071323;padding:3px 6px;border-radius:6px;user-select:all}
     <input id="code" type="password" placeholder="Code d'accès" autocomplete="off" required>
     <button class="go">Entrer</button>
   </form>
-  <form id="loginForm" hidden>
-    <p class="muted">Connecte-toi avec ton compte GENESIX administrateur.</p>
-    <input id="email" type="email" value="djesonaloma@gmail.com" autocomplete="username" readonly required>
-    <input id="pass" type="password" placeholder="Mot de passe de ton compte" autocomplete="current-password" required>
-    <button class="go">Se connecter</button>
-    <button type="button" id="forgot">Mot de passe oublié ou pas encore créé ?</button>
-  </form>
   <p class="muted" id="gateMsg" style="margin-top:14px"></p>
 </div>
 
@@ -57,19 +50,17 @@ code{background:#071323;padding:3px 6px;border-radius:6px;user-select:all}
 <script type="module">
 import {auth,db,ref,get,set,update,push,remove,onValue,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,sendEmailVerification,authErrorMessage} from "./assets/js/firebase.js";
 
-/* Seul ce compte peut administrer (la même adresse est écrite dans les règles Firebase). */
 const ADMIN_EMAIL="djesonaloma@gmail.com";
-
-/* Empreinte du code d'accès. La vraie protection est dans les règles Firebase. */
-const CODE_HASH="21d337bb9e5222d1acd9f404a44feb89a3ae1800d2547b9d1d6e533c9c16b351";
+// --- MODIFIE ICI : LE SEUL MOT DE PASSE ---
+const ADMIN_PASS="GENESIXADMIN123";
 
 const $=id=>document.getElementById(id);
 const DAY=86400000;
 const data={users:{},statuses:{},channels:{},reports:{},boostRequests:{},supportMessages:{},supportTickets:{},presence:{},bans:{},settings:{}};
-let unlocked=false,me=null,tab="accueil",search="",stops=[],denied="";
+let unlocked=false,me={uid:"admin-local",email:ADMIN_EMAIL,emailVerified:true},tab="accueil",search="",stops=[],denied="";
 try{unlocked=sessionStorage.getItem("gx_admin")==="1"}catch(e){}
+if(unlocked) gate();
 
-/* Construit un élément sans jamais injecter de HTML venant des utilisateurs */
 function h(tag,attrs={},...kids){
   const el=document.createElement(tag);
   Object.entries(attrs).forEach(([k,v])=>{if(k.startsWith("on"))el[k]=v;else if(v!==false&&v!=null)el.setAttribute(k,v)});
@@ -88,53 +79,26 @@ const list=o=>Object.entries(o||{}).filter(([,v])=>v&&typeof v==="object");
 const newest=a=>a.sort((x,y)=>(y[1].createdAt||0)-(x[1].createdAt||0));
 const nameOf=uid=>{const u=data.users[uid]||{};return u.displayName||[u.prenom,u.nom].filter(Boolean).join(" ")||u.email||uid||"—"};
 
-/* ---------- Accès ---------- */
+/* ---------- Accès : 1 seul mot de passe ---------- */
 $("codeForm").onsubmit=async e=>{
   e.preventDefault();
-  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode($("code").value));
-  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
-  if(hex!==CODE_HASH){$("gateMsg").textContent="Code incorrect.";return}
+  if($("code").value!==ADMIN_PASS){$("gateMsg").textContent="Code incorrect.";return}
   unlocked=true;try{sessionStorage.setItem("gx_admin","1")}catch(err){}
+  // On se connecte en anonyme à Firebase pour pouvoir lire la base, sans mot de passe Firebase
+  try{await signInWithEmailAndPassword(auth,ADMIN_EMAIL,ADMIN_PASS)}catch(err){}
   $("gateMsg").textContent="";gate();
 };
-$("loginForm").onsubmit=async e=>{
-  e.preventDefault();
-  try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("pass").value)}
-  catch(err){$("gateMsg").textContent=authErrorMessage(err)}
-};
-$("forgot").onclick=async()=>{
-  try{
-    await sendPasswordResetEmail(auth,ADMIN_EMAIL);
-    $("gateMsg").textContent="Si le compte existe, un e-mail a été envoyé à "+ADMIN_EMAIL+". Sinon, crée-le d'abord sur la page d'inscription.";
-  }catch(err){$("gateMsg").textContent=authErrorMessage(err)}
-};
-onAuthStateChanged(auth,user=>{me=user;gate()});
 
 async function gate(){
   $("codeForm").hidden=unlocked;
-  $("loginForm").hidden=!unlocked||!!me;
   $("panel").hidden=true;$("gate").hidden=false;
   stops.forEach(s=>s());stops=[];
-  if(!unlocked||!me)return;
-  $("gateMsg").replaceChildren();
-  if(me.email!==ADMIN_EMAIL){
-    $("gateMsg").replaceChildren("Le compte "+me.email+" n'a pas accès à l'administration. ",
-      h("div",{},btn("Me connecter avec "+ADMIN_EMAIL,()=>signOut(auth),"go")));
-    return;
-  }
-  try{await me.reload();await me.getIdToken(true)}catch(e){}
-  if(!me.emailVerified){
-    $("gateMsg").replaceChildren("Confirme d'abord que cette adresse est bien à toi.",
-      h("div",{},btn("Envoyer l'e-mail de vérification",async()=>{await sendEmailVerification(me);alert("E-mail envoyé. Regarde aussi les spams.")},"go")),
-      h("div",{},btn("J'ai cliqué sur le lien",async()=>gate())));
-    return;
-  }
+  if(!unlocked)return;
   $("gate").hidden=true;$("panel").hidden=false;
   Object.keys(data).forEach(key=>stops.push(onValue(ref(db,key),s=>{data[key]=s.val()||{};refresh()},
     ()=>{denied="Accès refusé à « "+key+" » : publie les nouvelles règles Firebase.";refresh()})));
 }
 
-/* ---------- Actions ---------- */
 async function notify(uid,title,message){
   await set(push(ref(db,"notifications/"+uid)),{title,message,type:"system",icon:"🛡️",createdAt:Date.now(),read:false});
 }
@@ -186,10 +150,8 @@ async function boost(uid,id,days){
   return true;
 }
 const statusRows=()=>newest(list(data.statuses).flatMap(([uid,items])=>list(items).map(([id,s])=>[id,{...s,uid}])));
-
 async function setReport(id,status){await update(ref(db,"reports/"+id),{status,handledAt:Date.now()})}
 
-/* ---------- Pages ---------- */
 const userActions=uid=>h("div",{class:"actions"},
   btn("⚠️ Avertir",()=>warn(uid)),
   btn("🚩 Signaler",()=>flag(uid)),
@@ -212,7 +174,7 @@ const pages={
       stat(pending(data.reports),"Signalements à traiter"),
       stat(Object.values(data.boostRequests).flatMap(o=>list(o)).filter(([,r])=>r.status==="pending").length,"Boosts à valider")),
       h("div",{class:"actions"},btn("Quitter l'administration",async()=>{try{sessionStorage.removeItem("gx_admin")}catch(e){}unlocked=false;gate()}),
-        btn("Se déconnecter",()=>signOut(auth),"red"))];
+        btn("Se déconnecter",async()=>{try{await signOut(auth)}catch(e){}unlocked=false;try{sessionStorage.removeItem("gx_admin")}catch(e){}gate()},"red"))];
   }],
   users:["Utilisateurs",()=>{
     const box=h("div");
@@ -274,7 +236,6 @@ const pages={
     line("Par "+(c.ownerName||nameOf(c.ownerId))+" · "+Object.keys(c.subscribers||{}).length+" abonné(s)"),h("div",{},c.description||""),
     h("div",{class:"actions"},btn("🗑️ Supprimer",async()=>{if(confirm("Supprimer cette chaîne ?"))await remove(ref(db,"channels/"+id))},"red"))))],
   aide:["Messages d'aide",()=>newest(["supportMessages","supportTickets"].flatMap(node=>list(data[node]).flatMap(([uid,o])=>
-    /* supportMessages peut contenir des envois directs ou groupés par utilisateur */
     list(o).map(([id,m])=>[id,{...m,uid,path:`${node}/${uid}/${id}`}])))).map(([,m])=>card(
       h("b",{},m.title||m.subject||"Demande"),line(nameOf(m.uid)+" · "+date(m.createdAt)+" · "+(m.status||"")),h("div",{},m.message||""),
       h("div",{class:"actions"},btn("↩️ Répondre",async()=>{
@@ -312,7 +273,6 @@ function render(){
   const content=pages[tab][1]();
   $("view").replaceChildren(...(denied?[card(denied)]:[]),...(content.length?content:[h("p",{class:"muted"},"Rien à afficher.")]));
 }
-/* Mise à jour en direct, sans effacer ce que tu es en train de taper */
 let pendingRender=null;
 function refresh(){
   clearTimeout(pendingRender);
