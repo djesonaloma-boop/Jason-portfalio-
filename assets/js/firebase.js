@@ -144,6 +144,8 @@ export function authErrorMessage(error) {
   const code = String((error && error.code) || "");
   const message = String((error && error.message) || "");
   const map = {
+    "genesix/closed": "Les inscriptions sont momentanément fermées.",
+    "genesix/blocked": "Ce compte a été bloqué.",
     "auth/invalid-email": "Adresse e-mail invalide.",
     "auth/user-disabled": "Ce compte a été désactivé.",
     "auth/user-not-found": "Aucun compte ne correspond à cette adresse e-mail.",
@@ -256,6 +258,14 @@ export async function loginWithEmail(email, password, remember = true) {
   const cred = await signInWithEmailAndPassword(auth, String(email).trim(), password);
   const user = cred.user;
   let profileMissing = false;
+  let banned = false;
+  try { banned = (await get(ref(db, "bans/" + user.uid))).exists(); } catch (e) {}
+  if (banned) {
+    await signOut(auth);
+    const err = new Error("Compte bloqué");
+    err.code = "genesix/blocked";
+    throw err;
+  }
   try {
     const snap = await get(ref(db, "users/" + user.uid));
     profileMissing = !snap.exists();
@@ -309,6 +319,13 @@ async function createMissingProfile(user) {
    (prenom, nom, dateNaissance, sexe, pays, ville, telephone, displayName…).
    ------------------------------------------------------------------------- */
 export async function registerWithEmail(profile, password) {
+  let open = true;
+  try { open = (await get(ref(db, "settings/registrationsOpen"))).val() !== false; } catch (e) {}
+  if (!open) {
+    const err = new Error("Inscriptions fermées");
+    err.code = "genesix/closed";
+    throw err;
+  }
   await setPersistence(auth, browserLocalPersistence);
   const cred = await createUserWithEmailAndPassword(auth, String(profile.email).trim(), password);
   const user = cred.user;
@@ -399,7 +416,7 @@ export async function uploadUserFile(file, folder = "media", onProgress) {
   if (file.size > maxMb * 1024 * 1024) throw new Error("Fichier trop volumineux (maximum " + maxMb + " Mo).");
 
   /* XMLHttpRequest (et non fetch) pour afficher le pourcentage envoyé. */
-  return new Promise((resolve, reject) => {
+  const send = () => new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`);
     if (onProgress) xhr.upload.onprogress = (e) => {
@@ -411,9 +428,28 @@ export async function uploadUserFile(file, folder = "media", onProgress) {
       if (xhr.status >= 200 && xhr.status < 300 && data.secure_url) resolve(data.secure_url);
       else reject(new Error("Cloudinary : " + ((data.error && data.error.message) || "envoi échoué (" + xhr.status + ")")));
     };
-    xhr.onerror = () => reject(new Error("Impossible de joindre Cloudinary (connexion coupée ou bloquée). Réessaie avec le Wi-Fi."));
+    xhr.onerror = () => {
+      const err = new Error("Impossible de joindre Cloudinary (connexion coupée ou bloquée). Réessaie avec le Wi-Fi.");
+      err.network = true;
+      reject(err);
+    };
     xhr.send(form);
   });
+  try {
+    return await send();
+  } catch (e) {
+    if (!e.network) throw e;
+    await new Promise((r) => setTimeout(r, 2000));
+    return send();
+  }
+}
+
+/* Lit tout de suite le fichier choisi en mémoire : sur Android, une photo stockée
+   dans le cloud (Google Photos…) peut devenir illisible au moment de l'envoi. */
+export async function loadFile(file) {
+  const data = await file.arrayBuffer();
+  if (!data.byteLength) throw new Error("Fichier vide");
+  return new File([data], file.name || "fichier", { type: file.type });
 }
 
 /* -------------------------------------------------------------------------
@@ -470,3 +506,48 @@ try {
 
 /* Appels : la sonnerie doit fonctionner sur toutes les pages connectées. */
 if (typeof document !== "undefined") import("./calls.js").catch((e) => console.warn("Appels indisponibles :", e));
+
+/* -------------------------------------------------------------------------
+   CONTRÔLES DE L'ADMINISTRATION (blocage, maintenance, annonce)
+   ------------------------------------------------------------------------- */
+let guardStops = [];
+function guardBox(id, css, text) {
+  let box = document.getElementById(id);
+  if (!text) { if (box) box.remove(); return; }
+  if (!box) {
+    box = document.createElement("div");
+    box.id = id;
+    box.style.cssText = css;
+    document.body.appendChild(box);
+  }
+  box.textContent = text;
+}
+
+if (typeof document !== "undefined" && !/admin\.html$/.test(location.pathname)) {
+  onAuthStateChanged(auth, async (user) => {
+    guardStops.forEach((stop) => stop());
+    guardStops = [];
+    if (!user) return;
+    let isAdmin = false;
+    try { isAdmin = (await get(ref(db, "admins/" + user.uid))).val() === true; } catch (e) {}
+
+    guardStops.push(onValue(ref(db, "bans/" + user.uid), async (s) => {
+      if (!s.exists()) return;
+      await signOut(auth);
+      alert("Ton compte GENESIX a été bloqué par l'administration.");
+      location.replace("login.html");
+    }, () => {}));
+
+    guardStops.push(onValue(ref(db, "settings"), (s) => {
+      const v = s.val() || {};
+      guardBox("gxMaintenance",
+        "position:fixed;inset:0;z-index:9999;background:#050914;color:#fff;display:grid;place-items:center;padding:30px;text-align:center;font:18px Arial",
+        v.maintenance && !isAdmin ? "🛠️ GENESIX est en maintenance. Reviens un peu plus tard." : "");
+      guardBox("gxAnnounce",
+        "position:fixed;top:0;left:0;right:0;z-index:9998;background:#0877ee;color:#fff;padding:9px 14px;text-align:center;font:13px Arial",
+        v.announcement ? "📢 " + v.announcement : "");
+      const box = document.getElementById("gxAnnounce");
+      if (box) box.onclick = () => box.remove();
+    }, () => {}));
+  });
+}
