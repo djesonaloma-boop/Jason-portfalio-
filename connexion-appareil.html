@@ -8,15 +8,27 @@
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
 :root{--bg:#050914;--surface:#0b1425;--surface2:#101d32;--cyan:#00d4ff;--blue:#0077ff;--text:#f4f8ff;--muted:#91a2ba;--border:rgba(0,212,255,.16)}
+/* === SYNC THEME GENESIX === */
+body.white{--bg:#f3f6fb;--surface:#ffffff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--border:rgba(0,0,0,.08)}
+body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--border:#292929}
+body.white .header{background:rgba(255,255,255,.9) !important}
+body.white .panel{background:#fff !important}
+body.white .mycode-box{background:#edf1f7 !important}
+body.white .input{background:#fff !important;color:#142033 !important}
+body.white .back, body.white .icon-btn{color:#142033 !important}
+body.black .header{background:rgba(0,0,0,.9) !important}
+body.black .panel{background:#101010 !important}
+body.black .mycode-box{background:#1b1b1b !important}
+body.black .input{background:#1b1b1b !important;color:#fff !important}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
 body{background:radial-gradient(circle at 50% 0%,rgba(0,119,255,.16),transparent 40%),var(--bg)}
 button,input{font:inherit}button{cursor:pointer}
 .header{height:65px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:rgba(5,9,20,.85);position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
-.back{width:40px;height:40px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:white;font-size:22px}
+.back{width:40px;height:40px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--text);font-size:22px}
 .brand{font-weight:900;letter-spacing:2px;color:var(--cyan);text-align:center}
 .brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:3px}
-.icon-btn{width:40px;height:40px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:white;font-size:24px;display:grid;place-items:center}
+.icon-btn{width:40px;height:40px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--text);font-size:24px;display:grid;place-items:center}
 .more-menu{position:fixed;top:70px;right:12px;width:240px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:8px;box-shadow:0 12px 35px #0008;z-index:200;display:none}
 .more-menu.show{display:block}
 .more-item{display:flex;align-items:center;gap:12px;width:100%;padding:14px 12px;border:0;background:transparent;color:var(--text);text-align:left;border-radius:11px;font-size:13px}
@@ -28,20 +40,20 @@ h1{font-size:25px;margin:12px 0 9px;text-align:center}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:17px}
 .tab{border:1px solid var(--border);border-radius:13px;padding:13px 8px;color:var(--muted);background:var(--surface);font-weight:700}
 .tab.active{color:var(--cyan);border-color:var(--cyan);background:rgba(0,212,255,.08)}
-.panel{display:none;background:rgba(11,20,37,.94);border:1px solid var(--border);border-radius:21px;padding:19px;box-shadow:0 15px 45px rgba(0,0,0,.2)}
+.panel{display:none;background:rgba(11,20,37,.94);background:var(--surface);border:1px solid var(--border);border-radius:21px;padding:19px;box-shadow:0 15px 45px rgba(0,0,0,.2)}
 .panel.active{display:block}
 .panel h2{font-size:17px;margin:0 0 8px}
 .desc{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 17px}
 .qr-area{width:220px;height:220px;margin:15px auto;background:white;border-radius:17px;display:grid;place-items:center;padding:10px;color:#111;overflow:hidden}
 .qr-area img{width:100%;height:100%;object-fit:contain}
-.mycode-box{background:#070e1c;border:1px dashed var(--border);border-radius:14px;padding:14px;text-align:center;margin:12px 0}
+.mycode-box{background:#070e1c;background:var(--surface2);border:1px dashed var(--border);border-radius:14px;padding:14px;text-align:center;margin:12px 0}
 .mycode-box small{color:var(--muted);font-size:11px;letter-spacing:1px}
 .mycode-box b{font-size:26px;letter-spacing:4px;display:block;margin:8px 0;color:var(--cyan);word-break:break-all}
 .mycode-box span{color:var(--cyan);font-size:12px}
 #reader{width:100%;border-radius:14px;overflow:hidden;background:#000;display:none;margin:12px 0}
 #reader video{width:100%!important}
 .field-label{display:block;font-size:12px;color:var(--muted);margin:14px 0 8px}
-.input{width:100%;height:52px;border-radius:13px;border:1px solid var(--border);background:#070e1c;color:white;padding:0 14px;outline:none;font-size:16px}
+.input{width:100%;height:52px;border-radius:13px;border:1px solid var(--border);background:#070e1c;background:var(--surface2);color:var(--text);padding:0 14px;outline:none;font-size:16px}
 .input:focus{border-color:var(--cyan)}
 .code-input{text-align:center;letter-spacing:3px;font-size:19px;font-weight:900}
 .primary{width:100%;height:51px;border:0;border-radius:13px;margin-top:15px;color:#00121b;font-weight:900;background:linear-gradient(100deg,var(--cyan),#168cff)}
@@ -61,34 +73,27 @@ h1{font-size:25px;margin:12px 0 9px;text-align:center}
 <div class="brand">GENESIX<small>APPAREILS CONNECTÉS</small></div>
 <button class="icon-btn" id="moreBtn">⋮</button>
 </header>
-
 <div class="more-menu" id="moreMenu">
 <button class="more-item" onclick="goDevices()"><span>📱</span> Appareils connectés</button>
 <button class="more-item" onclick="generateCode()"><span>🔄</span> Nouveau code</button>
 <div style="height:1px;background:var(--border);margin:5px"></div>
 <button class="more-item danger" onclick="logoutDevice()"><span>🚪</span> Se déconnecter</button>
 </div>
-
 <main class="container">
 <div class="icon">📱</div>
 <h1>Connecter un appareil</h1>
 <p class="subtitle">1. Montre ton code à l'autre appareil.<br>2. L'autre appareil te scanne OU entre ton code.</p>
-
 <div class="tabs">
 <button class="tab active" id="qrTab" onclick="showPanel('qr')">▦ QR Code</button>
 <button class="tab" id="codeTab" onclick="showPanel('code')">⌗ Code</button>
 </div>
-
-<!-- PANEL 1 : MON CODE + SCANNER POUR SCANNER L'AUTRE -->
 <section class="panel active" id="qrPanel">
 <h2>1️⃣ Mon QR Code à faire scanner</h2>
 <p class="desc">Montre cet écran à l'autre appareil. Il va te scanner avec son téléphone.</p>
 <div class="qr-area"><img id="qrImg" alt="QR Code GENESIX"></div>
 <div class="mycode-box"><small>MON CODE AUTOMATIQUE — 10 CARACTÈRES</small><b id="myCodeDisplay">••••••••••</b><span id="timer">Expire dans 00:60</span></div>
 <button class="secondary" onclick="generateCode()">↻ Nouveau code</button>
-
 <div style="height:1px;background:var(--border);margin:22px 0"></div>
-
 <h2>2️⃣ Moi je scanne l'autre appareil</h2>
 <p class="desc">Si c'est toi qui dois scanner, clique ici. Ta caméra va s'ouvrir et lire le QR de l'autre.</p>
 <div id="reader"></div>
@@ -96,8 +101,6 @@ h1{font-size:25px;margin:12px 0 9px;text-align:center}
 <button class="secondary hidden" id="stopBtn" onclick="stopScanner()">✕ Fermer la caméra</button>
 <div class="status" id="qrStatus"></div>
 </section>
-
-<!-- PANEL 2 : ENTRER LE CODE -->
 <section class="panel" id="codePanel">
 <h2>Entrer un code de liaison</h2>
 <p class="desc">Si la caméra ne marche pas, tape ici le code de 10 caractères affiché sur l'autre appareil. Lettres + chiffres + symbole.</p>
@@ -108,31 +111,43 @@ h1{font-size:25px;margin:12px 0 9px;text-align:center}
 <button class="secondary" onclick="copyMyCode()">📋 Copier mon code</button>
 <div class="status" id="codeStatus"></div>
 </section>
-
 <div class="info"><strong>🔐 Sécurité GENESIX</strong><br>
 QR et Code = <b style="color:var(--cyan)">LE MÊME CODE</b>.<br>
 Si quelqu'un te scanne, il ne voit PAS tes conversations tant que tu n'as pas cliqué <b style="color:var(--cyan)">OUI - Autoriser</b> sur ton téléphone.
 </div>
 <div class="footer">© 2026 GENESIX · Jason Aloma 🇨🇩</div>
 </main>
-
+<script>
+// === SYNC THEME GENESIX ===
+function applyGenesixTheme(){
+  const theme = localStorage.getItem('genesix_theme') || 'dark';
+  const color = localStorage.getItem('genesix_custom_color');
+  document.body.classList.remove('white','black');
+  document.documentElement.style.removeProperty('--primary');
+  if(theme === 'white') document.body.classList.add('white');
+  if(theme === 'black') document.body.classList.add('black');
+  if(theme === 'custom' && color){
+    document.documentElement.style.setProperty('--primary', color);
+  }
+}
+applyGenesixTheme();
+window.addEventListener('storage', (e)=>{ if(e.key==='genesix_theme'||e.key==='genesix_custom_color') applyGenesixTheme(); });
+window.addEventListener('pageshow', applyGenesixTheme);
+window.addEventListener('focus', applyGenesixTheme);
+</script>
 <script type="module">
 import {auth,onAuthStateChanged,signOut} from "./assets/js/firebase.js";
 const API_BASE="/api/device-pairing";
 let currentUser=null, currentCode="", timerInt=null, sec=60, html5Qr=null, scanning=false;
-
 const moreMenu=document.getElementById('moreMenu');
 document.getElementById('moreBtn').addEventListener('click',e=>{e.stopPropagation();moreMenu.classList.toggle('show');});
 document.addEventListener('click',e=>{if(!moreMenu.contains(e.target)&&e.target.id!=='moreBtn')moreMenu.classList.remove('show');});
 window.goDevices=()=>{moreMenu.classList.remove('show');alert('Appareils connectés : Cet appareil (principal)');};
 window.logoutDevice=async()=>{moreMenu.classList.remove('show');if(!confirm('Se déconnecter de GENESIX sur cet appareil ?'))return;try{await signOut(auth);}catch(e){}location.href='login.html';};
-
 const qrTab=document.getElementById("qrTab"),codeTab=document.getElementById("codeTab"),qrPanel=document.getElementById("qrPanel"),codePanel=document.getElementById("codePanel");
 function showPanel(n){const qr=n==="qr";qrTab.classList.toggle("active",qr);codeTab.classList.toggle("active",!qr);qrPanel.classList.toggle("active",qr);codePanel.classList.toggle("active",!qr);}
 window.showPanel=showPanel;
 function showStatus(id,m,t=""){const el=document.getElementById(id);el.textContent=m;el.className="status show "+t;}
-
-// CODE AUTOMATIQUE 10 CARACTERES
 function generateCode(){
   const letters="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz";
   const digits="23456789"; const symbols="#@$%&*!?";
@@ -154,7 +169,6 @@ window.copyMyCode=async()=>{try{await navigator.clipboard.writeText(currentCode)
 function startTimer(){clearInterval(timerInt);sec=60;const t=document.getElementById('timer');timerInt=setInterval(()=>{sec--;t.textContent="Expire dans 00:"+(sec<10?"0"+sec:sec);if(sec<=0){clearInterval(timerInt);generateCode();}},1000);}
 generateCode();
 onAuthStateChanged(auth,user=>{currentUser=user;if(!user)location.replace("login.html");});
-
 async function requestPairing(action,payload){
   if(!currentUser) throw new Error("Connecte-toi d'abord à GENESIX.");
   const token=await currentUser.getIdToken();
@@ -163,8 +177,6 @@ async function requestPairing(action,payload){
   if(!res.ok) throw new Error(data.message||"Service de liaison indisponible.");
   return data;
 }
-
-// ENTRER LE CODE A LA MAIN
 window.connectWithCode=async function(){
   const code=document.getElementById("linkCode").value.trim();
   if(!/^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[#@$%&*!?]).{10}$/.test(code)){showStatus("codeStatus","Code invalide. Il faut 10 caractères : lettres + chiffres + symbole. Ex: A7K9#M2Q8$","error");return;}
@@ -177,8 +189,6 @@ window.connectWithCode=async function(){
     showStatus("codeStatus","Réponse serveur inattendue.","error");
   }catch(e){showStatus("codeStatus",e.message,"error");}
 };
-
-// VRAI SCANNER - LIT LE QR DE L'AUTRE
 window.startScanner=async function(){
   if(scanning) return;
   const reader=document.getElementById('reader');
@@ -191,12 +201,10 @@ window.startScanner=async function(){
     scanning=true;
     await html5Qr.start({facingMode:"environment"},{fps:10,qrbox:{width:220,height:220}},
     async (decoded)=>{
-      // Le QR contient GENESIX:CODE
       let code=decoded.replace("GENESIX:","").trim();
       await stopScanner();
       document.getElementById('linkCode').value=code;
       showStatus("qrStatus","QR lu : "+code+" — Vérification en cours...","success");
-      // On envoie direct comme si on avait tapé le code
       connectWithCode();
     },
     ()=>{});
