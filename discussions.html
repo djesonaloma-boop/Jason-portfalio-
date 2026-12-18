@@ -65,7 +65,6 @@ button,input{font-family:inherit}button{cursor:pointer}
 <button class="icon-btn" id="moreButton">⋮</button>
 </div>
 </header>
-
 <div class="more-menu" id="moreMenu">
 <button class="more-item" onclick="goPage('parametres.html')"><span>⚙</span>Paramètres</button>
 <div class="more-divider"></div>
@@ -74,10 +73,8 @@ button,input{font-family:inherit}button{cursor:pointer}
 <div class="more-divider"></div>
 <button class="more-item" id="changeAccountButton"><span>⇄</span>Changer de compte</button>
 </div>
-
 <section class="heading"><h2>Discussions</h2><p>Vos conversations, toujours à portée de main.</p></section>
 <div class="search"><span>⌕</span><input type="search" id="searchInput" placeholder="Rechercher une discussion..."></div>
-
 <section class="status-section">
 <div class="section-title"><h3>Statuts</h3><a href="statut.html">Voir tout →</a></div>
 <div class="status-empty" onclick="location.href='statut.html'">
@@ -85,14 +82,12 @@ button,input{font-family:inherit}button{cursor:pointer}
 <div><strong style="color:var(--text)">Ajouter un statut</strong><p style="margin-top:5px">Partagez une photo ou une pensée.</p></div>
 </div>
 </section>
-
 <div class="filters">
 <button class="filter active" data-filter="all">Toutes</button>
 <button class="filter" data-filter="unread">Non lues</button>
 <button class="filter" data-filter="groups">Groupes</button>
 <button class="filter" data-filter="pinned">Épinglées</button>
 </div>
-
 <div class="list-header"><h3>Messages</h3><span id="chatCount">0 discussion</span></div>
 <div class="chat-list" id="chatList"><div class="loading" id="loading"><div class="spinner"></div>Connexion à GENESIX...</div></div>
 <div class="empty" id="empty">
@@ -102,9 +97,7 @@ button,input{font-family:inherit}button{cursor:pointer}
 </div>
 <div class="footer"><strong>GENESIX</strong> © 2026<br>Kinshasa · RDC</div>
 </div>
-
 <button class="fab" onclick="location.href='nouvelle-discussion.html'">＋</button>
-
 <nav class="bottom-nav">
 <a class="nav-item active" href="discussions.html"><b>💬</b>Messages</a>
 <a class="nav-item" href="statut.html"><b>◉</b>Statuts</a>
@@ -112,7 +105,6 @@ button,input{font-family:inherit}button{cursor:pointer}
 <a class="nav-item" href="contacts.html"><b>♧</b>Contacts</a>
 <a class="nav-item" href="profil.html"><b>◎</b>Profil</a>
 </nav>
-
 <div class="overlay" id="themeOverlay">
 <div class="menu">
 <h3>Personnaliser GENESIX</h3><p>Choisissez votre apparence préférée.</p>
@@ -124,10 +116,22 @@ button,input{font-family:inherit}button{cursor:pointer}
 <button class="menu-close" onclick="closeTheme()">Fermer</button>
 </div>
 </div>
-
 <script>
-(function(){const t=localStorage.getItem('genesix_theme')||'dark';document.body.classList.remove('white','black');if(t==='white'||t==='black')document.body.classList.add(t);})();
-function changeTheme(t){document.body.classList.remove('white','black');if(t==='white'||t==='black')document.body.classList.add(t);localStorage.setItem('genesix_theme',t);closeTheme();}
+// === SYNC THEME GENESIX ===
+function applyGenesixTheme(){
+  const t = localStorage.getItem('genesix_theme') || 'dark';
+  const c = localStorage.getItem('genesix_custom_color');
+  document.body.classList.remove('white','black');
+  document.documentElement.style.removeProperty('--primary');
+  if(t==='white') document.body.classList.add('white');
+  if(t==='black') document.body.classList.add('black');
+  if(t==='custom' && c) document.documentElement.style.setProperty('--primary', c);
+}
+applyGenesixTheme();
+window.addEventListener('storage', e=>{ if(e.key==='genesix_theme'||e.key==='genesix_custom_color') applyGenesixTheme(); });
+window.addEventListener('pageshow', applyGenesixTheme);
+window.addEventListener('focus', applyGenesixTheme);
+function changeTheme(t){document.body.classList.remove('white','black');if(t==='white'||t==='black')document.body.classList.add(t);localStorage.setItem('genesix_theme',t);if(t!=='custom')localStorage.removeItem('genesix_custom_color');applyGenesixTheme();closeTheme();}
 function openTheme(){document.getElementById('themeOverlay').classList.add('show')}
 function closeTheme(){document.getElementById('themeOverlay').classList.remove('show')}
 const moreMenu=document.getElementById('moreMenu');
@@ -138,13 +142,27 @@ document.addEventListener('click',e=>{if(!moreMenu.contains(e.target) && e.targe
 document.getElementById('themeButton').addEventListener('click',e=>{e.stopPropagation();closeMoreMenu();openTheme();});
 document.getElementById('themeOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeTheme();});
 </script>
-
 <script type="module">
 import {auth,db,ref,get,onValue,onAuthStateChanged,signOut} from "./assets/js/firebase.js";
 const $=id=>document.getElementById(id);
 let allChats=[];let currentUid=null;let filter='all';let stops=[];let personalData={};let groupData={};
 function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function timeFormat(v){if(!v)return '';const d=new Date(Number(v));if(isNaN(d.getTime()))return '';return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('fr-FR');}
+
+// === OUVRIR UNE DISCUSSION - CONNECTÉ À conversation-groupe.html ===
+function openChat(chat){
+  const gid = chat.groupId || chat.id;
+  const cid = chat.conversationId || chat.id;
+  console.log('OUVERTURE:', chat.name, chat.type, gid);
+  if(chat.type==='group'){
+    // GROUPE -> conversation-groupe.html pour écrire
+    location.href = 'conversation-groupe.html?groupId=' + encodeURIComponent(gid);
+  } else {
+    location.href = 'conversation.html?conversationId=' + encodeURIComponent(cid);
+  }
+}
+window.openChat = openChat;
+
 function render(){
 const q=$('searchInput').value.trim().toLowerCase();
 let chats=allChats.filter(c=>{const matches=(c.name+' '+c.lastMessage).toLowerCase().includes(q);const f=filter==='all'||(filter==='unread'&&c.unread>0)||(filter==='groups'&&c.type==='group')||(filter==='pinned'&&c.pinned);return matches&&f;});
@@ -157,17 +175,17 @@ const item=document.createElement('div');item.className='chat';
 const fallback='https://ui-avatars.com/api/?name='+encodeURIComponent(chat.name)+'&background=087bff&color=fff';
 item.innerHTML=`<img class="avatar" src="${safe(chat.photo||fallback)}" alt=""><div class="chat-info"><div class="chat-top"><span class="chat-name">${chat.type==='group'?'👥 ':''}${safe(chat.name)}</span><span class="time">${safe(timeFormat(chat.lastMessageAt))}</span></div><div class="chat-bottom"><span class="message">${safe(chat.lastMessage||'Nouvelle conversation')}</span><div style="display:flex;gap:7px;align-items:center">${chat.pinned?'📌':''}${chat.unread>0?`<span class="unread">${chat.unread>99?'99+':chat.unread}</span>`:''}</div></div></div>`;
 item.querySelector('img').addEventListener('error',e=>{e.target.src=fallback});
-item.addEventListener('click',()=>{if(chat.type==='group'){location.href='conversation-groupe.html?groupId='+encodeURIComponent(chat.id);}else{location.href='conversation.html?conversationId='+encodeURIComponent(chat.id);}});
+item.addEventListener('click',()=>openChat(chat));
 $('chatList').appendChild(item);
 });
 }
 async function mergeChats(){
 if(!currentUid)return;
-const personal=await Promise.all(Object.entries(personalData||{}).map(async([id,v])=>{const c=v||{};if(c.active===false)return null;let name=c.title||c.name||'';let photo=c.photo||c.photoURL||'';if(c.type!=='group'&&c.otherUid){try{const p=await get(ref(db,'users/'+c.otherUid));if(p.exists()){const u=p.val();name=name||u.displayName||[u.prenom,u.nom].filter(Boolean).join(' ')||u.username||u.email||'Discussion';photo=photo||u.photoURL||u.photo||'';}}catch(e){console.error(e)}}return{id,name:name||'Discussion',photo,type:c.type||'person',lastMessage:c.lastMessage||'',lastMessageAt:Number(c.lastMessageAt)||0,unread:Number(c.unreadCount)||0,pinned:c.pinned===true};}));
-const groups=await Promise.all(Object.entries(groupData||{}).map(async([id,m])=>{if(!m)return null;try{const s=await get(ref(db,'groups/'+id));if(!s.exists())return null;const g=s.val();if(!g.members||!g.members[currentUid])return null;return{id,name:g.name||m.name||'Groupe GENESIX',photo:g.photo||m.photo||'',type:'group',lastMessage:g.lastMessage||m.lastMessage||'Groupe créé',lastMessageAt:Number(g.lastMessageAt)||Number(g.updatedAt)||Number(g.createdAt)||0,unread:Number(m.unreadCount)||0,pinned:m.pinned===true};}catch(e){console.error('Groupe:',e);return null}}));
-const map=new Map();[...personal.filter(Boolean),...groups.filter(Boolean)].forEach(c=>{map.set(c.type+'_'+c.id,c);});allChats=Array.from(map.values());$('loading').style.display='none';render();
+const personal=await Promise.all(Object.entries(personalData||{}).map(async([id,v])=>{const c=v||{};if(c.active===false)return null;let name=c.title||c.name||'';let photo=c.photo||c.photoURL||'';if(c.type!=='group'&&c.otherUid){try{const p=await get(ref(db,'users/'+c.otherUid));if(p.exists()){const u=p.val();name=name||u.displayName||[u.prenom,u.nom].filter(Boolean).join(' ')||u.username||u.email||'Discussion';photo=photo||u.photoURL||u.photo||'';}}catch(e){console.error(e)}}return{id,conversationId:id,groupId:c.groupId||null,name:name||'Discussion',photo,type:c.type||'person',lastMessage:c.lastMessage||'',lastMessageAt:Number(c.lastMessageAt)||0,unread:Number(c.unreadCount)||0,pinned:c.pinned===true};}));
+const groups=await Promise.all(Object.entries(groupData||{}).map(async([id,m])=>{if(!m)return null;try{const s=await get(ref(db,'groups/'+id));if(!s.exists())return null;const g=s.val();if(!g.members||!g.members[currentUid])return null;return{id,groupId:id,conversationId:null,name:g.name||m.name||'Groupe GENESIX',photo:g.photo||m.photo||'',type:'group',lastMessage:g.lastMessage||m.lastMessage||'Groupe créé',lastMessageAt:Number(g.lastMessageAt)||Number(g.updatedAt)||Number(g.createdAt)||0,unread:Number(m.unreadCount)||0,pinned:m.pinned===true};}catch(e){console.error('Groupe:',e);return null}}));
+const map=new Map();[...personal.filter(Boolean),...groups.filter(Boolean)].forEach(c=>{map.set(c.type+'_'+c.id,c);});allChats=Array.from(map.values());const l=$('loading');if(l)l.style.display='none';render();
 }
-function load(uid){currentUid=uid;$('loading').style.display='block';stops.push(onValue(ref(db,'userConversations/'+uid),s=>{personalData=s.exists()?s.val():{};mergeChats();},e=>console.error('Conversations:',e)));stops.push(onValue(ref(db,'userGroups/'+uid),s=>{groupData=s.exists()?s.val():{};mergeChats();},e=>console.error('Groupes:',e)));}
+function load(uid){currentUid=uid;const l=$('loading');if(l)l.style.display='block';stops.push(onValue(ref(db,'userConversations/'+uid),s=>{personalData=s.exists()?s.val():{};mergeChats();},e=>console.error('Conversations:',e)));stops.push(onValue(ref(db,'userGroups/'+uid),s=>{groupData=s.exists()?s.val():{};mergeChats();},e=>console.error('Groupes:',e)));}
 onAuthStateChanged(auth,user=>{stops.forEach(fn=>fn());stops=[];if(!user){location.replace('login.html');return}load(user.uid);});
 $('searchInput').addEventListener('input',render);
 document.querySelectorAll('.filter').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render();});});
