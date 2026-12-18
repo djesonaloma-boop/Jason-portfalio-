@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Connexion appareil</title>
+
+<style>
+:root {
+  --bg:#050914;
+  --surface:#0b1425;
+  --surface2:#101d32;
+  --cyan:#00d4ff;
+  --blue:#0077ff;
+  --text:#f4f8ff;
+  --muted:#91a2ba;
+  --border:rgba(0,212,255,.16);
+  --danger:#ff5368;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+body{
+  background:
+  radial-gradient(circle at 50% 0%,rgba(0,119,255,.16),transparent 40%),
+  var(--bg);
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.header{
+  height:65px;padding:0 17px;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--border);
+  background:rgba(5,9,20,.85);position:sticky;top:0;z-index:10;
+  backdrop-filter:blur(15px)
+}
+.back{
+  width:40px;height:40px;border:1px solid var(--border);
+  border-radius:13px;background:var(--surface);color:white;font-size:22px
+}
+.brand{font-weight:900;letter-spacing:2px;color:var(--cyan)}
+.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:3px}
+.container{width:100%;max-width:520px;margin:auto;padding:25px 17px 40px}
+h1{font-size:25px;margin:12px 0 9px;text-align:center}
+.subtitle{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin:0 auto 25px;max-width:340px}
+.icon{
+  width:76px;height:76px;border-radius:24px;margin:10px auto 17px;
+  display:grid;place-items:center;font-size:35px;
+  background:linear-gradient(145deg,rgba(0,212,255,.16),rgba(0,119,255,.08));
+  border:1px solid var(--border);box-shadow:0 0 30px rgba(0,212,255,.08)
+}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:17px}
+.tab{
+  border:1px solid var(--border);border-radius:13px;padding:13px 8px;
+  color:var(--muted);background:var(--surface);font-weight:700
+}
+.tab.active{color:var(--cyan);border-color:var(--cyan);background:rgba(0,212,255,.08)}
+.panel{
+  display:none;background:rgba(11,20,37,.94);border:1px solid var(--border);
+  border-radius:21px;padding:19px;box-shadow:0 15px 45px rgba(0,0,0,.2)
+}
+.panel.active{display:block}
+.panel h2{font-size:17px;margin:0 0 8px}
+.desc{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 17px}
+.qr-area{
+  width:220px;height:220px;margin:15px auto;background:white;
+  border-radius:17px;display:grid;place-items:center;padding:10px;
+  color:#111;overflow:hidden
+}
+.qr-area img{width:100%;height:100%;object-fit:contain}
+.qr-placeholder{
+  color:#657083;text-align:center;font-size:12px;line-height:1.5
+}
+.qr-placeholder span{font-size:54px;display:block;margin-bottom:8px}
+.field-label{display:block;font-size:12px;color:var(--muted);margin:14px 0 8px}
+.input{
+  width:100%;height:52px;border-radius:13px;border:1px solid var(--border);
+  background:#070e1c;color:white;padding:0 14px;outline:none;
+  font-size:16px
+}
+.input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,212,255,.08)}
+.code-input{text-align:center;letter-spacing:8px;font-size:23px;font-weight:900}
+.primary{
+  width:100%;height:51px;border:0;border-radius:13px;margin-top:15px;
+  color:#00121b;font-weight:900;background:linear-gradient(100deg,var(--cyan),#168cff);
+  box-shadow:0 8px 24px rgba(0,119,255,.2)
+}
+.secondary{
+  width:100%;height:46px;border:1px solid var(--border);border-radius:13px;
+  background:var(--surface2);color:var(--text);font-weight:700;margin-top:10px
+}
+.status{
+  margin-top:14px;padding:12px;border-radius:12px;background:rgba(0,212,255,.06);
+  border:1px solid var(--border);font-size:12px;line-height:1.5;
+  color:var(--muted);display:none
+}
+.status.show{display:block}
+.status.error{color:#ff8795;border-color:rgba(255,83,104,.3);background:rgba(255,83,104,.07)}
+.status.success{color:#7df0bd;border-color:rgba(65,220,150,.3)}
+.info{
+  margin-top:17px;padding:14px;border-radius:14px;
+  background:rgba(0,119,255,.06);border:1px solid rgba(0,119,255,.18);
+  color:var(--muted);font-size:11px;line-height:1.7
+}
+.info strong{color:var(--cyan)}
+.footer{text-align:center;color:#60718b;font-size:10px;margin-top:25px}
+.hidden{display:none!important}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <button class="back" onclick="history.back()" aria-label="Retour">‹</button>
+  <div class="brand">GENESIX<small>APPAREILS CONNECTÉS</small></div>
+  <div style="width:40px"></div>
+</header>
+
+<main class="container">
+
+  <div class="icon">📱</div>
+  <h1>Connecter un appareil</h1>
+  <p class="subtitle">
+    Associe un autre appareil à ton compte GENESIX grâce à un QR code ou un code de liaison.
+  </p>
+
+  <div class="tabs">
+    <button class="tab active" id="qrTab" onclick="showPanel('qr')">▦ QR Code</button>
+    <button class="tab" id="codeTab" onclick="showPanel('code')">⌗ Code</button>
+  </div>
+
+  <section class="panel active" id="qrPanel">
+    <h2>Scanner un QR code</h2>
+    <p class="desc">
+      Scanne le QR code affiché sur l'appareil déjà connecté à ton compte GENESIX.
+    </p>
+
+    <div class="qr-area">
+      <div class="qr-placeholder">
+        <span>▦</span>
+        Le scanner QR sera disponible après activation du service sécurisé.
+      </div>
+    </div>
+
+    <button class="primary" onclick="startScanner()">Ouvrir le scanner</button>
+    <div class="status" id="qrStatus"></div>
+  </section>
+
+  <section class="panel" id="codePanel">
+    <h2>Utiliser un code de liaison</h2>
+    <p class="desc">
+      Saisis le code temporaire affiché sur ton appareil déjà connecté.
+    </p>
+
+    <label class="field-label" for="linkCode">Code de liaison</label>
+    <input
+      class="input code-input"
+      id="linkCode"
+      type="text"
+      inputmode="numeric"
+      maxlength="8"
+      autocomplete="one-time-code"
+      placeholder="••••••"
+    >
+
+    <button class="primary" onclick="connectWithCode()">Continuer</button>
+    <div class="status" id="codeStatus"></div>
+  </section>
+
+  <div class="info">
+    <strong>🔐 Sécurité GENESIX</strong><br>
+    Chaque code doit être unique, temporaire et utilisable une seule fois.
+    La connexion doit être validée par le serveur et, idéalement, approuvée
+    depuis l'appareil déjà connecté.
+  </div>
+
+  <div class="footer">
+    © 2026 GENESIX · Jason Aloma 🇨🇩
+  </div>
+
+</main>
+
+<script type="module">
+import {auth,onAuthStateChanged}
+from "./assets/js/firebase.js";
+
+/*
+  GENESIX — CONNEXION APPAREIL
+
+  Projet Firebase : davbot-v2
+
+  IMPORTANT :
+  Cette page prépare l'interface.
+  La liaison sécurisée doit être réalisée par une API backend
+  utilisant Firebase Admin SDK et des tokens temporaires.
+  Ne jamais placer un mot de passe, un refresh token ou un
+  Firebase Custom Token dans un QR code ou dans le HTML.
+*/
+
+const API_BASE = "/api/device-pairing";
+
+let currentUser = null;
+
+const qrTab = document.getElementById("qrTab");
+const codeTab = document.getElementById("codeTab");
+const qrPanel = document.getElementById("qrPanel");
+const codePanel = document.getElementById("codePanel");
+
+function showPanel(name){
+  const qr = name === "qr";
+  qrTab.classList.toggle("active",qr);
+  codeTab.classList.toggle("active",!qr);
+  qrPanel.classList.toggle("active",qr);
+  codePanel.classList.toggle("active",!qr);
+}
+
+window.showPanel = showPanel;
+
+function showStatus(id,message,type=""){
+  const el = document.getElementById(id);
+  el.textContent = message;
+  el.className = "status show " + type;
+}
+
+onAuthStateChanged(auth,user=>{
+  currentUser = user;
+
+  if(!user){
+    location.replace("login.html");
+  }
+});
+
+async function requestPairing(action,payload){
+  if(!currentUser){
+    throw new Error("Connecte-toi d'abord à GENESIX.");
+  }
+
+  const token = await currentUser.getIdToken();
+
+  const response = await fetch(API_BASE,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "Authorization":"Bearer " + token
+    },
+    body:JSON.stringify({action,...payload})
+  });
+
+  const data = await response.json().catch(()=>({}));
+
+  if(!response.ok){
+    throw new Error(data.message || "Service de liaison indisponible.");
+  }
+
+  return data;
+}
+
+window.connectWithCode = async function(){
+  const code = document.getElementById("linkCode").value.trim();
+
+  if(!/^[0-9]{6,8}$/.test(code)){
+    showStatus("codeStatus","Entre un code valide de 6 à 8 chiffres.","error");
+    return;
+  }
+
+  try{
+    showStatus("codeStatus","Vérification du code en cours…");
+
+    const result = await requestPairing("redeem-code",{code});
+
+    if(result.status === "approval_required"){
+      showStatus(
+        "codeStatus",
+        "Demande envoyée. Valide la connexion depuis ton appareil déjà connecté.",
+        "success"
+      );
+      return;
+    }
+
+    if(result.status === "connected"){
+      showStatus("codeStatus","Appareil connecté. Actualise ta session si nécessaire.","success");
+      return;
+    }
+
+    showStatus("codeStatus","Réponse du serveur inattendue.","error");
+
+  }catch(error){
+    showStatus("codeStatus",error.message,"error");
+  }
+};
+
+window.startScanner = function(){
+  showStatus(
+    "qrStatus",
+    "Le scanner QR sera activé lorsque l'API sécurisée de liaison sera installée."
+  );
+};
+
+</script>
+
+</body>
+</html>
