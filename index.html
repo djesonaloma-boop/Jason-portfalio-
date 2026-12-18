@@ -3,790 +3,83 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#050a1a">
-<meta name="description" content="GENESIX - Votre univers de communication.">
-<title>GENESIX — Bienvenue</title>
+<meta name="description" content="GENESIX - Votre espace de communication">
+<title>GENESIX — Connexion</title>
 
 <style>
-@property --angle {
-  syntax:"<angle>";
-  inherits:false;
-  initial-value:0deg;
-}
-
-:root {
-  --bg:#050a1a;
-  --panel:rgba(14,20,42,.66);
-  --line:rgba(140,160,255,.17);
-  --text:#eef1fb;
-  --muted:#8a95b3;
-  --accent:#7c5cff;
-  --accent2:#12d6b4;
-  --shadow:rgba(0,0,0,.45);
-  color-scheme:dark;
-}
-
-:root[data-theme="white"] {
-  --bg:#f2f5ff;
-  --panel:rgba(255,255,255,.76);
-  --line:rgba(60,80,130,.15);
-  --text:#11182c;
-  --muted:#66718b;
-  --accent:#6848ed;
-  --accent2:#00a98e;
-  --shadow:rgba(40,50,90,.13);
-  color-scheme:light;
-}
-
-:root[data-theme="black"] {
-  --bg:#000;
-  --panel:rgba(20,20,25,.85);
-  --line:rgba(255,255,255,.12);
-  --text:#f5f5f5;
-  --muted:#999;
-  --accent:#805cff;
-  --accent2:#00d9b5;
-  --shadow:rgba(0,0,0,.8);
-  color-scheme:dark;
-}
-
-* {
-  box-sizing:border-box;
+*{
   margin:0;
   padding:0;
+  box-sizing:border-box;
 }
 
-html {
-  scroll-behavior:smooth;
-}
-
-body {
+body{
   min-height:100vh;
   min-height:100dvh;
-  overflow-x:hidden;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-  transition:background .35s,color .35s;
-}
-
-/* BACKGROUND */
-
-.background {
-  position:fixed;
-  inset:0;
-  z-index:-2;
-  overflow:hidden;
-  pointer-events:none;
-}
-
-.background i {
-  position:absolute;
-  border-radius:50%;
-  filter:blur(90px);
-  opacity:.45;
-  animation:float 18s ease-in-out infinite alternate;
-}
-
-.background i:nth-child(1) {
-  width:48vmax;
-  height:48vmax;
-  background:#593cff;
-  left:-18vmax;
-  top:-20vmax;
-}
-
-.background i:nth-child(2) {
-  width:40vmax;
-  height:40vmax;
-  background:#00c9ae;
-  right:-15vmax;
-  bottom:-20vmax;
-  opacity:.25;
-  animation-delay:-6s;
-}
-
-.background i:nth-child(3) {
-  width:28vmax;
-  height:28vmax;
-  background:#286aff;
-  right:15vw;
-  top:-12vmax;
-  opacity:.25;
-  animation-delay:-10s;
-}
-
-@keyframes float {
-  to {
-    transform:translate(6vmax,4vmax) scale(1.12);
-  }
-}
-
-.grid-bg {
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  background-image:
-    linear-gradient(rgba(124,92,255,.055) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(124,92,255,.055) 1px,transparent 1px);
-  background-size:55px 55px;
-  mask-image:radial-gradient(ellipse at center,#000 10%,transparent 80%);
-}
-
-/* HEADER */
-
-header {
-  width:100%;
-  max-width:1250px;
-  margin:auto;
-  padding:22px 28px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.logo {
   display:flex;
   align-items:center;
-  gap:12px;
-  font-size:21px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-
-.logo-icon {
-  width:44px;
-  height:44px;
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  font-size:23px;
-  color:white;
-  background:linear-gradient(135deg,#7655ff,#09cdb5);
-  box-shadow:0 8px 30px rgba(124,92,255,.4);
-}
-
-.logo span {
-  color:var(--accent2);
-}
-
-.theme-btn {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  border:1px solid var(--line);
-  background:var(--panel);
-  color:var(--text);
-  padding:11px 15px;
-  border-radius:13px;
-  cursor:pointer;
-  font-size:13px;
-  font-weight:700;
-  backdrop-filter:blur(12px);
-  transition:.25s;
-}
-
-.theme-btn:hover {
-  border-color:var(--accent);
-  transform:translateY(-2px);
-}
-
-/* MAIN */
-
-main {
-  width:100%;
-  max-width:1150px;
-  margin:auto;
-  padding:35px 25px 20px;
-}
-
-.hero {
-  min-height:650px;
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  align-items:center;
-  gap:45px;
-}
-
-.hero-content {
-  animation:appear .9s ease both;
-}
-
-@keyframes appear {
-  from {
-    opacity:0;
-    transform:translateY(25px);
-  }
-  to {
-    opacity:1;
-    transform:translateY(0);
-  }
-}
-
-.chip {
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  border:1px solid var(--line);
-  background:var(--panel);
-  padding:9px 15px;
-  border-radius:30px;
-  color:var(--muted);
-  font-size:12px;
-  backdrop-filter:blur(12px);
-}
-
-.chip i {
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:var(--accent2);
-  box-shadow:0 0 12px var(--accent2);
-  animation:pulse 1.8s infinite;
-}
-
-@keyframes pulse {
-  50% {opacity:.3}
-}
-
-h1 {
-  margin:25px 0 18px;
-  font-size:clamp(43px,6vw,72px);
-  line-height:1.04;
-  letter-spacing:-2px;
-  font-weight:900;
-}
-
-h1 em {
-  font-style:normal;
-  background:linear-gradient(110deg,#a995ff,#12d6b4 85%);
-  color:transparent;
-  -webkit-background-clip:text;
-  background-clip:text;
-}
-
-.description {
-  color:var(--muted);
-  font-size:16px;
-  line-height:1.85;
-  max-width:540px;
-}
-
-.features {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:13px;
-  margin-top:32px;
-  max-width:520px;
-}
-
-.feature {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:14px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:15px;
-  backdrop-filter:blur(12px);
-  transition:.25s;
-}
-
-.feature:hover {
-  transform:translateY(-4px);
-  border-color:var(--accent);
-}
-
-.feature-icon {
-  width:39px;
-  height:39px;
-  flex:none;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  background:rgba(124,92,255,.14);
-  font-size:19px;
-}
-
-.feature-text {
-  font-size:12px;
-  font-weight:700;
-}
-
-.feature-text small {
-  display:block;
-  color:var(--muted);
-  font-weight:400;
-  margin-top:4px;
-}
-
-/* CHARGEMENT AUTOMATIQUE */
-
-.loading-area {
-  width:100%;
-  max-width:350px;
-  margin-top:32px;
-  padding:17px;
-  display:flex;
   justify-content:center;
-  align-items:center;
-  gap:15px;
-  border:1px solid rgba(124,92,255,.3);
-  border-radius:15px;
-  background:var(--panel);
-  box-shadow:0 12px 35px rgba(95,92,255,.15);
-  backdrop-filter:blur(15px);
+  flex-direction:column;
+  background:#050a1a;
+  color:#fff;
+  font-family:Arial,sans-serif;
 }
 
-.loading-spinner {
-  width:30px;
-  height:30px;
-  flex:none;
-  border:3px solid rgba(140,160,255,.2);
+.logo{
+  font-size:37px;
+  font-weight:900;
+  letter-spacing:2px;
+  background:linear-gradient(110deg,#a995ff,#12d6b4);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  margin-bottom:22px;
+}
+
+.loader{
+  width:43px;
+  height:43px;
+  border:4px solid rgba(255,255,255,.12);
   border-top-color:#12d6b4;
   border-right-color:#7655ff;
   border-radius:50%;
-  animation:genesixLoad .8s linear infinite;
+  animation:spin .8s linear infinite;
 }
 
-@keyframes genesixLoad {
-  to {transform:rotate(360deg)}
+@keyframes spin{
+  to{transform:rotate(360deg)}
 }
 
-.loading-text {
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-  text-align:left;
-}
-
-.loading-text strong {
+.message{
+  margin-top:20px;
+  color:#9aa7c5;
   font-size:14px;
-  color:var(--text);
-}
-
-.loading-text span {
-  font-size:12px;
-  color:var(--muted);
-}
-
-.note {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:14px;
-}
-
-/* VISUAL CARD */
-
-.visual {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  animation:appear 1.2s ease both;
-}
-
-.visual-card {
-  width:100%;
-  max-width:400px;
-  min-height:430px;
-  padding:28px;
-  position:relative;
-  border-radius:30px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  backdrop-filter:blur(25px);
-  box-shadow:0 35px 100px var(--shadow);
-  overflow:hidden;
-}
-
-.visual-card::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  border-radius:inherit;
-  padding:1.5px;
-  background:conic-gradient(from var(--angle),transparent 0 55%,var(--accent) 72%,var(--accent2) 88%,transparent 100%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;
-  mask-composite:exclude;
-  pointer-events:none;
-  animation:rotate 6s linear infinite;
-}
-
-@keyframes rotate {
-  to {--angle:360deg}
-}
-
-.orb {
-  width:180px;
-  height:180px;
-  margin:20px auto 30px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:radial-gradient(circle at 35% 30%,#9c83ff,#6041df 50%,#102d75 85%);
-  box-shadow:0 0 50px rgba(124,92,255,.45),inset 0 0 30px rgba(255,255,255,.15);
-  animation:orb 5s ease-in-out infinite alternate;
-}
-
-.orb span {
-  font-size:78px;
-  filter:drop-shadow(0 5px 15px rgba(0,0,0,.25));
-}
-
-@keyframes orb {
-  to {
-    transform:translateY(-9px) scale(1.04);
-    box-shadow:0 0 80px rgba(18,214,180,.3);
-  }
-}
-
-.visual-title {
   text-align:center;
-  font-size:23px;
-  font-weight:850;
-  margin-bottom:10px;
 }
 
-.visual-sub {
-  text-align:center;
-  font-size:13px;
-  line-height:1.7;
-  color:var(--muted);
-}
-
-.online {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  margin-top:24px;
-  font-size:12px;
-  color:var(--accent2);
-}
-
-.online i {
-  width:7px;
-  height:7px;
-  background:var(--accent2);
-  border-radius:50%;
-  box-shadow:0 0 12px var(--accent2);
-}
-
-/* FOOTER */
-
-footer {
-  max-width:1150px;
-  margin:30px auto 0;
-  padding:25px;
-  border-top:1px solid var(--line);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-  color:var(--muted);
-  font-size:12px;
-}
-
-footer strong {
-  color:var(--accent2);
-}
-
-/* MOBILE */
-
-@media(max-width:850px) {
-  header {
-    padding:18px;
-  }
-
-  main {
-    padding:20px 19px;
-  }
-
-  .hero {
-    min-height:auto;
-    grid-template-columns:1fr;
-    gap:35px;
-  }
-
-  .hero-content {
-    text-align:center;
-  }
-
-  .description {
-    margin:auto;
-  }
-
-  .features {
-    margin:27px auto 0;
-    text-align:left;
-  }
-
-  .loading-area {
-    margin:28px auto 0;
-  }
-
-  .visual-card {
-    max-width:360px;
-    min-height:380px;
-  }
-
-  .orb {
-    width:145px;
-    height:145px;
-  }
-
-  .orb span {
-    font-size:65px;
-  }
-
-  footer {
-    justify-content:center;
-    text-align:center;
-  }
-}
-
-@media(max-width:420px) {
-  h1 {
-    font-size:43px;
-  }
-
-  .features {
-    grid-template-columns:1fr;
-  }
-
-  .feature {
-    padding:12px;
-  }
-
-  .theme-btn span.theme-label {
-    display:none;
-  }
-
-  .visual-card {
-    min-height:360px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation:none!important;
-    transition:none!important;
-  }
-}
 </style>
 </head>
 
 <body>
 
-<div class="background" aria-hidden="true">
-  <i></i>
-  <i></i>
-  <i></i>
-</div>
+<div class="logo">GENESIX.</div>
 
-<div class="grid-bg"></div>
+<div class="loader"></div>
 
-<header>
-  <div class="logo">
-    <div class="logo-icon">G</div>
-    GENES<span>IX</span>
-  </div>
-
-  <button class="theme-btn" id="themeBtn" type="button">
-    <span id="themeIcon">🌙</span>
-    <span class="theme-label" id="themeLabel">Mode bleu nuit</span>
-    ▾
-  </button>
-</header>
-
-<main>
-<section class="hero">
-
-  <div class="hero-content">
-
-    <div class="chip">
-      <i></i>
-      BIENVENUE DANS GENESIX
-    </div>
-
-    <h1>
-      Bienvenue sur
-      <em>GENESIX.</em>
-    </h1>
-
-    <p class="description">
-      Découvrez une nouvelle expérience de communication.
-      Restez proche de vos amis, échangez vos idées,
-      partagez vos photos et créez de nouvelles connexions
-      dans un univers moderne et sécurisé.
-    </p>
-
-    <div class="features">
-
-      <div class="feature">
-        <div class="feature-icon">💬</div>
-        <div class="feature-text">
-          Discussions
-          <small>Échangez instantanément</small>
-        </div>
-      </div>
-
-      <div class="feature">
-        <div class="feature-icon">👥</div>
-        <div class="feature-text">
-          Communauté
-          <small>Retrouvez vos amis</small>
-        </div>
-      </div>
-
-      <div class="feature">
-        <div class="feature-icon">📸</div>
-        <div class="feature-text">
-          Partage
-          <small>Photos et souvenirs</small>
-        </div>
-      </div>
-
-      <div class="feature">
-        <div class="feature-icon">🔒</div>
-        <div class="feature-text">
-          Confidentialité
-          <small>Votre espace personnel</small>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- CHARGEMENT À LA PLACE DE CONTINUER -->
-
-    <div class="loading-area">
-      <div class="loading-spinner"></div>
-
-      <div class="loading-text">
-        <strong id="loadingTitle">
-          Connexion à GENESIX
-        </strong>
-
-        <span id="loadingMessage">
-          Préparation de votre espace...
-        </span>
-      </div>
-    </div>
-
-    <p class="note">
-      Votre espace personnel s'ouvre automatiquement.
-    </p>
-
-  </div>
-
-  <div class="visual">
-
-    <div class="visual-card">
-
-      <div class="orb">
-        <span>💬</span>
-      </div>
-
-      <div class="visual-title">
-        Votre monde connecté
-      </div>
-
-      <p class="visual-sub">
-        Un seul espace pour discuter, partager,
-        découvrir et rester en contact avec
-        les personnes qui comptent.
-      </p>
-
-      <div class="online">
-        <i></i>
-        Votre nouvelle expérience commence ici
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-</main>
-
-<footer>
-  <div>© 2026 GENESIX · Tous droits réservés</div>
-  <div>Créé par <strong>Jason Aloma 🇨🇩</strong></div>
-  <div>Kinshasa · RDC</div>
-</footer>
-
-<!-- THEME ET SESSION FIREBASE -->
-
-<script>
-(function(){
-
-  const root = document.documentElement;
-  const button = document.getElementById("themeBtn");
-  const icon = document.getElementById("themeIcon");
-  const label = document.getElementById("themeLabel");
-
-  const themes = [
-    {id:"dark",icon:"🌙",label:"Mode bleu nuit"},
-    {id:"white",icon:"☀️",label:"Mode blanc"},
-    {id:"black",icon:"⚫",label:"Mode noir"}
-  ];
-
-  let current = "dark";
-
-  try {
-    const saved = localStorage.getItem("genesix_theme");
-
-    if(themes.some(t => t.id === saved)){
-      current = saved;
-    }
-  } catch(e){}
-
-  function applyTheme(){
-
-    root.setAttribute(
-      "data-theme",
-      current === "dark" ? "" : current
-    );
-
-    const selected = themes.find(t => t.id === current);
-
-    icon.textContent = selected.icon;
-    label.textContent = selected.label;
-
-    document.querySelector(
-      'meta[name="theme-color"]'
-    ).content =
-      current === "white" ? "#f2f5ff" :
-      current === "black" ? "#000000" :
-      "#050a1a";
-
-    try {
-      localStorage.setItem("genesix_theme",current);
-    } catch(e){}
-  }
-
-  button.addEventListener("click",function(){
-
-    const index = themes.findIndex(t => t.id === current);
-
-    current = themes[(index + 1) % themes.length].id;
-
-    applyTheme();
-  });
-
-  applyTheme();
-
-})();
-</script>
+<p class="message" id="message">
+  Vérification de votre session...
+</p>
 
 <script type="module">
 
-const loadingTitle = document.getElementById("loadingTitle");
-const loadingMessage = document.getElementById("loadingMessage");
+import {
+  auth,
+  onAuthStateChanged
+} from "./assets/js/firebase.js";
+
+const message = document.getElementById("message");
 
 let redirected = false;
 
@@ -796,76 +89,44 @@ function redirectTo(page){
 
   redirected = true;
 
-  loadingTitle.textContent = "Ouverture de GENESIX";
-  loadingMessage.textContent = "Préparation de votre espace...";
+  message.textContent = "Ouverture de GENESIX...";
 
   window.location.replace(page);
 }
 
-async function checkFirebaseSession(){
+try{
 
-  try {
+  onAuthStateChanged(auth, (user)=>{
 
-    loadingTitle.textContent = "Connexion à GENESIX";
-    loadingMessage.textContent = "Vérification de votre session...";
+    if(user && user.uid){
 
-    // Firebase partagé : davbot-v2
-    const firebase = await import("./assets/js/firebase.js");
+      // Session Firebase active
+      redirectTo("discussions.html");
 
-    const auth = firebase.auth;
-    const onAuthStateChanged = firebase.onAuthStateChanged;
+    }else{
 
-    if(!auth || typeof onAuthStateChanged !== "function"){
-      throw new Error("Configuration Firebase ou exports manquants.");
+      // Aucune session active
+      redirectTo("login.html");
+
     }
 
-    onAuthStateChanged(
-      auth,
+  }, (error)=>{
 
-      (user)=>{
+    console.error("Erreur de session GENESIX :",error);
 
-        if(user && user.uid){
+    message.textContent =
+      "Impossible de vérifier votre session. Réessayez.";
 
-          loadingTitle.textContent = "Bienvenue !";
-          loadingMessage.textContent = "Ouverture de vos discussions...";
+  });
 
-          redirectTo("discussions.html");
+}catch(error){
 
-        }else{
+  console.error("Erreur Firebase :",error);
 
-          loadingTitle.textContent = "Bienvenue dans GENESIX";
-          loadingMessage.textContent = "Redirection vers la connexion...";
-
-          redirectTo("login.html");
-
-        }
-
-      },
-
-      (error)=>{
-
-        console.error("Firebase Auth :",error);
-
-        loadingTitle.textContent = "Erreur de connexion";
-        loadingMessage.textContent =
-          "Impossible de vérifier votre session. Réessayez.";
-
-      }
-    );
-
-  } catch(error) {
-
-    console.error("GENESIX Firebase :",error);
-
-    loadingTitle.textContent = "Connexion impossible";
-    loadingMessage.textContent =
-      "Vérifiez votre configuration Firebase et réessayez.";
-
-  }
+  message.textContent =
+    "Erreur de connexion à Firebase.";
 
 }
-
-checkFirebaseSession();
 
 </script>
 
