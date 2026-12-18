@@ -1,3 +1,4 @@
+HTML
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -114,6 +115,7 @@ button {cursor:pointer;}
 .actions {
   display:flex;
   gap:9px;
+  align-items:center;
 }
 
 .icon-btn {
@@ -125,30 +127,43 @@ button {cursor:pointer;}
   color:var(--text);
   font-size:22px;
   cursor:pointer;
+  display:grid;
+  place-items:center;
+  position:relative;
+  z-index:45;
 }
 
 /* MENU TROIS POINTS */
 
 .more-menu {
   position:fixed;
-  top:76px;
-  right:max(12px,calc((100vw - 620px)/2));
+  top:75px;
+  right:12px;
   width:255px;
+  max-width:calc(100vw - 24px);
   background:var(--surface);
   border:1px solid var(--border);
   border-radius:17px;
   padding:8px;
   box-shadow:0 12px 35px #0008;
-  z-index:100;
+  z-index:200;
   display:none;
+}
+
+.more-menu.show {
+  display:block;
   animation:menuIn .18s ease;
 }
 
-.more-menu.show {display:block;}
-
 @keyframes menuIn {
-  from {opacity:0;transform:translateY(-8px);}
-  to {opacity:1;transform:translateY(0);}
+  from {
+    opacity:0;
+    transform:translateY(-8px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
 .more-item {
@@ -156,7 +171,7 @@ button {cursor:pointer;}
   align-items:center;
   gap:13px;
   width:100%;
-  padding:14px 12px;
+  padding:15px 12px;
   border:0;
   background:transparent;
   color:var(--text);
@@ -165,7 +180,9 @@ button {cursor:pointer;}
   font-size:13px;
 }
 
-.more-item:active {background:var(--surface2);}
+.more-item:active {
+  background:var(--surface2);
+}
 
 .more-item span {
   width:25px;
@@ -180,9 +197,12 @@ button {cursor:pointer;}
   margin:5px 8px;
 }
 
-/* TITLE */
+/* TITRE */
 
-.heading {padding:25px 18px 17px;}
+.heading {
+  padding:25px 18px 17px;
+}
+
 .heading h2 {font-size:27px;}
 
 .heading p {
@@ -191,7 +211,7 @@ button {cursor:pointer;}
   margin-top:7px;
 }
 
-/* SEARCH */
+/* RECHERCHE */
 
 .search {
   margin:0 18px 20px;
@@ -222,7 +242,7 @@ button {cursor:pointer;}
 
 .search input::placeholder {color:var(--muted);}
 
-/* STATUS */
+/* STATUTS */
 
 .status-section {padding:0 18px 20px;}
 
@@ -266,7 +286,7 @@ button {cursor:pointer;}
   flex-shrink:0;
 }
 
-/* FILTERS */
+/* FILTRES */
 
 .filters {
   display:flex;
@@ -294,7 +314,7 @@ button {cursor:pointer;}
   border:none;
 }
 
-/* CHAT */
+/* DISCUSSIONS */
 
 .list-header {
   padding:0 18px 14px;
@@ -372,7 +392,7 @@ button {cursor:pointer;}
   padding:0 5px;
 }
 
-/* EMPTY */
+/* VIDE */
 
 .empty {
   display:none;
@@ -394,7 +414,10 @@ button {cursor:pointer;}
   box-shadow:0 0 35px #00cfff12;
 }
 
-.empty h3 {font-size:18px;margin-bottom:10px;}
+.empty h3 {
+  font-size:18px;
+  margin-bottom:10px;
+}
 
 .empty p {
   color:var(--muted);
@@ -415,7 +438,7 @@ button {cursor:pointer;}
   font-size:12px;
 }
 
-/* LOADING */
+/* CHARGEMENT */
 
 .loading {
   text-align:center;
@@ -436,7 +459,7 @@ button {cursor:pointer;}
 
 @keyframes spin {to {transform:rotate(360deg)}}
 
-/* FAB */
+/* BOUTON NOUVELLE DISCUSSION */
 
 .fab {
   position:fixed;
@@ -453,7 +476,7 @@ button {cursor:pointer;}
   z-index:20;
 }
 
-/* NAVIGATION */
+/* NAVIGATION BASSE */
 
 .bottom-nav {
   position:fixed;
@@ -488,7 +511,7 @@ button {cursor:pointer;}
 .nav-item b {display:block;font-size:21px;}
 .nav-item.active {color:var(--primary);}
 
-/* THEME MENU */
+/* THEMES */
 
 .overlay {
   display:none;
@@ -555,8 +578,6 @@ button {cursor:pointer;}
 
 <div class="app">
 
-<!-- HEADER -->
-
 <header class="header">
 
   <div class="brand">
@@ -569,22 +590,21 @@ button {cursor:pointer;}
 
   <div class="actions">
 
-    <button class="icon-btn"
-      onclick="openTheme()"
-      aria-label="Changer de thème">◐</button>
+    <button class="icon-btn" id="themeButton"
+      type="button" aria-label="Changer de thème">◐</button>
 
-    <button class="icon-btn"
-      onclick="toggleMoreMenu()"
-      aria-label="Plus d'options">⋮</button>
+    <button class="icon-btn" id="moreButton"
+      type="button" aria-label="Plus d'options">⋮</button>
 
   </div>
+
 </header>
 
 <!-- MENU TROIS POINTS -->
 
 <div class="more-menu" id="moreMenu">
 
-  <button class="more-item"
+  <button class="more-item" type="button"
     onclick="menuNavigate('parametres.html')">
     <span>⚙</span>
     Paramètres
@@ -592,13 +612,13 @@ button {cursor:pointer;}
 
   <div class="more-divider"></div>
 
-  <button class="more-item"
+  <button class="more-item" type="button"
     onclick="menuNavigate('creer-groupe.html')">
     <span>👥</span>
     Créer un groupe
   </button>
 
-  <button class="more-item"
+  <button class="more-item" type="button"
     onclick="menuNavigate('appareils.html')">
     <span>📱</span>
     Connecter mon appareil
@@ -606,32 +626,24 @@ button {cursor:pointer;}
 
   <div class="more-divider"></div>
 
-  <button class="more-item"
-    onclick="changeAccount()">
+  <button class="more-item" type="button"
+    id="changeAccountButton">
     <span>⇄</span>
     Changer de compte
   </button>
 
 </div>
 
-<!-- TITRE -->
-
 <section class="heading">
   <h2>Discussions</h2>
   <p>Vos conversations, toujours à portée de main.</p>
 </section>
 
-<!-- RECHERCHE -->
-
 <div class="search">
   <span>⌕</span>
-  <input type="search"
-    id="searchInput"
-    placeholder="Rechercher une discussion..."
-    autocomplete="off">
+  <input type="search" id="searchInput"
+  placeholder="Rechercher une discussion..." autocomplete="off">
 </div>
-
-<!-- STATUTS -->
 
 <section class="status-section">
 
@@ -640,33 +652,22 @@ button {cursor:pointer;}
     <a href="statut.html">Voir tout →</a>
   </div>
 
-  <div class="status-empty"
-    onclick="location.href='statut.html'">
-
+  <div class="status-empty" onclick="location.href='statut.html'">
     <div class="status-add">＋</div>
-
     <div>
       <strong style="color:var(--text)">Ajouter un statut</strong>
-      <p style="margin-top:5px">
-        Partagez une photo ou une pensée.
-      </p>
+      <p style="margin-top:5px">Partagez une photo ou une pensée.</p>
     </div>
-
   </div>
+
 </section>
 
-<!-- FILTRES -->
-
 <div class="filters">
-
   <button class="filter active" data-filter="all">Toutes</button>
   <button class="filter" data-filter="unread">Non lues</button>
   <button class="filter" data-filter="groups">Groupes</button>
   <button class="filter" data-filter="pinned">Épinglées</button>
-
 </div>
-
-<!-- LISTE DES DISCUSSIONS -->
 
 <div class="list-header">
   <h3>Messages</h3>
@@ -674,31 +675,22 @@ button {cursor:pointer;}
 </div>
 
 <div class="chat-list" id="chatList">
-
   <div class="loading" id="loading">
     <div class="spinner"></div>
     Connexion à GENESIX...
   </div>
-
 </div>
 
-<!-- AUCUNE DISCUSSION -->
-
 <div class="empty" id="empty">
-
   <div class="empty-icon">✉</div>
-
   <h3 id="emptyTitle">Aucune discussion</h3>
-
   <p id="emptyDescription">
     Vous n'avez pas encore de conversation.
     Commencez à discuter avec vos amis sur GENESIX.
   </p>
-
   <button onclick="location.href='nouvelle-discussion.html'">
     ＋ Nouvelle discussion
   </button>
-
 </div>
 
 <div class="footer">
@@ -708,11 +700,9 @@ button {cursor:pointer;}
 
 </div>
 
-<!-- NOUVELLE DISCUSSION -->
-
 <button class="fab"
-  onclick="location.href='nouvelle-discussion.html'"
-  aria-label="Nouvelle discussion">＋</button>
+onclick="location.href='nouvelle-discussion.html'"
+aria-label="Nouvelle discussion">＋</button>
 
 <!-- NAVIGATION -->
 
@@ -745,74 +735,52 @@ button {cursor:pointer;}
 
 </nav>
 
-<!-- PERSONNALISATION -->
+<!-- MENU THEMES -->
 
 <div class="overlay" id="themeOverlay">
 
   <div class="menu">
 
     <h3>Personnaliser GENESIX</h3>
-
     <p>Choisissez votre apparence préférée.</p>
 
     <div class="theme-options">
 
-      <button onclick="changeTheme('dark')">
-        🌌<br>Bleu nuit
-      </button>
-
-      <button onclick="changeTheme('white')">
-        ☀️<br>Blanc
-      </button>
-
-      <button onclick="changeTheme('black')">
-        🌑<br>Noir
-      </button>
+      <button onclick="changeTheme('dark')">🌌<br>Bleu nuit</button>
+      <button onclick="changeTheme('white')">☀️<br>Blanc</button>
+      <button onclick="changeTheme('black')">🌑<br>Noir</button>
 
     </div>
 
-    <button class="menu-close" onclick="closeTheme()">
-      Fermer
-    </button>
+    <button class="menu-close" onclick="closeTheme()">Fermer</button>
 
   </div>
 
 </div>
 
-<!-- JAVASCRIPT GENERAL -->
+<!-- JAVASCRIPT -->
 
 <script>
+
+(function() {
+  const theme = localStorage.getItem('genesix_theme') || 'dark';
+
+  document.body.classList.remove('white','black');
+
+  if(theme === 'white') document.body.classList.add('white');
+  if(theme === 'black') document.body.classList.add('black');
+})();
 
 function changeTheme(theme) {
 
   document.body.classList.remove('white','black');
 
-  if(theme === 'white') {
-    document.body.classList.add('white');
-  }
-
-  if(theme === 'black') {
-    document.body.classList.add('black');
-  }
+  if(theme === 'white') document.body.classList.add('white');
+  if(theme === 'black') document.body.classList.add('black');
 
   localStorage.setItem('genesix_theme',theme);
-
   closeTheme();
 }
-
-(function() {
-
-  const theme = localStorage.getItem('genesix_theme') || 'dark';
-
-  if(theme === 'white') {
-    document.body.classList.add('white');
-  }
-
-  if(theme === 'black') {
-    document.body.classList.add('black');
-  }
-
-})();
 
 function openTheme() {
   document.getElementById('themeOverlay').classList.add('show');
@@ -822,86 +790,44 @@ function closeTheme() {
   document.getElementById('themeOverlay').classList.remove('show');
 }
 
-document.getElementById('themeOverlay').addEventListener('click', e => {
-
-  if(e.target.id === 'themeOverlay') {
-    closeTheme();
-  }
-
+document.getElementById('themeButton').addEventListener('click', function(e) {
+  e.stopPropagation();
+  closeMoreMenu();
+  openTheme();
 });
 
-function toggleMoreMenu() {
+document.getElementById('themeOverlay').addEventListener('click', function(e) {
+  if(e.target === this) closeTheme();
+});
 
-  document.getElementById('moreMenu')
-    .classList.toggle('show');
+/* OUVERTURE FIABLE DU MENU */
 
-}
+const moreButton = document.getElementById('moreButton');
+const moreMenu = document.getElementById('moreMenu');
 
 function closeMoreMenu() {
-
-  document.getElementById('moreMenu')
-    .classList.remove('show');
-
+  moreMenu.classList.remove('show');
 }
+
+moreButton.addEventListener('click', function(e) {
+  e.preventDefault();
+  e.stopPropagation();
+
+  moreMenu.classList.toggle('show');
+});
+
+moreMenu.addEventListener('click', function(e) {
+  e.stopPropagation();
+});
+
+document.addEventListener('click', function() {
+  closeMoreMenu();
+});
 
 function menuNavigate(page) {
-
   closeMoreMenu();
   location.href = page;
-
 }
-
-function changeAccount() {
-
-  closeMoreMenu();
-
-  if(!confirm("Voulez-vous vous déconnecter pour changer de compte ?")) {
-    return;
-  }
-
-  import("./assets/js/firebase.js")
-    .then(async module => {
-
-      try {
-
-        await module.signOut(module.auth);
-
-        location.replace("login.html");
-
-      } catch(error) {
-
-        console.error("Erreur changement compte:",error);
-
-        alert("Impossible de changer de compte. Réessayez.");
-
-      }
-
-    })
-    .catch(error => {
-
-      console.error(error);
-
-      alert("Impossible de charger Firebase.");
-
-    });
-
-}
-
-document.addEventListener("click", function(event) {
-
-  const menu = document.getElementById("moreMenu");
-
-  if(
-    menu &&
-    !menu.contains(event.target) &&
-    !event.target.closest('[aria-label="Plus d\\'options"]')
-  ) {
-
-    closeMoreMenu();
-
-  }
-
-});
 
 </script>
 
@@ -929,11 +855,9 @@ const searchInput = document.getElementById("searchInput");
 
 let allChats = [];
 let filter = "all";
-let currentUser = null;
 let stopListening = null;
 
 function safe(value) {
-
   return String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;",
     "<":"&lt;",
@@ -941,7 +865,6 @@ function safe(value) {
     '"':"&quot;",
     "'":"&#39;"
   })[c]);
-
 }
 
 function timeFormat(timestamp) {
@@ -955,16 +878,13 @@ function timeFormat(timestamp) {
   const now = new Date();
 
   if(date.toDateString() === now.toDateString()) {
-
     return date.toLocaleTimeString("fr-FR",{
       hour:"2-digit",
       minute:"2-digit"
     });
-
   }
 
   return date.toLocaleDateString("fr-FR");
-
 }
 
 function render() {
@@ -984,17 +904,13 @@ function render() {
       (filter === "pinned" && chat.pinned);
 
     return matchesSearch && matchesFilter;
-
   });
 
   chats.sort((a,b) => {
-
     if(a.pinned !== b.pinned) {
       return Number(b.pinned)-Number(a.pinned);
     }
-
     return b.lastMessageAt-a.lastMessageAt;
-
   });
 
   chatList.innerHTML = "";
@@ -1017,7 +933,6 @@ function render() {
       : "Vos conversations apparaîtront ici dès que vous commencerez à échanger des messages.";
 
     return;
-
   }
 
   empty.style.display = "none";
@@ -1025,7 +940,6 @@ function render() {
   chats.forEach(chat => {
 
     const item = document.createElement("div");
-
     item.className = "chat";
 
     const avatar = chat.photo ||
@@ -1034,73 +948,44 @@ function render() {
       "&background=087bff&color=fff";
 
     item.innerHTML = `
-
       <div class="avatar-wrap">
-
-        <img class="avatar"
-          src="${safe(avatar)}"
-          alt="">
-
+        <img class="avatar" src="${safe(avatar)}" alt="">
       </div>
 
       <div class="chat-info">
-
         <div class="chat-top">
-
-          <span class="chat-name">
-            ${safe(chat.name)}
-          </span>
-
-          <span class="time">
-            ${safe(timeFormat(chat.lastMessageAt))}
-          </span>
-
+          <span class="chat-name">${safe(chat.name)}</span>
+          <span class="time">${safe(timeFormat(chat.lastMessageAt))}</span>
         </div>
 
         <div class="chat-bottom">
-
-          <span class="message">
-            ${safe(chat.lastMessage || "Nouvelle conversation")}
-          </span>
+          <span class="message">${safe(chat.lastMessage || "Nouvelle conversation")}</span>
 
           <div style="display:flex;gap:7px;align-items:center">
-
             ${chat.pinned ? '<span>📌</span>' : ''}
-
             ${chat.unread > 0
               ? `<span class="unread">${chat.unread > 99 ? "99+" : chat.unread}</span>`
               : ''}
-
           </div>
-
         </div>
-
       </div>
-
     `;
 
     item.querySelector("img").addEventListener("error", e => {
-
-      e.target.src =
-        "https://ui-avatars.com/api/?name=G&background=087bff&color=fff";
-
+      e.target.src = "https://ui-avatars.com/api/?name=G&background=087bff&color=fff";
     });
 
     item.addEventListener("click", () => {
-
       location.href =
         "conversation.html?conversationId=" +
         encodeURIComponent(chat.id);
-
     });
 
     chatList.appendChild(item);
-
   });
-
 }
 
-// CHARGEMENT DES DISCUSSIONS
+/* CHARGEMENT DES DISCUSSIONS */
 
 function loadDiscussions(uid) {
 
@@ -1114,16 +999,12 @@ function loadDiscussions(uid) {
     loading.style.display = "none";
 
     if(!snapshot.exists()) {
-
       allChats = [];
       render();
-
       return;
-
     }
 
     const data = snapshot.val();
-
     const entries = Object.entries(data);
 
     const results = await Promise.all(entries.map(async ([id,value]) => {
@@ -1134,7 +1015,6 @@ function loadDiscussions(uid) {
 
       let name = chat.title || chat.name || "";
       let photo = chat.photoURL || chat.photo || "";
-
       const otherUid = chat.otherUid || "";
 
       if(chat.type !== "group" && otherUid) {
@@ -1162,17 +1042,13 @@ function loadDiscussions(uid) {
           }
 
         } catch(error) {
-
           console.error("Erreur profil:",error);
-
         }
-
       }
 
       if(!name) return null;
 
       return {
-
         id,
         name,
         photo,
@@ -1181,62 +1057,48 @@ function loadDiscussions(uid) {
         lastMessageAt:Number(chat.lastMessageAt) || 0,
         unread:Number(chat.unreadCount) || 0,
         pinned:chat.pinned === true
-
       };
 
     }));
 
     allChats = results.filter(Boolean);
-
     render();
 
   }, error => {
 
     loading.style.display = "none";
-
     empty.style.display = "block";
-
     emptyTitle.textContent = "Erreur de connexion";
-
     emptyDescription.textContent =
       "Impossible de charger vos discussions. Vérifiez votre connexion et les règles Firebase.";
 
-    console.error(error);
+    console.error("Firebase discussions:",error);
 
   });
-
 }
 
-// AUTHENTIFICATION
+/* AUTHENTIFICATION */
 
 onAuthStateChanged(auth,user => {
 
   if(stopListening) {
-
     stopListening();
     stopListening = null;
-
   }
 
   if(!user) {
-
     location.replace("login.html");
-
     return;
-
   }
 
-  currentUser = user;
-
   loadDiscussions(user.uid);
-
 });
 
-// RECHERCHE
+/* RECHERCHE */
 
 searchInput.addEventListener("input",render);
 
-// FILTRES
+/* FILTRES */
 
 document.querySelectorAll(".filter").forEach(button => {
 
@@ -1247,14 +1109,41 @@ document.querySelectorAll(".filter").forEach(button => {
     });
 
     button.classList.add("active");
-
     filter = button.dataset.filter;
 
     render();
-
   });
 
 });
+
+/* CHANGER DE COMPTE */
+
+document.getElementById("changeAccountButton")
+  .addEventListener("click", async () => {
+
+    closeMoreMenu();
+
+    const confirmed = confirm(
+      "Voulez-vous vous déconnecter pour changer de compte GENESIX ?"
+    );
+
+    if(!confirmed) return;
+
+    try {
+
+      await signOut(auth);
+
+      location.replace("login.html");
+
+    } catch(error) {
+
+      console.error("Erreur de déconnexion:",error);
+
+      alert("Impossible de changer de compte. Réessayez.");
+
+    }
+
+  });
 
 </script>
 
