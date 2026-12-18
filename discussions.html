@@ -70,7 +70,7 @@ button,input{font-family:inherit}button{cursor:pointer}
 <button class="more-item" onclick="goPage('parametres.html')"><span>⚙</span>Paramètres</button>
 <div class="more-divider"></div>
 <button class="more-item" onclick="goPage('creer-groupe.html')"><span>👥</span>Créer un groupe</button>
-<button class="more-item" onclick="goPage('appareils.html')"><span>📱</span>Connecter mon appareil</button>
+<button class="more-item" onclick="goPage('connexion-appareil.html')"><span>📱</span>Connecter mon appareil</button>
 <div class="more-divider"></div>
 <button class="more-item" id="changeAccountButton"><span>⇄</span>Changer de compte</button>
 </div>
@@ -134,9 +134,7 @@ const moreMenu=document.getElementById('moreMenu');
 function closeMoreMenu(){moreMenu.classList.remove('show')}
 function goPage(page){closeMoreMenu();window.location.href=page;}
 document.getElementById('moreButton').addEventListener('click',e=>{e.stopPropagation();moreMenu.classList.toggle('show');});
-document.addEventListener('click',e=>{
-  if(!moreMenu.contains(e.target) && e.target.id!=='moreButton'){closeMoreMenu();}
-});
+document.addEventListener('click',e=>{if(!moreMenu.contains(e.target) && e.target.id!=='moreButton'){closeMoreMenu();}});
 document.getElementById('themeButton').addEventListener('click',e=>{e.stopPropagation();closeMoreMenu();openTheme();});
 document.getElementById('themeOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeTheme();});
 </script>
