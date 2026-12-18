@@ -1,0 +1,971 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<title>GENESIX — Groupe</title>
+
+<style>
+:root{
+  --bg:#050914;
+  --surface:#0b1425;
+  --surface2:#101d32;
+  --text:#f4f8ff;
+  --muted:#8494ad;
+  --border:rgba(255,255,255,.09);
+  --cyan:#00d4ff;
+  --blue:#0077ff;
+  --mine:linear-gradient(135deg,#075d83,#0751a2);
+  --other:#101d32;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+  max-width:900px;
+  margin:auto;
+  background:var(--bg);
+  position:relative;
+}
+.header{
+  min-height:66px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:8px 12px;
+  background:#0b1425;
+  border-bottom:1px solid var(--border);
+  z-index:5;
+}
+.back{
+  border:0;
+  background:transparent;
+  color:white;
+  font-size:28px;
+  width:30px;
+}
+.group-avatar{
+  width:43px;
+  height:43px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#0077ff,#00d4ff);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  flex-shrink:0;
+  font-size:21px;
+  font-weight:bold;
+}
+.group-avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.group-info{
+  flex:1;
+  min-width:0;
+  cursor:pointer;
+}
+.group-name{
+  font-size:16px;
+  font-weight:bold;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.group-subtitle{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.header-action{
+  width:38px;
+  height:38px;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:white;
+  font-size:20px;
+}
+.header-action:active{background:var(--surface2)}
+.menu-wrap{position:relative}
+.menu{
+  position:absolute;
+  top:47px;
+  right:0;
+  width:210px;
+  background:#142239;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:6px;
+  display:none;
+  box-shadow:0 10px 35px #0009;
+  z-index:20;
+}
+.menu.show{display:block}
+.menu button{
+  width:100%;
+  padding:13px;
+  text-align:left;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:white;
+  font-size:14px;
+}
+.menu button:active{background:#20334f}
+.menu .danger{color:#ff7373}
+.messages{
+  flex:1;
+  overflow-y:auto;
+  padding:16px 12px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(0,119,255,.07),transparent 35%),
+    radial-gradient(circle at 85% 80%,rgba(0,212,255,.04),transparent 35%),
+    var(--bg);
+  scroll-behavior:smooth;
+}
+.day-label{
+  align-self:center;
+  background:#142239;
+  color:#aab8cc;
+  font-size:11px;
+  padding:7px 13px;
+  border-radius:20px;
+  margin:4px 0 8px;
+}
+.message-row{
+  display:flex;
+  align-items:flex-end;
+  gap:7px;
+  max-width:88%;
+}
+.message-row.mine{
+  align-self:flex-end;
+  flex-direction:row-reverse;
+}
+.message-avatar{
+  width:29px;
+  height:29px;
+  border-radius:50%;
+  background:#142943;
+  display:grid;
+  place-items:center;
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:bold;
+  flex-shrink:0;
+  overflow:hidden;
+}
+.message-avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.bubble{
+  padding:9px 11px 7px;
+  background:var(--other);
+  border:1px solid var(--border);
+  border-radius:13px 13px 13px 4px;
+  min-width:85px;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.mine .bubble{
+  background:var(--mine);
+  border-color:rgba(0,212,255,.12);
+  border-radius:13px 13px 4px 13px;
+}
+.sender{
+  color:var(--cyan);
+  font-size:11px;
+  font-weight:bold;
+  margin-bottom:5px;
+}
+.message-text{
+  font-size:14px;
+  line-height:1.45;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+.message-meta{
+  display:flex;
+  justify-content:flex-end;
+  gap:5px;
+  color:#b7c8db;
+  font-size:10px;
+  margin-top:5px;
+}
+.system-message{
+  align-self:center;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:10px;
+}
+.composer{
+  display:flex;
+  align-items:flex-end;
+  gap:9px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:#0b1425;
+  border-top:1px solid var(--border);
+}
+.message-input{
+  flex:1;
+  min-width:0;
+  max-height:110px;
+  resize:none;
+  outline:none;
+  border:1px solid var(--border);
+  background:#101d32;
+  color:white;
+  border-radius:22px;
+  padding:12px 16px;
+  font-size:14px;
+  line-height:1.4;
+}
+.message-input::placeholder{color:#8191a9}
+.send-button{
+  width:45px;
+  height:45px;
+  flex-shrink:0;
+  border:0;
+  border-radius:50%;
+  color:#00101a;
+  background:linear-gradient(135deg,#00d4ff,#0077ff);
+  font-size:19px;
+  font-weight:bold;
+}
+.send-button:disabled{opacity:.4}
+.loading{
+  flex:1;
+  display:grid;
+  place-items:center;
+  color:var(--muted);
+  text-align:center;
+  padding:25px;
+  line-height:1.6;
+}
+.spinner{
+  width:35px;
+  height:35px;
+  border:3px solid #24344b;
+  border-top-color:var(--cyan);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+  margin:0 auto 12px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.overlay{
+  position:fixed;
+  inset:0;
+  background:#0009;
+  z-index:30;
+  display:none;
+  align-items:flex-end;
+}
+.overlay.show{display:flex}
+.panel{
+  width:100%;
+  max-width:600px;
+  margin:auto;
+  max-height:85dvh;
+  overflow:auto;
+  background:#0b1425;
+  border:1px solid var(--border);
+  border-radius:20px 20px 0 0;
+  padding:20px 17px calc(20px + env(safe-area-inset-bottom));
+}
+.panel-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:17px;
+}
+.panel-header h3{margin:0;font-size:17px}
+.close-panel{
+  border:0;
+  background:#172740;
+  color:white;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  font-size:19px;
+}
+.member-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 0;
+  border-bottom:1px solid var(--border);
+}
+.member-item .member-avatar{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#142943;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  color:var(--cyan);
+  font-weight:bold;
+}
+.member-item .member-avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.member-details{flex:1;min-width:0}
+.member-details strong{font-size:14px}
+.member-details small{
+  display:block;
+  color:var(--muted);
+  margin-top:4px;
+}
+.role{
+  color:var(--cyan);
+  font-size:11px;
+}
+.info-line{
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+  line-height:1.5;
+}
+.info-line span{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header class="header">
+
+    <button class="back" id="backButton">‹</button>
+
+    <div class="group-avatar" id="groupAvatar">👥</div>
+
+    <div class="group-info" id="groupInfoButton">
+      <div class="group-name" id="groupName">Chargement...</div>
+      <div class="group-subtitle" id="groupSubtitle">
+        Connexion au groupe...
+      </div>
+    </div>
+
+    <button class="header-action" id="membersButton"
+      aria-label="Membres">👥</button>
+
+    <div class="menu-wrap">
+      <button class="header-action" id="moreButton"
+        aria-label="Menu">⋮</button>
+
+      <div class="menu" id="moreMenu">
+        <button id="menuMembers">👥 Voir les membres</button>
+        <button id="menuInfo">ℹ️ Informations du groupe</button>
+        <button class="danger" id="menuLeave">↪ Quitter le groupe</button>
+      </div>
+    </div>
+
+  </header>
+
+  <main class="messages" id="messages">
+    <div class="loading">
+      <div>
+        <div class="spinner"></div>
+        Chargement de la conversation...
+      </div>
+    </div>
+  </main>
+
+  <form class="composer" id="messageForm">
+    <textarea
+      id="messageInput"
+      class="message-input"
+      rows="1"
+      maxlength="5000"
+      placeholder="Écrire un message..."
+    ></textarea>
+
+    <button class="send-button" id="sendButton"
+      type="submit" disabled>➤</button>
+  </form>
+
+</div>
+
+<!-- PANNEAU MEMBRES -->
+<div class="overlay" id="membersOverlay">
+  <div class="panel">
+    <div class="panel-header">
+      <h3>Membres du groupe</h3>
+      <button class="close-panel" data-close="membersOverlay">×</button>
+    </div>
+    <div id="membersList">
+      Chargement des membres...
+    </div>
+  </div>
+</div>
+
+<!-- PANNEAU INFORMATIONS -->
+<div class="overlay" id="infoOverlay">
+  <div class="panel">
+    <div class="panel-header">
+      <h3>Informations du groupe</h3>
+      <button class="close-panel" data-close="infoOverlay">×</button>
+    </div>
+    <div id="groupInfoContent"></div>
+  </div>
+</div>
+
+<script type="module">
+import {
+  auth,
+  db,
+  ref,
+  get,
+  set,
+  push,
+  update,
+  onValue,
+  onAuthStateChanged
+} from "./assets/js/firebase.js";
+
+/* ==========================================
+   GENESIX — CONVERSATION DE GROUPE
+   Créé par Jason Aloma 🇨🇩
+   Firebase : davbot-v2
+========================================== */
+
+const params = new URLSearchParams(location.search);
+const groupId = params.get("groupId");
+
+const messagesElement = document.getElementById("messages");
+const messageInput = document.getElementById("messageInput");
+const sendButton = document.getElementById("sendButton");
+const messageForm = document.getElementById("messageForm");
+const moreMenu = document.getElementById("moreMenu");
+
+let currentUser = null;
+let groupData = null;
+let profiles = {};
+let stopMessages = null;
+let stopGroup = null;
+let sending = false;
+
+function escapeHTML(value=""){
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function displayName(user={}){
+  return user.nomComplet ||
+    [user.prenom,user.nom].filter(Boolean).join(" ") ||
+    user.displayName ||
+    user.name ||
+    user.email ||
+    "Utilisateur GENESIX";
+}
+
+function photoOf(user={}){
+  return user.photoURL || user.photo || user.avatar || "";
+}
+
+function formatTime(timestamp){
+  if(!timestamp) return "";
+  return new Date(timestamp).toLocaleTimeString("fr-FR",{
+    hour:"2-digit",
+    minute:"2-digit"
+  });
+}
+
+function showError(message){
+  messagesElement.innerHTML =
+    `<div class="loading">${escapeHTML(message)}</div>`;
+}
+
+function closeMenu(){
+  moreMenu.classList.remove("show");
+}
+
+function showPanel(id){
+  closeMenu();
+  document.getElementById(id).classList.add("show");
+}
+
+function closePanel(id){
+  document.getElementById(id).classList.remove("show");
+}
+
+document.querySelectorAll("[data-close]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    closePanel(button.dataset.close);
+  });
+});
+
+document.querySelectorAll(".overlay").forEach(overlay=>{
+  overlay.addEventListener("click",event=>{
+    if(event.target===overlay) overlay.classList.remove("show");
+  });
+});
+
+document.getElementById("backButton").addEventListener("click",()=>{
+  location.replace("discussions.html");
+});
+
+document.getElementById("moreButton").addEventListener("click",event=>{
+  event.stopPropagation();
+  moreMenu.classList.toggle("show");
+});
+
+moreMenu.addEventListener("click",event=>event.stopPropagation());
+
+document.addEventListener("click",closeMenu);
+
+document.getElementById("membersButton").addEventListener("click",()=>{
+  renderMembers();
+  showPanel("membersOverlay");
+});
+
+document.getElementById("menuMembers").addEventListener("click",()=>{
+  renderMembers();
+  showPanel("membersOverlay");
+});
+
+document.getElementById("groupInfoButton").addEventListener("click",()=>{
+  renderGroupInfo();
+  showPanel("infoOverlay");
+});
+
+document.getElementById("menuInfo").addEventListener("click",()=>{
+  renderGroupInfo();
+  showPanel("infoOverlay");
+});
+
+/* Charger les profils des membres */
+async function loadProfiles(){
+  profiles = {};
+
+  const memberIds = Object.keys(groupData.members || {});
+
+  await Promise.all(memberIds.map(async uid=>{
+    try{
+      const snapshot = await get(ref(db,"users/"+uid));
+
+      if(snapshot.exists()){
+        profiles[uid] = snapshot.val();
+      }else{
+        profiles[uid] = {};
+      }
+    }catch(error){
+      console.warn("Profil inaccessible :",uid,error);
+      profiles[uid] = {};
+    }
+  }));
+}
+
+/* Afficher les informations principales */
+function renderGroupHeader(){
+  document.getElementById("groupName").textContent =
+    groupData.name || "Groupe GENESIX";
+
+  const memberCount = Object.keys(groupData.members || {}).length;
+
+  document.getElementById("groupSubtitle").textContent =
+    memberCount + (memberCount>1 ? " membres" : " membre");
+
+  const avatar = document.getElementById("groupAvatar");
+
+  if(groupData.photo){
+    avatar.innerHTML =
+      `<img src="${escapeHTML(groupData.photo)}" alt="Photo du groupe">`;
+  }else{
+    avatar.textContent = "👥";
+  }
+}
+
+/* Afficher les membres */
+function renderMembers(){
+  const container = document.getElementById("membersList");
+  const members = groupData.members || {};
+  const entries = Object.entries(members);
+
+  if(!entries.length){
+    container.innerHTML =
+      '<div class="system-message">Aucun membre.</div>';
+    return;
+  }
+
+  container.innerHTML = entries.map(([uid,member])=>{
+    const profile = profiles[uid] || {};
+    const name = displayName(profile);
+    const photo = photoOf(profile);
+    const role = member.role === "admin" ? "Administrateur" : "Membre";
+
+    const avatar = photo
+      ? `<img src="${escapeHTML(photo)}" alt="">`
+      : escapeHTML(name.charAt(0).toUpperCase());
+
+    return `
+      <div class="member-item">
+        <div class="member-avatar">${avatar}</div>
+        <div class="member-details">
+          <strong>${escapeHTML(name)}</strong>
+          <small>${escapeHTML(profile.email || "Membre GENESIX")}</small>
+        </div>
+        <div class="role">${role}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* Informations du groupe */
+function renderGroupInfo(){
+  const container = document.getElementById("groupInfoContent");
+  const memberCount = Object.keys(groupData.members || {}).length;
+
+  container.innerHTML = `
+    <div class="info-line">
+      <span>Nom du groupe</span>
+      ${escapeHTML(groupData.name || "Groupe GENESIX")}
+    </div>
+
+    <div class="info-line">
+      <span>Description</span>
+      ${escapeHTML(groupData.description || "Aucune description")}
+    </div>
+
+    <div class="info-line">
+      <span>Nombre de membres</span>
+      ${memberCount}
+    </div>
+
+    <div class="info-line">
+      <span>Créé le</span>
+      ${groupData.createdAt
+        ? new Date(groupData.createdAt).toLocaleString("fr-FR")
+        : "Date inconnue"}
+    </div>
+
+    <div class="info-line">
+      <span>Créateur</span>
+      ${escapeHTML(
+        displayName(profiles[groupData.createdBy] || {})
+      )}
+    </div>
+  `;
+}
+
+/* Créer l'affichage d'un message */
+function renderMessages(data){
+  const entries = Object.entries(data || {})
+    .map(([id,message])=>({...message,id}))
+    .sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+
+  if(!entries.length){
+    messagesElement.innerHTML =
+      '<div class="system-message">Bienvenue dans votre groupe 👥<br>Envoyez votre premier message !</div>';
+    return;
+  }
+
+  messagesElement.innerHTML = entries.map(message=>{
+    const mine = message.senderUid === currentUser.uid;
+    const senderProfile = profiles[message.senderUid] || {};
+    const senderName = displayName(senderProfile);
+    const photo = photoOf(senderProfile);
+    const initial = senderName.charAt(0).toUpperCase();
+
+    if(message.type === "system"){
+      return `
+        <div class="system-message">
+          ${escapeHTML(message.text || "")}
+        </div>
+      `;
+    }
+
+    const avatar = photo
+      ? `<img src="${escapeHTML(photo)}" alt="">`
+      : escapeHTML(initial);
+
+    return `
+      <div class="message-row ${mine ? "mine" : ""}">
+        <div class="message-avatar">${avatar}</div>
+
+        <div class="bubble">
+          ${mine ? "" :
+            `<div class="sender">${escapeHTML(senderName)}</div>`}
+
+          <div class="message-text">
+            ${escapeHTML(message.text || "")}
+          </div>
+
+          <div class="message-meta">
+            ${formatTime(message.createdAt)}
+            ${mine ? "✓✓" : ""}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  messagesElement.scrollTop = messagesElement.scrollHeight;
+}
+
+/* Écouter les messages en direct */
+function listenMessages(){
+  if(stopMessages) stopMessages();
+
+  const messagesRef = ref(db,"groups/"+groupId+"/messages");
+
+  stopMessages = onValue(messagesRef,snapshot=>{
+    renderMessages(snapshot.val() || {});
+  },error=>{
+    console.error("Erreur messages :",error);
+    showError("Impossible de charger les messages. Vérifiez les règles Firebase.");
+  });
+}
+
+/* Actualiser les données du groupe */
+function listenGroup(){
+  if(stopGroup) stopGroup();
+
+  const groupRef = ref(db,"groups/"+groupId);
+
+  stopGroup = onValue(groupRef,async snapshot=>{
+    if(!snapshot.exists()){
+      showError("Ce groupe n'existe plus.");
+      return;
+    }
+
+    const latest = snapshot.val();
+
+    if(!latest.members || !latest.members[currentUser.uid]){
+      showError("Vous ne faites plus partie de ce groupe.");
+      if(stopMessages) stopMessages();
+      return;
+    }
+
+    const oldMembers = Object.keys(groupData?.members || {}).sort().join("|");
+    const newMembers = Object.keys(latest.members || {}).sort().join("|");
+
+    groupData = latest;
+
+    renderGroupHeader();
+
+    if(oldMembers !== newMembers || !profiles[currentUser.uid]){
+      await loadProfiles();
+      renderMembers();
+      renderGroupInfo();
+    }
+  },error=>{
+    console.error("Erreur groupe :",error);
+    showError("Impossible de charger ce groupe. Vérifiez les autorisations Firebase.");
+  });
+}
+
+/* Envoyer un message */
+messageInput.addEventListener("input",()=>{
+  messageInput.style.height = "auto";
+  messageInput.style.height =
+    Math.min(messageInput.scrollHeight,110) + "px";
+
+  sendButton.disabled =
+    !messageInput.value.trim() || sending;
+});
+
+messageForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  if(!currentUser || sending || !groupData) return;
+
+  const text = messageInput.value.trim();
+  if(!text) return;
+
+  if(!groupData.members?.[currentUser.uid]){
+    alert("Vous ne faites plus partie de ce groupe.");
+    return;
+  }
+
+  sending = true;
+  sendButton.disabled = true;
+
+  try{
+    const now = Date.now();
+
+    const messagesRef = ref(db,"groups/"+groupId+"/messages");
+    const newMessage = push(messagesRef);
+
+    const profile = profiles[currentUser.uid] || {};
+
+    const messageData = {
+      id:newMessage.key,
+      text,
+      senderUid:currentUser.uid,
+      senderName:displayName(profile),
+      createdAt:now,
+      type:"text"
+    };
+
+    const updates = {};
+
+    updates[
+      "groups/"+groupId+"/messages/"+newMessage.key
+    ] = messageData;
+
+    updates["groups/"+groupId+"/lastMessage"] = text;
+    updates["groups/"+groupId+"/lastMessageAt"] = now;
+    updates["groups/"+groupId+"/updatedAt"] = now;
+
+    Object.keys(groupData.members).forEach(uid=>{
+      updates[
+        "userGroups/"+uid+"/"+groupId+"/lastMessage"
+      ] = text;
+
+      updates[
+        "userGroups/"+uid+"/"+groupId+"/lastMessageAt"
+      ] = now;
+    });
+
+    await update(ref(db),updates);
+
+    messageInput.value = "";
+    messageInput.style.height = "auto";
+
+  }catch(error){
+    console.error("Erreur envoi message :",error);
+    alert("Impossible d'envoyer le message : "+error.message);
+  }finally{
+    sending = false;
+    sendButton.disabled = !messageInput.value.trim();
+    messageInput.focus();
+  }
+});
+
+/* Quitter le groupe */
+document.getElementById("menuLeave").addEventListener("click",async()=>{
+  closeMenu();
+
+  if(!currentUser || !groupData) return;
+
+  const isAdmin = groupData.members?.[currentUser.uid]?.role === "admin";
+
+  const confirmed = confirm(
+    isAdmin
+      ? "Voulez-vous vraiment quitter ce groupe ? Si vous êtes le seul administrateur, pensez à désigner un autre administrateur avant de partir."
+      : "Voulez-vous vraiment quitter ce groupe ?"
+  );
+
+  if(!confirmed) return;
+
+  try{
+    const updates = {};
+
+    updates[
+      "groups/"+groupId+"/members/"+currentUser.uid
+    ] = null;
+
+    updates[
+      "userGroups/"+currentUser.uid+"/"+groupId
+    ] = null;
+
+    await update(ref(db),updates);
+
+    alert("Vous avez quitté le groupe.");
+    location.replace("discussions.html");
+
+  }catch(error){
+    console.error("Erreur quitter groupe :",error);
+    alert("Impossible de quitter le groupe : "+error.message);
+  }
+});
+
+/* Démarrage */
+async function startGroup(){
+  if(!groupId){
+    alert("Identifiant du groupe introuvable.");
+    location.replace("discussions.html");
+    return;
+  }
+
+  try{
+    const snapshot = await get(ref(db,"groups/"+groupId));
+
+    if(!snapshot.exists()){
+      alert("Ce groupe n'existe pas.");
+      location.replace("discussions.html");
+      return;
+    }
+
+    groupData = snapshot.val();
+
+    if(!groupData.members?.[currentUser.uid]){
+      alert("Vous ne faites pas partie de ce groupe.");
+      location.replace("discussions.html");
+      return;
+    }
+
+    await loadProfiles();
+
+    renderGroupHeader();
+    renderMembers();
+    renderGroupInfo();
+
+    listenMessages();
+    listenGroup();
+
+  }catch(error){
+    console.error("Erreur ouverture groupe :",error);
+    showError("Erreur de connexion au groupe : "+error.message);
+  }
+}
+
+/* Vérification de connexion */
+onAuthStateChanged(auth,user=>{
+  if(!user){
+    location.replace("login.html");
+    return;
+  }
+
+  currentUser = user;
+  startGroup();
+});
+
+/* Nettoyage des écouteurs */
+window.addEventListener("beforeunload",()=>{
+  if(stopMessages) stopMessages();
+  if(stopGroup) stopGroup();
+});
+</script>
+
+</body>
+</html>
