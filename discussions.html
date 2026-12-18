@@ -6,30 +6,17 @@
 <meta name="theme-color" content="#050914">
 <title>GENESIX — Discussions</title>
 <style>
-:root{
---bg:#050914;--surface:#0b1425;--surface2:#101e34;
---text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;
---border:rgba(0,207,255,.13)
-}
-body.white{
---bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;
---text:#142033;--muted:#77849a;--primary:#087bdb;
---border:rgba(0,0,0,.08)
-}
-body.black{
---bg:#000;--surface:#101010;--surface2:#1b1b1b;
---text:#fff;--muted:#999;--primary:#00cfff;--border:#292929
-}
+:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--border:rgba(0,207,255,.13)}
+body.white{--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--primary:#087bdb;--border:rgba(0,0,0,.08)}
+body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-button,input{font-family:inherit}
-button{cursor:pointer}
+button,input{font-family:inherit}button{cursor:pointer}
 .app{max-width:650px;min-height:100vh;margin:auto;padding-bottom:110px}
 .header{position:sticky;top:0;z-index:40;padding:17px 18px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:11px}
 .logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#006dff,#00d4ff);color:white;font-size:25px;font-weight:bold}
-.brand h1{font-size:22px;letter-spacing:1px}
-.brand h1 span{color:var(--primary)}
+.brand h1{font-size:22px;letter-spacing:1px}.brand h1 span{color:var(--primary)}
 .brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:4px}
 .actions{display:flex;gap:9px}
 .icon-btn{width:41px;height:41px;border-radius:13px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:22px;display:grid;place-items:center}
@@ -38,57 +25,35 @@ button{cursor:pointer}
 .more-item{display:flex;align-items:center;gap:13px;width:100%;padding:15px 12px;border:0;background:transparent;color:var(--text);text-align:left;border-radius:11px;font-size:13px}
 .more-item span{width:25px;text-align:center;font-size:19px;color:var(--primary)}
 .more-divider{height:1px;background:var(--border);margin:5px}
-.heading{padding:25px 18px 17px}
-.heading h2{font-size:27px}
-.heading p{color:var(--muted);font-size:12px;margin-top:7px}
+.heading{padding:25px 18px 17px}.heading h2{font-size:27px}.heading p{color:var(--muted);font-size:12px;margin-top:7px}
 .search{margin:0 18px 20px;height:48px;display:flex;align-items:center;gap:12px;padding:0 15px;border:1px solid var(--border);border-radius:15px;background:var(--surface)}
-.search span{font-size:21px;color:var(--primary)}
-.search input{width:100%;height:100%;background:transparent;border:0;outline:0;color:var(--text);font-size:13px}
-.status-section{padding:0 18px 20px}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.section-title h3{font-size:14px}
-.section-title a{color:var(--primary);text-decoration:none;font-size:12px}
+.search span{font-size:21px;color:var(--primary)}.search input{width:100%;height:100%;background:transparent;border:0;outline:0;color:var(--text);font-size:13px}
+.status-section{padding:0 18px 20px}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.section-title h3{font-size:14px}.section-title a{color:var(--primary);text-decoration:none;font-size:12px}
 .status-empty{padding:15px;border:1px dashed var(--border);border-radius:15px;display:flex;align-items:center;gap:13px;color:var(--muted);font-size:12px;cursor:pointer}
 .status-add{width:45px;height:45px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);color:var(--primary);font-size:25px;border:1px solid var(--border)}
 .filters{display:flex;gap:9px;padding:0 18px 20px;overflow-x:auto;scrollbar-width:none}
 .filter{padding:9px 17px;border-radius:25px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:12px;white-space:nowrap}
 .filter.active{background:linear-gradient(135deg,#0077ff,#00cfff);color:white;border:0}
-.list-header{padding:0 18px 14px;display:flex;justify-content:space-between}
-.list-header h3{font-size:15px}
-.list-header span{font-size:11px;color:var(--muted)}
-.chat-list{padding:0 13px}
-.chat{display:flex;align-items:center;gap:12px;padding:13px 7px;border-bottom:1px solid var(--border);cursor:pointer}
+.list-header{padding:0 18px 14px;display:flex;justify-content:space-between}.list-header h3{font-size:15px}.list-header span{font-size:11px;color:var(--muted)}
+.chat-list{padding:0 13px}.chat{display:flex;align-items:center;gap:12px;padding:13px 7px;border-bottom:1px solid var(--border);cursor:pointer}
 .avatar{width:54px;height:54px;border-radius:50%;object-fit:cover;background:var(--surface2);flex-shrink:0}
-.chat-info{flex:1;min-width:0}
-.chat-top,.chat-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.chat-top{margin-bottom:7px}
-.chat-name{font-weight:bold;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.time{color:var(--muted);font-size:10px}
+.chat-info{flex:1;min-width:0}.chat-top,.chat-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.chat-top{margin-bottom:7px}
+.chat-name{font-weight:bold;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.time{color:var(--muted);font-size:10px}
 .message{color:var(--muted);font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .unread{min-width:19px;height:19px;display:grid;place-items:center;background:var(--primary);color:#00121d;border-radius:20px;font-size:10px;padding:0 5px}
-.empty,.loading{text-align:center;padding:45px 20px;color:var(--muted);font-size:12px}
-.empty{display:none}
-.empty h3{font-size:18px;color:var(--text);margin-bottom:10px}
-.empty p{line-height:1.8;max-width:280px;margin:auto}
+.empty,.loading{text-align:center;padding:45px 20px;color:var(--muted);font-size:12px}.empty{display:none}
+.empty h3{font-size:18px;color:var(--text);margin-bottom:10px}.empty p{line-height:1.8;max-width:280px;margin:auto}
 .empty button{margin-top:20px;border:0;border-radius:13px;padding:13px 22px;background:linear-gradient(135deg,#0077ff,#00cfff);color:white;font-weight:bold}
 .spinner{width:30px;height:30px;border:3px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .fab{position:fixed;right:max(22px,calc((100vw - 610px)/2));bottom:98px;width:57px;height:57px;border:0;border-radius:19px;background:linear-gradient(135deg,#0077ff,#00d4ff);color:white;font-size:27px;box-shadow:0 8px 25px #008cff55;z-index:20}
 .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:650px;min-height:76px;background:var(--surface);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;z-index:30;padding:10px 3px calc(10px + env(safe-area-inset-bottom))}
-.nav-item{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
-.nav-item b{font-size:21px}
-.nav-item.active{color:var(--primary)}
-.overlay{display:none;position:fixed;inset:0;z-index:110;background:#0009;align-items:flex-end;justify-content:center}
-.overlay.show{display:flex}
-.menu{width:100%;max-width:650px;padding:25px 20px 35px;background:var(--surface);border-radius:25px 25px 0 0}
-.menu h3{margin-bottom:15px}
-.menu p{color:var(--muted);font-size:12px}
-.theme-options{display:flex;gap:10px;margin-top:17px}
-.theme-options button{flex:1;padding:15px 5px;border-radius:13px;border:1px solid var(--border);background:var(--surface2);color:var(--text)}
+.nav-item{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}.nav-item b{font-size:21px}.nav-item.active{color:var(--primary)}
+.overlay{display:none;position:fixed;inset:0;z-index:110;background:#0009;align-items:flex-end;justify-content:center}.overlay.show{display:flex}
+.menu{width:100%;max-width:650px;padding:25px 20px 35px;background:var(--surface);border-radius:25px 25px 0 0}.menu h3{margin-bottom:15px}.menu p{color:var(--muted);font-size:12px}
+.theme-options{display:flex;gap:10px;margin-top:17px}.theme-options button{flex:1;padding:15px 5px;border-radius:13px;border:1px solid var(--border);background:var(--surface2);color:var(--text)}
 .menu-close{margin-top:15px;width:100%;padding:14px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;color:var(--text)}
-.footer{text-align:center;color:var(--muted);font-size:10px;line-height:1.9;padding:25px 10px}
-.footer strong{color:var(--primary)}
-.toast{position:fixed;left:50%;bottom:95px;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 16px;border-radius:12px;font-size:12px;z-index:300;display:none;max-width:90%;text-align:center}
+.footer{text-align:center;color:var(--muted);font-size:10px;line-height:1.9;padding:25px 10px}.footer strong{color:var(--primary)}
 </style>
 </head>
 <body>
@@ -102,10 +67,10 @@ button{cursor:pointer}
 </header>
 
 <div class="more-menu" id="moreMenu">
-<button class="more-item" data-go="parametres.html"><span>⚙</span>Paramètres</button>
+<button class="more-item" onclick="goPage('parametres.html')"><span>⚙</span>Paramètres</button>
 <div class="more-divider"></div>
-<button class="more-item" data-go="creer-groupe.html"><span>👥</span>Créer un groupe</button>
-<button class="more-item" data-go="appareils.html"><span>📱</span>Connecter mon appareil</button>
+<button class="more-item" onclick="goPage('creer-groupe.html')"><span>👥</span>Créer un groupe</button>
+<button class="more-item" onclick="goPage('appareils.html')"><span>📱</span>Connecter mon appareil</button>
 <div class="more-divider"></div>
 <button class="more-item" id="changeAccountButton"><span>⇄</span>Changer de compte</button>
 </div>
@@ -114,8 +79,8 @@ button{cursor:pointer}
 <div class="search"><span>⌕</span><input type="search" id="searchInput" placeholder="Rechercher une discussion..."></div>
 
 <section class="status-section">
-<div class="section-title"><h3>Statuts</h3><a href="#" data-go="statut.html">Voir tout →</a></div>
-<div class="status-empty" data-go="statut.html">
+<div class="section-title"><h3>Statuts</h3><a href="statut.html">Voir tout →</a></div>
+<div class="status-empty" onclick="location.href='statut.html'">
 <div class="status-add">＋</div>
 <div><strong style="color:var(--text)">Ajouter un statut</strong><p style="margin-top:5px">Partagez une photo ou une pensée.</p></div>
 </div>
@@ -133,19 +98,19 @@ button{cursor:pointer}
 <div class="empty" id="empty">
 <h3 id="emptyTitle">Aucune discussion</h3>
 <p id="emptyDescription">Vos conversations et vos groupes apparaîtront ici.</p>
-<button data-go="nouvelle-discussion.html">＋ Nouvelle discussion</button>
+<button onclick="location.href='nouvelle-discussion.html'">＋ Nouvelle discussion</button>
 </div>
 <div class="footer"><strong>GENESIX</strong> © 2026<br>Kinshasa · RDC</div>
 </div>
 
-<button class="fab" data-go="nouvelle-discussion.html">＋</button>
+<button class="fab" onclick="location.href='nouvelle-discussion.html'">＋</button>
 
 <nav class="bottom-nav">
 <a class="nav-item active" href="discussions.html"><b>💬</b>Messages</a>
-<a class="nav-item" href="#" data-go="statut.html"><b>◉</b>Statuts</a>
-<a class="nav-item" href="#" data-go="appels.html"><b>☎</b>Appels</a>
-<a class="nav-item" href="#" data-go="contacts.html"><b>♧</b>Contacts</a>
-<a class="nav-item" href="#" data-go="profil.html"><b>◎</b>Profil</a>
+<a class="nav-item" href="statut.html"><b>◉</b>Statuts</a>
+<a class="nav-item" href="appels.html"><b>☎</b>Appels</a>
+<a class="nav-item" href="contacts.html"><b>♧</b>Contacts</a>
+<a class="nav-item" href="profil.html"><b>◎</b>Profil</a>
 </nav>
 
 <div class="overlay" id="themeOverlay">
@@ -159,139 +124,56 @@ button{cursor:pointer}
 <button class="menu-close" onclick="closeTheme()">Fermer</button>
 </div>
 </div>
-<div class="toast" id="toast"></div>
 
 <script>
-// --- THEME ---
-(function(){
-const t=localStorage.getItem('genesix_theme')||'dark';
-document.body.classList.remove('white','black');
-if(t==='white'||t==='black')document.body.classList.add(t);
-})();
-function changeTheme(t){
-document.body.classList.remove('white','black');
-if(t==='white'||t==='black')document.body.classList.add(t);
-localStorage.setItem('genesix_theme',t);closeTheme();
-}
+(function(){const t=localStorage.getItem('genesix_theme')||'dark';document.body.classList.remove('white','black');if(t==='white'||t==='black')document.body.classList.add(t);})();
+function changeTheme(t){document.body.classList.remove('white','black');if(t==='white'||t==='black')document.body.classList.add(t);localStorage.setItem('genesix_theme',t);closeTheme();}
 function openTheme(){document.getElementById('themeOverlay').classList.add('show')}
 function closeTheme(){document.getElementById('themeOverlay').classList.remove('show')}
 const moreMenu=document.getElementById('moreMenu');
 function closeMoreMenu(){moreMenu.classList.remove('show')}
+function goPage(page){closeMoreMenu();window.location.href=page;}
 document.getElementById('moreButton').addEventListener('click',e=>{e.stopPropagation();moreMenu.classList.toggle('show');});
-moreMenu.addEventListener('click',e=>e.stopPropagation());
-document.addEventListener('click',closeMoreMenu);
+document.addEventListener('click',e=>{
+  if(!moreMenu.contains(e.target) && e.target.id!=='moreButton'){closeMoreMenu();}
+});
 document.getElementById('themeButton').addEventListener('click',e=>{e.stopPropagation();closeMoreMenu();openTheme();});
 document.getElementById('themeOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeTheme();});
-
-// --- NAVIGATION SECURISEE ANTI-404 ---
-function showToast(msg){
-const t=document.getElementById('toast');
-t.textContent=msg; t.style.display='block';
-clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',3500);
-}
-async function goTo(page){
-  closeMoreMenu();
-  const base = page.split('?')[0];
-  try{
-    const res = await fetch(base, {method:'HEAD'});
-    if(!res.ok) throw new Error('missing');
-    location.href = page;
-  }catch(e){
-    showToast('Page manquante sur Vercel : '+base+' — vérifie que le fichier est à la racine');
-  }
-}
-document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-go]');
-  if(!el) return;
-  e.preventDefault();
-  goTo(el.getAttribute('data-go'));
-});
 </script>
 
 <script type="module">
 import {auth,db,ref,get,onValue,onAuthStateChanged,signOut} from "./assets/js/firebase.js";
 const $=id=>document.getElementById(id);
-let allChats=[]; let currentUid=null; let filter='all'; let stops=[]; let personalData={}; let groupData={};
+let allChats=[];let currentUid=null;let filter='all';let stops=[];let personalData={};let groupData={};
 function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function timeFormat(v){
-if(!v) return '';
-const d=new Date(Number(v)); if(isNaN(d.getTime())) return '';
-return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('fr-FR');
-}
+function timeFormat(v){if(!v)return '';const d=new Date(Number(v));if(isNaN(d.getTime()))return '';return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('fr-FR');}
 function render(){
 const q=$('searchInput').value.trim().toLowerCase();
-let chats=allChats.filter(c=>{
-const matches=(c.name+' '+c.lastMessage).toLowerCase().includes(q);
-const f=filter==='all'||(filter==='unread'&&c.unread>0)||(filter==='groups'&&c.type==='group')||(filter==='pinned'&&c.pinned);
-return matches&&f;
-});
+let chats=allChats.filter(c=>{const matches=(c.name+' '+c.lastMessage).toLowerCase().includes(q);const f=filter==='all'||(filter==='unread'&&c.unread>0)||(filter==='groups'&&c.type==='group')||(filter==='pinned'&&c.pinned);return matches&&f;});
 chats.sort((a,b)=>Number(b.pinned)-Number(a.pinned)||b.lastMessageAt-a.lastMessageAt);
-$('chatList').innerHTML='';
-$('chatCount').textContent=chats.length+(chats.length>1?' discussions':' discussion');
-if(!chats.length){
-$('empty').style.display='block';
-$('emptyTitle').textContent=q?'Aucun résultat':filter==='groups'?'Aucun groupe':'Aucune discussion';
-$('emptyDescription').textContent=q?'Aucun résultat ne correspond à votre recherche.':'Vos conversations et groupes apparaîtront ici.';
-return;
-}
+$('chatList').innerHTML='';$('chatCount').textContent=chats.length+(chats.length>1?' discussions':' discussion');
+if(!chats.length){$('empty').style.display='block';$('emptyTitle').textContent=q?'Aucun résultat':filter==='groups'?'Aucun groupe':'Aucune discussion';$('emptyDescription').textContent=q?'Aucun résultat ne correspond à votre recherche.':'Vos conversations et groupes apparaîtront ici.';return;}
 $('empty').style.display='none';
 chats.forEach(chat=>{
-const item=document.createElement('div'); item.className='chat';
+const item=document.createElement('div');item.className='chat';
 const fallback='https://ui-avatars.com/api/?name='+encodeURIComponent(chat.name)+'&background=087bff&color=fff';
-item.innerHTML=`
-<img class="avatar" src="${safe(chat.photo||fallback)}" alt="">
-<div class="chat-info">
-<div class="chat-top"><span class="chat-name">${chat.type==='group'?'👥 ':''}${safe(chat.name)}</span><span class="time">${safe(timeFormat(chat.lastMessageAt))}</span></div>
-<div class="chat-bottom"><span class="message">${safe(chat.lastMessage||'Nouvelle conversation')}</span>
-<div style="display:flex;gap:7px;align-items:center">${chat.pinned?'📌':''}${chat.unread>0?`<span class="unread">${chat.unread>99?'99+':chat.unread}</span>`:''}</div></div>
-</div>`;
+item.innerHTML=`<img class="avatar" src="${safe(chat.photo||fallback)}" alt=""><div class="chat-info"><div class="chat-top"><span class="chat-name">${chat.type==='group'?'👥 ':''}${safe(chat.name)}</span><span class="time">${safe(timeFormat(chat.lastMessageAt))}</span></div><div class="chat-bottom"><span class="message">${safe(chat.lastMessage||'Nouvelle conversation')}</span><div style="display:flex;gap:7px;align-items:center">${chat.pinned?'📌':''}${chat.unread>0?`<span class="unread">${chat.unread>99?'99+':chat.unread}</span>`:''}</div></div></div>`;
 item.querySelector('img').addEventListener('error',e=>{e.target.src=fallback});
-item.addEventListener('click',()=>{
-if(chat.type==='group'){ window.goToSafe('conversation-groupe.html?groupId='+encodeURIComponent(chat.id)); }
-else { window.goToSafe('conversation.html?conversationId='+encodeURIComponent(chat.id)); }
-});
+item.addEventListener('click',()=>{if(chat.type==='group'){location.href='conversation-groupe.html?groupId='+encodeURIComponent(chat.id);}else{location.href='conversation.html?conversationId='+encodeURIComponent(chat.id);}});
 $('chatList').appendChild(item);
 });
 }
 async function mergeChats(){
-if(!currentUid) return;
-const personal=await Promise.all(Object.entries(personalData||{}).map(async([id,v])=>{
-const c=v||{}; if(c.active===false) return null;
-let name=c.title||c.name||''; let photo=c.photo||c.photoURL||'';
-if(c.type!=='group'&&c.otherUid){
-try{ const p=await get(ref(db,'users/'+c.otherUid)); if(p.exists()){ const u=p.val(); name=name||u.displayName||[u.prenom,u.nom].filter(Boolean).join(' ')||u.username||u.email||'Discussion'; photo=photo||u.photoURL||u.photo||''; } }catch(e){console.error(e)}
+if(!currentUid)return;
+const personal=await Promise.all(Object.entries(personalData||{}).map(async([id,v])=>{const c=v||{};if(c.active===false)return null;let name=c.title||c.name||'';let photo=c.photo||c.photoURL||'';if(c.type!=='group'&&c.otherUid){try{const p=await get(ref(db,'users/'+c.otherUid));if(p.exists()){const u=p.val();name=name||u.displayName||[u.prenom,u.nom].filter(Boolean).join(' ')||u.username||u.email||'Discussion';photo=photo||u.photoURL||u.photo||'';}}catch(e){console.error(e)}}return{id,name:name||'Discussion',photo,type:c.type||'person',lastMessage:c.lastMessage||'',lastMessageAt:Number(c.lastMessageAt)||0,unread:Number(c.unreadCount)||0,pinned:c.pinned===true};}));
+const groups=await Promise.all(Object.entries(groupData||{}).map(async([id,m])=>{if(!m)return null;try{const s=await get(ref(db,'groups/'+id));if(!s.exists())return null;const g=s.val();if(!g.members||!g.members[currentUid])return null;return{id,name:g.name||m.name||'Groupe GENESIX',photo:g.photo||m.photo||'',type:'group',lastMessage:g.lastMessage||m.lastMessage||'Groupe créé',lastMessageAt:Number(g.lastMessageAt)||Number(g.updatedAt)||Number(g.createdAt)||0,unread:Number(m.unreadCount)||0,pinned:m.pinned===true};}catch(e){console.error('Groupe:',e);return null}}));
+const map=new Map();[...personal.filter(Boolean),...groups.filter(Boolean)].forEach(c=>{map.set(c.type+'_'+c.id,c);});allChats=Array.from(map.values());$('loading').style.display='none';render();
 }
-return {id,name:name||'Discussion',photo,type:c.type||'person',lastMessage:c.lastMessage||'',lastMessageAt:Number(c.lastMessageAt)||0,unread:Number(c.unreadCount)||0,pinned:c.pinned===true};
-}));
-const groups=await Promise.all(Object.entries(groupData||{}).map(async([id,m])=>{
-if(!m) return null;
-try{ const s=await get(ref(db,'groups/'+id)); if(!s.exists()) return null; const g=s.val(); if(!g.members||!g.members[currentUid]) return null;
-return {id,name:g.name||m.name||'Groupe GENESIX',photo:g.photo||m.photo||'',type:'group',lastMessage:g.lastMessage||m.lastMessage||'Groupe créé',lastMessageAt:Number(g.lastMessageAt)||Number(g.updatedAt)||Number(g.createdAt)||0,unread:Number(m.unreadCount)||0,pinned:m.pinned===true};
-}catch(e){console.error('Groupe:',e); return null}
-}));
-const map=new Map(); [...personal.filter(Boolean),...groups.filter(Boolean)].forEach(c=>{map.set(c.type+'_'+c.id,c);});
-allChats=Array.from(map.values()); const l=$('loading'); if(l) l.style.display='none'; render();
-}
-function load(uid){
-currentUid=uid; $('loading').style.display='block';
-stops.push(onValue(ref(db,'userConversations/'+uid),s=>{personalData=s.exists()?s.val():{}; mergeChats();},e=>console.error('Conversations:',e)));
-stops.push(onValue(ref(db,'userGroups/'+uid),s=>{groupData=s.exists()?s.val():{}; mergeChats();},e=>console.error('Groupes:',e)));
-}
-onAuthStateChanged(auth,user=>{
-stops.forEach(fn=>fn()); stops=[];
-if(!user){location.replace('login.html'); return} load(user.uid);
-});
+function load(uid){currentUid=uid;$('loading').style.display='block';stops.push(onValue(ref(db,'userConversations/'+uid),s=>{personalData=s.exists()?s.val():{};mergeChats();},e=>console.error('Conversations:',e)));stops.push(onValue(ref(db,'userGroups/'+uid),s=>{groupData=s.exists()?s.val():{};mergeChats();},e=>console.error('Groupes:',e)));}
+onAuthStateChanged(auth,user=>{stops.forEach(fn=>fn());stops=[];if(!user){location.replace('login.html');return}load(user.uid);});
 $('searchInput').addEventListener('input',render);
-document.querySelectorAll('.filter').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active')); b.classList.add('active'); filter=b.dataset.filter; render();});});
-$('changeAccountButton').addEventListener('click',async()=>{
-if(!confirm('Voulez-vous vous déconnecter pour changer de compte ?')) return;
-try{await signOut(auth); location.replace('login.html')}catch(e){alert('Erreur de déconnexion.'); console.error(e)}
-});
-window.goToSafe = async (page)=>{
-  const base=page.split('?')[0];
-  try{ const r=await fetch(base,{method:'HEAD'}); if(!r.ok) throw new Error('missing'); location.href=page; }
-  catch(e){ const t=document.getElementById('toast'); t.textContent='Page manquante : '+base; t.style.display='block'; setTimeout(()=>t.style.display='none',3500); }
-};
+document.querySelectorAll('.filter').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render();});});
+$('changeAccountButton').addEventListener('click',async()=>{if(!confirm('Voulez-vous vous déconnecter pour changer de compte ?'))return;try{await signOut(auth);location.replace('login.html')}catch(e){alert('Erreur de déconnexion.');console.error(e)}});
 </script>
 <script src="./assets/js/icons.js" defer></script>
 </body>
