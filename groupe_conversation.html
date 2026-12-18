@@ -62,11 +62,10 @@ button,input{font-family:inherit}button{cursor:pointer;color:inherit}
 .plus-panel{display:none;background:var(--surface);border-top:1px solid var(--border);padding:12px;grid-template-columns:repeat(4,1fr);gap:10px}
 .plus-panel.show{display:grid}
 .plus-panel button{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 4px;font-size:11px;color:var(--text)}
-/* === 3 POINTS = 1 SEULE LIGNE === */
+/* 3 POINTS = 1 SEULE LIGNE */
 .menu-panel{position:fixed;top:62px;right:8px;z-index:20;width:230px;background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:7px;box-shadow:0 12px 35px #0009;display:none}
 .menu-panel.show{display:block}
 .menu-panel button{width:100%;padding:15px 11px;text-align:left;background:none;border:0;border-radius:8px;font-size:14px;color:var(--text);font-weight:bold}
-.menu-panel button:active{background:var(--surface2)}
 .overlay{position:fixed;inset:0;background:#000a;z-index:30;display:none;align-items:flex-end}
 .overlay.show{display:flex}
 .panel{width:100%;max-width:650px;margin:auto;background:var(--surface);border-radius:22px 22px 0 0;padding:20px 17px calc(25px + env(safe-area-inset-bottom));max-height:85dvh;overflow-y:auto}
@@ -84,32 +83,26 @@ button,input{font-family:inherit}button{cursor:pointer;color:inherit}
 .action{width:100%;padding:13px;border:1px solid var(--border);background:var(--surface2);border-radius:10px;text-align:left;margin:5px 0;font-size:13px;color:var(--text)}
 .action.primary{background:linear-gradient(135deg,#0758b8,#007eae);border:0}
 .action.danger{color:var(--danger)}
-.switch-row{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)}
-.switch-row div{flex:1}
-.switch-row strong{font-size:13px}
-.switch-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.switch-row input{width:20px;height:20px;accent-color:var(--primary)}
 .empty{text-align:center;color:var(--muted);padding:20px;font-size:13px}
 .notice{background:#0077ff15;border:1px solid var(--border);padding:12px;border-radius:10px;color:var(--muted);font-size:11px;line-height:1.6;margin:10px 0}
 .sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .sticker-grid button{font-size:32px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px}
-.section-title{font-size:11px;color:var(--primary);font-weight:bold;margin:19px 0 9px;text-transform:uppercase;letter-spacing:1px}
 </style>
 </head>
 <body>
 <header class="header">
 <button class="back" id="backButton">‹</button>
-<img id="groupPhoto" class="group-avatar" src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff" onclick="openInfo()">
-<div class="group-info" onclick="openInfo()"><h2 id="groupName">Chargement...</h2><p id="groupSubtitle">GENESIX</p></div>
+<img id="groupPhoto" class="group-avatar" src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff" onclick="goToParams()">
+<div class="group-info" onclick="goToParams()"><h2 id="groupName">Chargement...</h2><p id="groupSubtitle">GENESIX</p></div>
 <div class="header-actions">
 <button id="audioCall" title="Appel vocal">☎</button>
 <button id="videoCall" title="Appel vidéo">▣</button>
-<button id="menuButton" title="Menu">⋮</button>
+<button id="menuButton" title="Plus">⋮</button>
 </div>
 </header>
 <!-- 3 POINTS = 1 SEULE LIGNE -->
 <div class="menu-panel" id="menuPanel">
-<button data-action="settings">⚙️ Plus de paramètres</button>
+<button onclick="goToParams()">⚙️ Plus de paramètres</button>
 </div>
 <div class="pinned-bar" id="pinnedBar" onclick="showPinned()">📌 <span id="pinnedText"></span></div>
 <div class="typing" id="typing">✍️ <span id="typingName"></span> est en train d'écrire...</div>
@@ -135,19 +128,12 @@ button,input{font-family:inherit}button{cursor:pointer;color:inherit}
 <input type="file" id="fileInput" hidden>
 <input type="file" id="photoInput" accept="image/*" hidden>
 </div>
-<!-- TOUS LES PARAMÈTRES WHATSAPP DANS UN SEUL PANNEAU -->
-<div class="overlay" id="settingsOverlay"><div class="panel"><div class="panel-head"><h3>⚙️ Plus de paramètres</h3><button class="close" data-close="settingsOverlay">×</button></div><div id="settingsContent"></div></div></div>
-<div class="overlay" id="membersOverlay"><div class="panel"><div class="panel-head"><h3>Membres du groupe</h3><button class="close" data-close="membersOverlay">×</button></div><div id="membersList"></div></div></div>
-<div class="overlay" id="requestsOverlay"><div class="panel"><div class="panel-head"><h3>Demandes</h3><button class="close" data-close="requestsOverlay">×</button></div><div id="requestsList"></div></div></div>
-<div class="overlay" id="addOverlay"><div class="panel"><div class="panel-head"><h3>Ajouter des utilisateurs</h3><button class="close" data-close="addOverlay">×</button></div><input class="field" id="userSearch" placeholder="Nom, téléphone ou email..."><div id="userResults"></div></div></div>
-<div class="overlay" id="inviteOverlay"><div class="panel"><div class="panel-head"><h3>Invitation</h3><button class="close" data-close="inviteOverlay">×</button></div><div id="inviteContent"></div></div></div>
-<div class="overlay" id="infoOverlay"><div class="panel"><div class="panel-head"><h3>Informations</h3><button class="close" data-close="infoOverlay">×</button></div><div id="infoContent"></div></div></div>
 <div class="overlay" id="searchOverlay"><div class="panel"><div class="panel-head"><h3>🔍 Rechercher</h3><button class="close" data-close="searchOverlay">×</button></div><input class="field" id="searchInGroup" placeholder="Chercher un message..."><div id="searchResults"></div></div></div>
 <div class="overlay" id="pollOverlay"><div class="panel"><div class="panel-head"><h3>📊 Sondage</h3><button class="close" data-close="pollOverlay">×</button></div><input class="field" id="pollQ" placeholder="Question..."><input class="field" id="pollO1" placeholder="Option 1"><input class="field" id="pollO2" placeholder="Option 2"><input class="field" id="pollO3" placeholder="Option 3 (facultatif)"><button class="action primary" onclick="createPoll()">Publier</button></div></div>
 <div class="overlay" id="eventOverlay"><div class="panel"><div class="panel-head"><h3>📅 Événement</h3><button class="close" data-close="eventOverlay">×</button></div><input class="field" id="eventTitle" placeholder="Titre"><input class="field" id="eventDate" type="datetime-local"><input class="field" id="eventPlace" placeholder="Lieu"><button class="action primary" onclick="createEvent()">Publier</button></div></div>
 <div class="overlay" id="stickerOverlay"><div class="panel"><div class="panel-head"><h3>😀 Stickers</h3><button class="close" data-close="stickerOverlay">×</button></div><div class="sticker-grid" id="stickerGrid"></div></div></div>
-<div class="overlay" id="mediaOverlay"><div class="panel"><div class="panel-head"><h3>🖼️ Médias, fichiers, liens</h3><button class="close" data-close="mediaOverlay">×</button></div><div id="mediaList"></div></div></div>
 <script>
+// === SYNC THEME GENESIX - CONNECTÉ À PARAMÈTRES ===
 function applyGenesixTheme(){const t=localStorage.getItem('genesix_theme')||'dark';const c=localStorage.getItem('genesix_custom_color');document.body.classList.remove('white','black');document.documentElement.style.removeProperty('--primary');if(t==='white')document.body.classList.add('white');if(t==='black')document.body.classList.add('black');if(t==='custom'&&c)document.documentElement.style.setProperty('--primary',c);}
 applyGenesixTheme();window.addEventListener('storage',e=>{if(e.key==='genesix_theme'||e.key==='genesix_custom_color')applyGenesixTheme();});window.addEventListener('pageshow',applyGenesixTheme);window.addEventListener('focus',applyGenesixTheme);
 function togglePlus(){document.getElementById('plusPanel').classList.toggle('show');}
@@ -170,40 +156,15 @@ function isOwner(){return getOwnerUid()&&getOwnerUid()===currentUser?.uid;}
 function isAdmin(){return isOwner()||group?.members?.[currentUser?.uid]?.role==="admin";}
 function isMember(){return !!group?.members?.[currentUser?.uid];}
 function canMessage(){if(group?.settings?.onlyAdminCanWrite) return isAdmin();return isAdmin()||group?.settings?.membersCanMessage!==false;}
-function canAdd(){return isAdmin()||group?.settings?.membersCanAdd!==false;}
 function canReply(){return group?.settings?.repliesEnabled!==false;}
-function canManageMember(uid){if(uid===getOwnerUid())return false;if(isOwner())return true;return isAdmin()&&group?.members?.[uid]?.role!=="admin";}
 function formatTime(t){const d=new Date(Number(t));if(isNaN(d.getTime()))return "";return d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});}
 function openPanel(id){$(id).classList.add("show");$("menuPanel").classList.remove("show");}
 function closePanel(id){$(id).classList.remove("show");}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closePanel(b.dataset.close));
 document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("show");}));
-window.openInfo=()=>{renderInfo();openPanel("infoOverlay");};
+// === 3 POINTS + CLIC SUR NOM -> plus-de-parametres.html ===
+window.goToParams=()=>{ if(groupId) location.href="plus-de-parametres.html?groupId="+encodeURIComponent(groupId); };
 async function loadProfiles(){const ids=Object.keys(group.members||{});const r=await Promise.all(ids.map(async uid=>{try{const s=await get(ref(db,"users/"+uid));return [uid,s.exists()?s.val():{}];}catch(e){return [uid,{}]}}));profiles=Object.fromEntries(r);}
-function renderMembers(){
-  const list=$("membersList");list.innerHTML="";
-  const entries=Object.entries(group.members||{});
-  list.innerHTML=`<div class="notice"><b>${entries.length} membres</b> • Propriétaire : <b>${escapeHTML(userName(profiles[getOwnerUid()]||{}))}</b></div>`;
-  entries.forEach(([uid,member])=>{
-    const user=profiles[uid]||{};const owner=uid===getOwnerUid();const admin=member.role==="admin";
-    const row=document.createElement("div");row.className="member";
-    const actions=document.createElement("div");
-    if(canManageMember(uid)){
-      const roleBtn=document.createElement("button");roleBtn.textContent=admin?"Retirer admin":"Nommer admin";roleBtn.onclick=()=>changeRole(uid,admin?"member":"admin");actions.appendChild(roleBtn);
-      const removeBtn=document.createElement("button");removeBtn.textContent="Retirer";removeBtn.onclick=()=>removeMember(uid);actions.appendChild(removeBtn);
-    } else if(owner&&uid!==currentUser.uid){const s=document.createElement("span");s.style.cssText="font-size:10px;color:var(--primary)";s.textContent="PROPRIÉTAIRE — NE PEUT PAS ÊTRE RETIRÉ";actions.appendChild(s);}
-    row.innerHTML=`<img src="${escapeHTML(userPhoto(user))}"><div class="member-info"><strong>${escapeHTML(userName(user))}</strong><small>${uid===currentUser.uid?"Vous":owner?"Propriétaire":"Membre GENESIX"}</small></div><span class="role">${owner?"PROPRIÉTAIRE":admin?"ADMIN":""}</span>`;
-    row.appendChild(actions);list.appendChild(row);
-  });
-  if(isAdmin()&&group.blockedMembers&&Object.keys(group.blockedMembers).length){
-    const t=document.createElement("div");t.innerHTML='<div style="font-size:11px;color:var(--primary);margin:15px 0 8px">RETIRÉS — SEUL L\'ADMIN PEUT LES RÉ-AJOUTER</div>';list.appendChild(t);
-    Object.keys(group.blockedMembers).forEach(uid=>{
-      const user=profiles[uid]||{};const row=document.createElement("div");row.className="member";
-      row.innerHTML=`<img src="${escapeHTML(userPhoto(user))}"><div class="member-info"><strong>${escapeHTML(userName(user))}</strong><small>Bloqué — même avec le lien il ne peut pas revenir</small></div>`;
-      const btn=document.createElement("button");btn.textContent="Ré-ajouter";btn.onclick=()=>reAddMember(uid);row.appendChild(btn);list.appendChild(row);
-    });
-  }
-}
 function renderMessages(data){
   allMessages=data||{};
   const area=$("messages");area.innerHTML="";
@@ -259,7 +220,6 @@ function startReply(msg){
 window.cancelReply=()=>{replyTo=null;$("replyPreview").classList.remove("show");};
 async function sendReplyRequest(msg){try{const r=push(ref(db,"groups/"+groupId+"/joinRequests"));await set(r,{type:"reply_request",messageId:msg.id,messageText:msg.text||"",fromUid:currentUser.uid,fromName:userName(profiles[currentUser.uid]||{}),status:"pending",requestedAt:Date.now()});alert("Demande envoyée. L'admin va accepter.");}catch(e){}}
 async function deleteMessage(id){if(!isAdmin())return;if(!confirm("Supprimer pour tout le monde ?"))return;await update(ref(db),{["groups/"+groupId+"/messages/"+id]:null});}
-async function systemMessage(text){const r=push(ref(db,"groups/"+groupId+"/messages"));await set(r,{id:r.key,type:"system",text,createdAt:Date.now()});}
 async function sendAnnounce(text){if(!isAdmin())return alert("Seul l'admin.");const r=push(ref(db,"groups/"+groupId+"/messages"));await set(r,{id:r.key,type:"announce",text,senderUid:currentUser.uid,senderName:userName(profiles[currentUser.uid]||{}),createdAt:Date.now()});}
 async function createPoll(){const q=$("pollQ").value.trim(),o1=$("pollO1").value.trim(),o2=$("pollO2").value.trim(),o3=$("pollO3").value.trim();if(!q||!o1||!o2)return alert("Question + 2 options.");const r=push(ref(db,"groups/"+groupId+"/messages"));await set(r,{id:r.key,type:"poll",question:q,options:[o1,o2,...(o3?[o3]:[])],votes:{},senderUid:currentUser.uid,senderName:userName(profiles[currentUser.uid]||{}),createdAt:Date.now()});closePanel("pollOverlay");$("pollQ").value="";$("pollO1").value="";$("pollO2").value="";$("pollO3").value="";}
 window.createPoll=createPoll;
@@ -275,7 +235,7 @@ async function startGroup(){
   group.settings={...DEFAULT_SETTINGS,...(group.settings||{})};
   $("groupName").textContent=group.name||"Groupe GENESIX";$("groupPhoto").src=group.photo||userPhoto({});$("groupSubtitle").textContent=Object.keys(group.members||{}).length+" membres";
   if(group.pinnedMessage){pinnedMsg=group.pinnedMessage;$("pinnedBar").classList.add("show");$("pinnedText").textContent=group.pinnedMessage.senderName+": "+(group.pinnedMessage.text||"").slice(0,60);}
-  await loadProfiles();renderMembers();updateComposer();
+  await loadProfiles();updateComposer();
   if(stopMessages)stopMessages();
   stopMessages=onValue(ref(db,"groups/"+groupId+"/messages"),s=>renderMessages(s.exists()?s.val():{}));
   if(stopGroup)stopGroup();
@@ -324,179 +284,13 @@ $("fileInput").addEventListener("change",async()=>{const f=$("fileInput").files[
 const stickers=["😂","❤️","🔥","🎉","👍","😍","😮","😢","🙏","💪","🎊","🌟","😎","🤣","🥳","👏"];
 $("stickerGrid").innerHTML=stickers.map(s=>`<button onclick="sendSticker('${s}')">${s}</button>`).join("");
 window.sendSticker=async(s)=>{await sendText(s,{type:"sticker"});closePanel("stickerOverlay");};
-// === PLUS DE PARAMÈTRES - COMME WHATSAPP ===
-function renderSettings(){
-  const c=$("settingsContent");c.innerHTML="";
-  // 1. INFOS DU GROUPE - tout le monde peut voir
-  c.innerHTML+=`<div class="section-title">Infos du groupe</div>
-  <button class="action" onclick="openPanelFromSettings('infoOverlay')">ℹ️ Informations du groupe</button>
-  <button class="action" onclick="openPanelFromSettings('membersOverlay')">👥 Tous les membres (${Object.keys(group.members||{}).length})</button>
-  <button class="action" onclick="openPanelFromSettings('mediaOverlay')">🖼️ Médias, fichiers, liens</button>
-  <button class="action" onclick="openPanelFromSettings('searchOverlay')">🔍 Rechercher dans le groupe</button>
-  <div class="notice">Description : ${escapeHTML(group.description||"Aucune description")}<br>Créé le : ${group.createdAt?new Date(group.createdAt).toLocaleDateString("fr-FR"):"-"}<br>Propriétaire : ${escapeHTML(userName(profiles[getOwnerUid()]||{}))}</div>`;
-  // 2. ACTIONS MEMBRES
-  c.innerHTML+=`<div class="section-title">Membres & Invitation</div>
-  <button class="action" onclick="openPanelFromSettings('addOverlay')">➕ Ajouter des utilisateurs</button>
-  <button class="action" onclick="openPanelFromSettings('inviteOverlay')">🔗 Invitation du groupe</button>
-  <button class="action" onclick="openPanelFromSettings('requestsOverlay')">📩 Demandes d'adhésion</button>`;
-  // 3. OUTILS
-  c.innerHTML+=`<div class="section-title">Outils</div>
-  <button class="action" onclick="openPanelFromSettings('pollOverlay')">📊 Créer un sondage</button>
-  <button class="action" onclick="openPanelFromSettings('eventOverlay')">📅 Créer un événement</button>
-  <button class="action" onclick="openPanelFromSettings('stickerOverlay')">😀 Stickers</button>
-  <button class="action primary" onclick="openAnnounceFromSettings()">📢 Annonce (Admin)</button>`;
-  // 4. AUTORISATIONS WHATSAPP - ADMIN SEULEMENT
-  const div=document.createElement("div");
-  div.innerHTML=`<div class="section-title">Autorisations du groupe — Admin</div>`;
-  if(!isAdmin()){
-    div.innerHTML+=`<div class="empty">🔒 Seul l'admin peut changer les autorisations.<br>Tu peux voir les réglages actuels :<br>• Envoyer messages : ${group.settings?.onlyAdminCanWrite?"Seuls admins":"Tout le monde"}<br>• Ajouter membres : ${group.settings?.membersCanAdd!==false?"Tout le monde":"Seuls admins"}<br>• Lien : ${group.settings?.linkEnabled===false?"Caché":"Visible"}<br>• Approbation : ${group.settings?.approvalRequired?"Obligatoire":"Non"}</div>`;
-  } else {
-    const opts=[
-      ["onlyAdminCanWrite","🔒 Seulement l'admin peut écrire","Si ON, le groupe devient un canal d'annonces."],
-      ["membersCanMessage","Envoyer des messages","Si OFF, seuls les admins écrivent."],
-      ["editGroupSettings","Modifier les paramètres du groupe","Si OFF, seuls les admins changent nom / photo / description."],
-      ["membersCanAdd","Ajouter d'autres membres","Si OFF, seuls les admins ajoutent."],
-      ["linkEnabled","Inviter via lien / QR","Si OFF, le lien est CACHÉ, seuls les admins le partagent."],
-      ["approvalRequired","Approuver les nouveaux membres","Si ON, l'admin doit accepter chaque demande."],
-      ["sendHistory","Envoyer l'historique aux nouveaux","Envoie les 100 derniers messages aux nouveaux."],
-      ["repliesEnabled","Autoriser les réponses directes","Si OFF, l'utilisateur doit laisser une demande."],
-    ];
-    opts.forEach(([k,t,d])=>{
-      const row=document.createElement("div");row.className="switch-row";
-      const lab=document.createElement("div");lab.innerHTML=`<strong>${t}</strong><small>${d}</small>`;
-      const inp=document.createElement("input");inp.type="checkbox";inp.checked=group.settings?.[k]===true||(k==="linkEnabled"&&group.settings?.linkEnabled!==false)||(k==="sendHistory"&&group.settings?.sendHistory!==false);
-      if(k==="linkEnabled") inp.checked=group.settings?.linkEnabled!==false;
-      if(k==="sendHistory") inp.checked=group.settings?.sendHistory!==false;
-      inp.onchange=()=>saveSetting(k,inp.checked);
-      row.append(lab,inp);div.appendChild(row);
-    });
-    const slowDiv=document.createElement("div");
-    slowDiv.innerHTML=`<div class="switch-row"><div><strong>🐢 Mode lent (secondes)</strong><small>0 = désactivé</small></div></div><input class="field" type="number" min="0" max="120" value="${group.settings?.slowMode||0}" onchange="saveSlow(this.value)">`;
-    div.appendChild(slowDiv);
-    const disDiv=document.createElement("div");
-    disDiv.innerHTML=`<div class="switch-row"><div><strong>⏳ Messages éphémères</strong><small>0 = jamais, 24 = 24h, 168 = 7 jours, 2160 = 90 jours</small></div></div><input class="field" type="number" value="${group.settings?.disappearing||0}" onchange="saveSetting('disappearing',parseInt(this.value)||0)">`;
-    div.appendChild(disDiv);
-    const adminDiv=document.createElement("div");
-    adminDiv.innerHTML=`<div class="section-title">Gérer les admins</div><div class="notice">Va dans Membres → choisis une personne → Nommer admin. L'admin nommé peut nommer un autre admin. Personne ne peut retirer le Propriétaire.</div>`;
-    div.appendChild(adminDiv);
-  }
-  c.appendChild(div);
-  // 5. DANGER
-  c.innerHTML+=`<div class="section-title">Quitter / Supprimer</div>
-  <button class="action" onclick="leaveGroup()">↪ Quitter le groupe</button>
-  <button class="action danger" onclick="deleteGroup()">🗑 Supprimer le groupe (Propriétaire uniquement)</button>`;
-}
-window.openPanelFromSettings=(id)=>{closePanel("settingsOverlay");setTimeout(()=>{if(id==="membersOverlay"){loadProfiles().then(()=>{renderMembers();openPanel(id);});} else if(id==="infoOverlay"){renderInfo();openPanel(id);} else if(id==="mediaOverlay"){renderMedia();openPanel(id);} else openPanel(id);},50);};
-window.openAnnounceFromSettings=()=>{closePanel("settingsOverlay");openAnnounce();};
-window.saveSlow=async(v)=>{await saveSetting("slowMode",parseInt(v)||0);};
-async function saveSetting(k,v){if(!isAdmin())return;await update(ref(db,"groups/"+groupId+"/settings"),{[k]:v});group.settings[k]=v;updateComposer();}
-async function changeRole(uid,role){
-  if(!canManageMember(uid))return alert("Tu ne peux pas retirer le propriétaire.");
-  if(!confirm(role==="admin"?"Nommer ADMIN ? Il pourra nommer d'autres admins.":"Retirer admin ?"))return;
-  try{await update(ref(db,"groups/"+groupId+"/members/"+uid),{role});await systemMessage(role==="admin"?(userName(profiles[uid])+" est maintenant administrateur."):(userName(profiles[uid])+" n'est plus administrateur."));group.members[uid].role=role;renderMembers();}catch(e){alert("Impossible.");}
-}
-async function removeMember(uid){
-  if(!canManageMember(uid)||uid===getOwnerUid())return alert("Propriétaire ne peut pas être retiré.");
-  if(!confirm("Retirer ? Même avec le lien il ne pourra plus revenir. Seul l'admin peut le ré-ajouter."))return;
-  try{const u={};u["groups/"+groupId+"/members/"+uid]=null;u["groups/"+groupId+"/blockedMembers/"+uid]={removedBy:currentUser.uid,removedAt:Date.now()};u["userGroups/"+uid+"/"+groupId]=null;await update(ref(db),u);await systemMessage(userName(profiles[uid])+" a été retiré.");delete group.members[uid];renderMembers();}catch(e){alert("Impossible.");}
-}
-async function reAddMember(uid){
-  if(!isAdmin())return;
-  try{const u={};u["groups/"+groupId+"/members/"+uid]={role:"member",joinedAt:Date.now()};u["groups/"+groupId+"/blockedMembers/"+uid]=null;u["userGroups/"+uid+"/"+groupId]={name:group.name,photo:group.photo||"",joinedAt:Date.now()};await update(ref(db),u);await systemMessage(userName(profiles[uid])+" a été ré-ajouté par l'admin.");alert("Ré-ajouté.");await loadProfiles();renderMembers();}catch(e){}
-}
-$("userSearch").addEventListener("input",async()=>{
-  const q=$("userSearch").value.trim().toLowerCase();const res=$("userResults");res.innerHTML="";if(q.length<2)return;
-  if(!canAdd()){res.innerHTML='<div class="empty">🔒 Ajout désactivé par l\'admin.</div>';return;}
-  try{const snap=await get(ref(db,"users"));if(!snap.exists())return;const users=snap.val();
-    Object.entries(users).forEach(([uid,user])=>{
-      if(!user||uid===currentUser.uid)return;if(group.members?.[uid]||group.blockedMembers?.[uid])return;
-      const name=userName(user);const txt=[name,user.email,user.telephone,user.phone,user.username].join(" ").toLowerCase();if(!txt.includes(q))return;
-      const row=document.createElement("div");row.className="member";row.innerHTML=`<img src="${escapeHTML(userPhoto(user))}"><div class="member-info"><strong>${escapeHTML(name)}</strong><small>Utilisateur GENESIX</small></div>`;
-      const btn=document.createElement("button");btn.textContent="Ajouter";btn.onclick=()=>addMember(uid);row.appendChild(btn);res.appendChild(row);
-    });
-    if(!res.children.length)res.innerHTML='<div class="empty">Aucun utilisateur.</div>';
-  }catch(e){}
-});
-async function addMember(uid){
-  if(!canAdd())return alert("Ajout désactivé.");
-  if(group.blockedMembers?.[uid])return alert("Bloqué. Ré-ajoute depuis Membres.");
-  try{const u={};u["groups/"+groupId+"/members/"+uid]={role:"member",joinedAt:Date.now()};u["userGroups/"+uid+"/"+groupId]={name:group.name,photo:group.photo||"",joinedAt:Date.now()};await update(ref(db),u);await systemMessage("Un nouvel utilisateur a rejoint.");alert("Ajouté.");$("userSearch").value="";$("userResults").innerHTML="";await loadProfiles();renderMembers();}catch(e){alert("Impossible.");}
-}
-async function renderRequests(){
-  if(!isAdmin())return;const list=$("requestsList");list.innerHTML='<div class="loading">Chargement...</div>';
-  try{
-    const snap=await get(ref(db,"groups/"+groupId+"/joinRequests"));list.innerHTML="";
-    if(!snap.exists()){list.innerHTML='<div class="empty">Aucune demande.</div>';return;}
-    for(const [rid,req] of Object.entries(snap.val())){
-      if(req.status!=="pending")continue;
-      const uid=req.fromUid||req.uid||rid;let user={};try{const s=await get(ref(db,"users/"+uid));if(s.exists())user=s.val();}catch(e){}
-      const row=document.createElement("div");row.className="member";
-      const label=req.type==="reply_request"?`Demande pour RÉPONDRE : "${(req.messageText||"").slice(0,40)}"`:"Demande d'adhésion";
-      row.innerHTML=`<img src="${escapeHTML(userPhoto(user))}"><div class="member-info"><strong>${escapeHTML(req.fromName||userName(user))}</strong><small>${label}</small></div>`;
-      const acc=document.createElement("button");acc.textContent="Accepter";acc.onclick=()=>decideRequest(rid,true,req);
-      const rej=document.createElement("button");rej.textContent="Refuser";rej.onclick=()=>decideRequest(rid,false,req);
-      row.append(acc,rej);list.appendChild(row);
-    }
-    if(!list.children.length)list.innerHTML='<div class="empty">Aucune demande.</div>';
-  }catch(e){list.innerHTML='<div class="error">Erreur.</div>';}
-}
-async function decideRequest(rid,accept,req){
-  if(!isAdmin())return;
-  try{
-    const u={};u["groups/"+groupId+"/joinRequests/"+rid]={...req,status:accept?"accepted":"rejected",decidedBy:currentUser.uid,decidedAt:Date.now()};
-    if(accept&&req.type!=="reply_request"){const uid=req.fromUid||req.uid||rid;u["groups/"+groupId+"/members/"+uid]={role:"member",joinedAt:Date.now()};u["userGroups/"+uid+"/"+groupId]={name:group.name,photo:group.photo||"",joinedAt:Date.now()};}
-    await update(ref(db),u);await renderRequests();alert(accept?"Acceptée.":"Refusée.");
-  }catch(e){}
-}
-async function renderInvite(){
-  const c=$("inviteContent");c.innerHTML="";
-  if(group.settings?.linkEnabled===false){c.innerHTML='<div class="empty">🔒 Lien CACHÉ par l\'admin.</div>';return;}
-  let code=group.inviteCode;
-  if(!code&&isAdmin()){code=push(ref(db,"groupInviteCodes")).key;await update(ref(db),{["groups/"+groupId+"/inviteCode"]:code,["groupInviteCodes/"+code]:groupId});group.inviteCode=code;}
-  if(!code){c.innerHTML='<div class="empty">Aucun lien. Demande à l\'admin.</div>';return;}
-  const url=location.origin+location.pathname.replace(/[^/]*$/,"")+"rejoindre-groupe.html?code="+encodeURIComponent(code);
-  c.innerHTML=`<div class="notice">Même avec ce lien, un utilisateur supprimé ne peut pas revenir.</div><input class="field" readonly id="inviteLink" value="${escapeHTML(url)}"><button class="action primary" id="copyInvite">Copier le lien</button>${isAdmin()?'<button class="action" id="renewInvite">Renouveler</button><button class="action danger" id="hideLink">🙈 Cacher le lien</button>':""}`;
-  $("copyInvite").onclick=async()=>{try{await navigator.clipboard.writeText(url);alert("Copié.");}catch(e){$("inviteLink").select();}};
-  if(isAdmin()){
-    $("renewInvite").onclick=async()=>{if(!isOwner())return alert("Seul propriétaire.");if(!confirm("Renouveler ?"))return;const old=group.inviteCode;const nc=push(ref(db,"groupInviteCodes")).key;const u={};if(old)u["groupInviteCodes/"+old]=null;u["groupInviteCodes/"+nc]=groupId;u["groups/"+groupId+"/inviteCode"]=nc;await update(ref(db),u);group.inviteCode=nc;renderInvite();};
-    $("hideLink").onclick=async()=>{await saveSetting("linkEnabled",false);renderInvite();alert("Lien caché.");};
-  }
-}
-function renderInfo(){
-  $("infoContent").innerHTML=`<div class="notice"><strong>${escapeHTML(group.name||"Groupe")}</strong><br>Propriétaire : ${escapeHTML(userName(profiles[getOwnerUid()]||{}))}<br>Membres : ${Object.keys(group.members||{}).length}<br>Créé le : ${group.createdAt?new Date(group.createdAt).toLocaleDateString("fr-FR"):"-"}<br><br><b style="color:var(--text)">Les utilisateurs peuvent voir :</b><br>• Membres • Infos • Lien si affiché • Messages • Médias • Sondages • Événements</div>${isOwner()?'<button class="action" id="renameGroup">✏️ Modifier le nom</button><button class="action" id="changePhoto">🖼️ Modifier la photo</button>':""}`;
-  if(isOwner()){
-    $("renameGroup").onclick=async()=>{const n=prompt("Nouveau nom",group.name||"");if(!n?.trim())return;await update(ref(db,"groups/"+groupId),{name:n.trim()});group.name=n.trim();$("groupName").textContent=n.trim();renderInfo();};
-    $("changePhoto").onclick=async()=>{const p=prompt("URL HTTPS",group.photo||"");if(!p?.trim())return;await update(ref(db,"groups/"+groupId),{photo:p.trim()});group.photo=p.trim();$("groupPhoto").src=p.trim();};
-  }
-}
-function renderMedia(){
-  const list=$("mediaList");list.innerHTML="";
-  const entries=Object.values(allMessages||{}).filter(m=>m.type==="image"||m.type==="file"||m.type==="audio");
-  if(!entries.length){list.innerHTML='<div class="empty">Aucun média.</div>';return;}
-  entries.forEach(m=>{const div=document.createElement("div");div.className="member";div.innerHTML=`<div class="member-info"><strong>${m.type==="image"?"🖼️ Photo":m.type==="audio"?"🎤 Vocal":"📎 Fichier"}</strong><small>${escapeHTML(m.senderName||"")} • ${formatTime(m.createdAt)}</small></div>`;list.appendChild(div);});
-}
 $("searchInGroup").addEventListener("input",()=>{
   const q=$("searchInGroup").value.trim().toLowerCase();const res=$("searchResults");res.innerHTML="";if(q.length<2)return;
   Object.values(allMessages||{}).forEach(m=>{if((m.text||"").toLowerCase().includes(q)){const div=document.createElement("div");div.className="notice";div.innerHTML=`<b>${escapeHTML(m.senderName||"")}</b> : ${escapeHTML(m.text||"")}`;res.appendChild(div);}});
   if(!res.children.length)res.innerHTML='<div class="empty">Aucun résultat.</div>';
 });
-async function leaveGroup(){
-  if(isOwner()){alert("Le propriétaire doit supprimer ou transférer avant de partir.");return;}
-  if(!confirm("Quitter ?"))return;
-  try{const u={};u["groups/"+groupId+"/members/"+currentUser.uid]=null;u["userGroups/"+currentUser.uid+"/"+groupId]=null;await update(ref(db),u);location.replace("discussions.html");}catch(e){}
-}
-async function deleteGroup(){
-  if(!isOwner()){alert("Seul le propriétaire peut supprimer.");return;}
-  if(!confirm("Supprimer définitivement ?"))return;if(!confirm("Irréversible. Continuer ?"))return;
-  try{const u={};Object.keys(group.members||{}).forEach(uid=>{u["userGroups/"+uid+"/"+groupId]=null;});if(group.inviteCode)u["groupInviteCodes/"+group.inviteCode]=null;u["groups/"+groupId]=null;await update(ref(db),u);alert("Supprimé.");location.replace("discussions.html");}catch(e){alert("Impossible.");}
-}
-// === 3 POINTS = 1 SEULE LIGNE ===
+// === 3 POINTS = 1 SEULE LIGNE -> plus-de-parametres.html ===
 $("menuButton").onclick=e=>{e.stopPropagation();$("menuPanel").classList.toggle("show");};
-$("menuPanel").onclick=async e=>{
-  const b=e.target.closest("[data-action]");if(!b)return;
-  $("menuPanel").classList.remove("show");
-  renderSettings();openPanel("settingsOverlay");
-};
 document.addEventListener("click",e=>{if(!e.target.closest(".menu-panel")&&!e.target.closest("#menuButton"))$("menuPanel").classList.remove("show");});
 $("audioCall").onclick=()=>{if(!isMember())return;location.href="appel-groupe.html?groupId="+encodeURIComponent(groupId)+"&type=audio";};
 $("videoCall").onclick=()=>{if(!isMember())return;location.href="appel-groupe.html?groupId="+encodeURIComponent(groupId)+"&type=video";};
