@@ -1,4 +1,3 @@
-HTML
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -6,368 +5,326 @@ HTML
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#050914">
-<title>GENESIX — Conversation de groupe</title>
+<title>GENESIX — Groupe</title>
 
 <style>
 :root{
-  --bg:#050914;
-  --surface:#0b1425;
-  --surface2:#101e34;
-  --text:#f4f8ff;
-  --muted:#8293ad;
-  --primary:#00cfff;
-  --border:rgba(0,207,255,.13);
+ --bg:#050914;
+ --surface:#0b1425;
+ --surface2:#101e34;
+ --text:#f4f8ff;
+ --muted:#8293ad;
+ --primary:#00cfff;
+ --blue:#0077ff;
+ --border:rgba(0,207,255,.14);
+ --danger:#ff526b;
+ --success:#26d99b;
 }
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-  -webkit-tap-highlight-color:transparent;
-}
+*{box-sizing:border-box;margin:0;padding:0;
+ -webkit-tap-highlight-color:transparent}
 body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  height:100dvh;
-  overflow:hidden;
+ background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;height:100dvh;overflow:hidden
 }
 button,input{font-family:inherit}
-button{cursor:pointer}
+button{cursor:pointer;color:inherit}
+.hidden{display:none!important}
 
 /* HEADER */
 .header{
-  height:68px;
-  background:var(--surface);
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  padding:0 13px;
-  gap:12px;
-  position:relative;
-  z-index:5;
+ height:68px;background:var(--surface);
+ border-bottom:1px solid var(--border);
+ display:flex;align-items:center;padding:0 10px;
+ gap:10px;position:relative;z-index:5
 }
 .back{
-  border:0;
-  background:transparent;
-  color:var(--text);
-  font-size:30px;
-  width:30px;
+ border:0;background:none;font-size:29px;width:27px
 }
 .group-avatar{
-  width:43px;
-  height:43px;
-  border-radius:50%;
-  background:var(--surface2);
-  object-fit:cover;
+ width:42px;height:42px;border-radius:50%;
+ object-fit:cover;background:var(--surface2)
 }
-.group-info{
-  flex:1;
-  min-width:0;
-}
+.group-info{flex:1;min-width:0}
 .group-info h2{
-  font-size:15px;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
+ font-size:14px;overflow:hidden;
+ white-space:nowrap;text-overflow:ellipsis
 }
-.group-info p{
-  font-size:11px;
-  color:var(--muted);
-  margin-top:4px;
-}
-.header-actions{
-  display:flex;
-  gap:5px;
-}
+.group-info p{font-size:10px;color:var(--muted);margin-top:4px}
+.header-actions{display:flex;align-items:center;gap:2px}
 .header-actions button{
-  background:transparent;
-  color:var(--text);
-  border:0;
-  font-size:22px;
-  padding:8px;
+ background:none;border:0;font-size:21px;padding:8px
 }
 
-/* MESSAGES */
+/* CHAT */
 .chat-area{
-  height:calc(100dvh - 138px);
-  overflow-y:auto;
-  padding:18px 13px 25px;
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-  scroll-behavior:smooth;
+ height:calc(100dvh - 140px);
+ overflow-y:auto;padding:16px 12px 25px;
+ display:flex;flex-direction:column;gap:12px
 }
-.date-label{
-  text-align:center;
-  color:var(--muted);
-  font-size:10px;
-  margin:8px;
+.date-label,.system-message{
+ text-align:center;color:var(--muted);
+ font-size:11px;padding:9px
 }
 .message-row{
-  display:flex;
-  align-items:flex-end;
-  gap:7px;
-  max-width:88%;
+ display:flex;align-items:flex-end;gap:7px;
+ max-width:88%
 }
-.message-row.mine{
-  align-self:flex-end;
-  flex-direction:row-reverse;
-}
+.message-row.mine{align-self:flex-end;flex-direction:row-reverse}
 .message-avatar{
-  width:29px;
-  height:29px;
-  border-radius:50%;
-  object-fit:cover;
-  background:var(--surface2);
-  flex-shrink:0;
+ width:29px;height:29px;border-radius:50%;
+ object-fit:cover;background:var(--surface2);flex-shrink:0
 }
 .bubble{
-  background:var(--surface);
-  border:1px solid var(--border);
-  padding:10px 12px;
-  border-radius:15px 15px 15px 4px;
-  min-width:80px;
-  max-width:100%;
-  overflow-wrap:anywhere;
+ background:var(--surface);
+ border:1px solid var(--border);
+ padding:10px 12px;border-radius:15px 15px 15px 4px;
+ min-width:90px;overflow-wrap:anywhere
 }
 .mine .bubble{
-  background:linear-gradient(135deg,#0758b8,#007eae);
-  border:0;
-  border-radius:15px 15px 4px 15px;
-  color:white;
+ background:linear-gradient(135deg,#0758b8,#007eae);
+ border:0;border-radius:15px 15px 4px 15px
 }
-.sender{
-  font-size:10px;
-  color:var(--primary);
-  font-weight:bold;
-  margin-bottom:5px;
-}
-.message-text{
-  font-size:14px;
-  line-height:1.45;
-  white-space:pre-wrap;
-}
-.message-meta{
-  text-align:right;
-  font-size:9px;
-  color:#a9b8cb;
-  margin-top:5px;
-}
-.system-message{
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-  padding:10px;
-}
-.loading{
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-  margin:auto;
-  padding:25px;
-}
-.error{
-  color:#ff8585;
-  text-align:center;
-  padding:25px;
-  font-size:13px;
-}
+.sender{font-size:10px;color:var(--primary);
+ font-weight:bold;margin-bottom:5px}
+.message-text{font-size:14px;line-height:1.5;white-space:pre-wrap}
+.message-meta{text-align:right;font-size:9px;color:#b5c6db;margin-top:5px}
+.message-audio{width:220px;max-width:100%;height:40px}
+.loading,.error{text-align:center;margin:auto;color:var(--muted);padding:25px}
+.error{color:var(--danger)}
 
 /* COMPOSER */
 .composer{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  min-height:70px;
-  background:var(--surface);
-  border-top:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  gap:9px;
-  padding:10px max(12px,calc((100vw - 650px)/2))
-    calc(10px + env(safe-area-inset-bottom));
+ position:fixed;bottom:0;left:0;right:0;
+ min-height:70px;background:var(--surface);
+ border-top:1px solid var(--border);
+ display:flex;align-items:center;gap:8px;
+ padding:9px 10px calc(9px + env(safe-area-inset-bottom))
 }
 .composer input{
-  flex:1;
-  min-width:0;
-  background:var(--surface2);
-  border:1px solid var(--border);
-  border-radius:25px;
-  padding:14px 17px;
-  color:var(--text);
-  outline:none;
-  font-size:14px;
+ flex:1;min-width:0;background:var(--surface2);
+ border:1px solid var(--border);border-radius:25px;
+ padding:14px;color:var(--text);outline:none
 }
-.composer input::placeholder{color:var(--muted)}
+.icon-btn{
+ width:39px;height:42px;border:0;background:transparent;
+ font-size:21px;flex-shrink:0
+}
 .send{
-  width:46px;
-  height:46px;
-  flex-shrink:0;
-  border:0;
-  border-radius:50%;
-  background:linear-gradient(135deg,#0077ff,#00d4ff);
-  color:white;
-  font-size:20px;
+ width:43px;height:43px;border:0;border-radius:50%;
+ background:linear-gradient(135deg,#0077ff,#00d4ff);
+ font-size:19px
 }
-.send:disabled{opacity:.45}
-
-/* MEMBERS */
-.members-panel{
-  position:fixed;
-  inset:0;
-  background:#0009;
-  z-index:20;
-  display:none;
-  align-items:flex-end;
-}
-.members-panel.show{display:flex}
-.panel{
-  width:100%;
-  max-width:650px;
-  margin:auto;
-  background:var(--surface);
-  border-radius:22px 22px 0 0;
-  padding:22px 17px 35px;
-  max-height:75vh;
-  overflow-y:auto;
-}
-.panel-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:17px;
-}
-.panel-head button{
-  border:0;
-  background:transparent;
-  color:var(--text);
-  font-size:25px;
-}
-.member{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:11px 0;
-  border-bottom:1px solid var(--border);
-}
-.member img{
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  object-fit:cover;
-  background:var(--surface2);
-}
-.member-info{flex:1}
-.member-info strong{font-size:13px}
-.member-info small{
-  display:block;
-  color:var(--muted);
-  margin-top:4px;
-  font-size:11px;
-}
-.admin{
-  font-size:10px;
-  color:var(--primary);
-}
+.send:disabled{opacity:.4}
+.recording{color:var(--danger)!important}
 
 /* MENU */
 .menu-panel{
-  position:fixed;
-  top:65px;
-  right:10px;
-  z-index:30;
-  width:210px;
-  padding:7px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:15px;
-  box-shadow:0 10px 30px #0008;
-  display:none;
+ position:fixed;top:62px;right:8px;z-index:20;
+ width:240px;background:var(--surface);
+ border:1px solid var(--border);border-radius:15px;
+ padding:7px;box-shadow:0 12px 35px #0009;display:none
 }
 .menu-panel.show{display:block}
 .menu-panel button{
-  width:100%;
-  border:0;
-  background:transparent;
-  color:var(--text);
-  text-align:left;
-  padding:14px 12px;
-  border-radius:9px;
-  font-size:13px;
+ width:100%;padding:13px 11px;text-align:left;
+ background:none;border:0;border-radius:8px;font-size:13px
 }
 .menu-panel button:active{background:var(--surface2)}
+
+/* PANELS */
+.overlay{
+ position:fixed;inset:0;background:#000a;z-index:30;
+ display:none;align-items:flex-end
+}
+.overlay.show{display:flex}
+.panel{
+ width:100%;max-width:650px;margin:auto;
+ background:var(--surface);border-radius:22px 22px 0 0;
+ padding:20px 17px calc(25px + env(safe-area-inset-bottom));
+ max-height:85dvh;overflow-y:auto
+}
+.panel-head{
+ display:flex;align-items:center;justify-content:space-between;
+ margin-bottom:18px
+}
+.panel-head h3{font-size:17px}
+.close{
+ background:none;border:0;font-size:27px
+}
+.section-title{
+ font-size:11px;color:var(--primary);
+ font-weight:bold;margin:19px 0 9px;
+ text-transform:uppercase;letter-spacing:1px
+}
+.member{
+ display:flex;align-items:center;gap:11px;
+ padding:11px 0;border-bottom:1px solid var(--border)
+}
+.member img{
+ width:42px;height:42px;border-radius:50%;
+ object-fit:cover;background:var(--surface2)
+}
+.member-info{flex:1;min-width:0}
+.member-info strong{font-size:13px}
+.member-info small{
+ display:block;color:var(--muted);font-size:11px;margin-top:4px
+}
+.role{font-size:9px;color:var(--primary)}
+.member button{
+ background:var(--surface2);border:1px solid var(--border);
+ padding:8px;border-radius:8px;font-size:11px
+}
+.field{
+ width:100%;padding:13px;background:var(--surface2);
+ border:1px solid var(--border);border-radius:10px;
+ color:var(--text);outline:none;margin:7px 0
+}
+.action{
+ width:100%;padding:13px;border:1px solid var(--border);
+ background:var(--surface2);border-radius:10px;
+ text-align:left;margin:5px 0;font-size:13px
+}
+.action.primary{
+ background:linear-gradient(135deg,#0758b8,#007eae);border:0
+}
+.action.danger{color:var(--danger)}
+.action.success{color:var(--success)}
+.switch-row{
+ display:flex;align-items:center;gap:10px;
+ justify-content:space-between;padding:14px 0;
+ border-bottom:1px solid var(--border)
+}
+.switch-row div{flex:1}
+.switch-row strong{font-size:13px}
+.switch-row small{
+ display:block;color:var(--muted);font-size:10px;margin-top:4px
+}
+.switch-row input{width:20px;height:20px;accent-color:var(--primary)}
+.badge{
+ padding:5px 8px;border-radius:7px;
+ background:#0077ff22;color:var(--primary);font-size:10px
+}
+.empty{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+.notice{
+ background:#0077ff15;border:1px solid var(--border);
+ padding:12px;border-radius:10px;color:var(--muted);
+ font-size:11px;line-height:1.6;margin:10px 0
+}
 </style>
 </head>
 
 <body>
 
 <header class="header">
-
-  <button class="back" id="backButton" aria-label="Retour">‹</button>
-
-  <img
-    id="groupPhoto"
-    class="group-avatar"
-    src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff"
-    alt=""
-  >
-
-  <div class="group-info">
-    <h2 id="groupName">Chargement du groupe...</h2>
-    <p id="groupSubtitle">GENESIX</p>
-  </div>
-
-  <div class="header-actions">
-    <button id="membersButton" aria-label="Membres">♙</button>
-    <button id="menuButton" aria-label="Options">⋮</button>
-  </div>
-
+ <button class="back" id="backButton">‹</button>
+ <img id="groupPhoto" class="group-avatar"
+ src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff">
+ <div class="group-info">
+  <h2 id="groupName">Chargement...</h2>
+  <p id="groupSubtitle">GENESIX</p>
+ </div>
+ <div class="header-actions">
+  <button id="audioCall" aria-label="Appel vocal">☎</button>
+  <button id="videoCall" aria-label="Appel vidéo">▣</button>
+  <button id="menuButton" aria-label="Menu">☰</button>
+ </div>
 </header>
 
 <div class="menu-panel" id="menuPanel">
-  <button id="showMembersButton">👥 Voir les membres</button>
-  <button id="groupInfoButton">ℹ Informations du groupe</button>
-  <button id="leaveGroupButton">↪ Quitter le groupe</button>
+ <button data-action="members">👥 Tous les membres</button>
+ <button data-action="requests">📩 Demandes d'adhésion</button>
+ <button data-action="add">➕ Ajouter des utilisateurs</button>
+ <button data-action="settings">⚙️ Paramètres du groupe</button>
+ <button data-action="invite">🔗 Invitation du groupe</button>
+ <button data-action="info">ℹ️ Informations du groupe</button>
+ <button data-action="leave">↪ Quitter le groupe</button>
+ <button data-action="delete" class="danger">🗑 Supprimer le groupe</button>
 </div>
 
 <main class="chat-area" id="messages">
-  <div class="loading">Chargement des messages...</div>
+ <div class="loading">Chargement des messages...</div>
 </main>
 
 <form class="composer" id="messageForm">
-  <input
-    id="messageInput"
-    type="text"
-    placeholder="Écrire un message..."
-    maxlength="4000"
-    autocomplete="off"
-  >
-  <button class="send" id="sendButton" type="submit">➤</button>
+ <button type="button" class="icon-btn" id="voiceButton">🎤</button>
+ <input id="messageInput" placeholder="Écrire un message..."
+ maxlength="4000" autocomplete="off">
+ <button class="send" id="sendButton" type="submit">➤</button>
 </form>
 
-<div class="members-panel" id="membersPanel">
-  <div class="panel">
-    <div class="panel-head">
-      <h3>Membres du groupe</h3>
-      <button id="closeMembers">×</button>
-    </div>
-    <div id="membersList"></div>
+<!-- MEMBRES -->
+<div class="overlay" id="membersOverlay">
+ <div class="panel">
+  <div class="panel-head">
+   <h3>Membres du groupe</h3>
+   <button class="close" data-close="membersOverlay">×</button>
   </div>
+  <div id="membersList"></div>
+ </div>
+</div>
+
+<!-- PARAMÈTRES -->
+<div class="overlay" id="settingsOverlay">
+ <div class="panel">
+  <div class="panel-head">
+   <h3>Paramètres du groupe</h3>
+   <button class="close" data-close="settingsOverlay">×</button>
+  </div>
+  <div id="settingsContent"></div>
+ </div>
+</div>
+
+<!-- DEMANDES -->
+<div class="overlay" id="requestsOverlay">
+ <div class="panel">
+  <div class="panel-head">
+   <h3>Demandes d'adhésion</h3>
+   <button class="close" data-close="requestsOverlay">×</button>
+  </div>
+  <div id="requestsList"></div>
+ </div>
+</div>
+
+<!-- AJOUT -->
+<div class="overlay" id="addOverlay">
+ <div class="panel">
+  <div class="panel-head">
+   <h3>Ajouter des utilisateurs</h3>
+   <button class="close" data-close="addOverlay">×</button>
+  </div>
+  <input class="field" id="userSearch"
+   placeholder="Nom, téléphone ou email...">
+  <div id="userResults"></div>
+ </div>
+</div>
+
+<!-- INVITATION -->
+<div class="overlay" id="inviteOverlay">
+ <div class="panel">
+  <div class="panel-head">
+   <h3>Invitation au groupe</h3>
+   <button class="close" data-close="inviteOverlay">×</button>
+  </div>
+  <div id="inviteContent"></div>
+ </div>
+</div>
+
+<!-- INFORMATIONS -->
+<div class="overlay" id="infoOverlay">
+ <div class="panel">
+  <div class="panel-head">
+   <h3>Informations du groupe</h3>
+   <button class="close" data-close="infoOverlay">×</button>
+  </div>
+  <div id="infoContent"></div>
+ </div>
 </div>
 
 <script type="module">
 
 import {
-  auth,
-  db,
-  ref,
-  get,
-  set,
-  push,
-  update,
-  onValue,
-  onAuthStateChanged
+ auth,db,ref,get,set,push,update,remove,
+ onValue,onAuthStateChanged
 } from "./assets/js/firebase.js";
 
 /* CONFIGURATION */
@@ -377,408 +334,942 @@ const groupId = params.get("groupId");
 
 const $ = id => document.getElementById(id);
 
-let currentUser = null;
-let group = null;
-let profiles = {};
-let stopMessages = null;
-let stopGroup = null;
+let currentUser=null;
+let group=null;
+let profiles={};
+let messagesData={};
+let stopMessages=null;
+let stopGroup=null;
+let stopRequests=null;
+let recording=false;
+let mediaRecorder=null;
+let audioChunks=[];
 
-/* OUTILS */
+const DEFAULT_SETTINGS={
+ membersCanMessage:true,
+ membersCanAdd:true,
+ linkEnabled:true,
+ repliesEnabled:true,
+ approvalRequired:false
+};
 
-function safe(value){
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[c]);
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
-function displayName(user){
-  return user?.displayName ||
-    [user?.prenom,user?.nom].filter(Boolean).join(" ") ||
-    user?.username ||
-    user?.email ||
-    "Utilisateur GENESIX";
+function userName(u){
+ return u?.displayName ||
+ [u?.prenom,u?.nom].filter(Boolean).join(" ") ||
+ u?.username || u?.email || "Utilisateur GENESIX";
 }
 
-function photoOf(user){
-  return user?.photoURL ||
-    user?.photo ||
-    user?.avatar ||
-    "https://ui-avatars.com/api/?name=G&background=087bff&color=fff";
+function userPhoto(u){
+ return u?.photoURL || u?.photo || u?.avatar ||
+ "https://ui-avatars.com/api/?name=G&background=087bff&color=fff";
 }
 
-function formatTime(timestamp){
-  const date = new Date(Number(timestamp));
-  if(isNaN(date.getTime())) return "";
-
-  return date.toLocaleTimeString("fr-FR",{
-    hour:"2-digit",
-    minute:"2-digit"
-  });
+function isOwner(){
+ return group?.ownerUid===currentUser?.uid;
 }
 
-/* CHARGER LES PROFILS */
+function isAdmin(){
+ return isOwner() ||
+ group?.members?.[currentUser?.uid]?.role==="admin";
+}
+
+function isMember(){
+ return !!group?.members?.[currentUser?.uid];
+}
+
+function canMessage(){
+ return isAdmin() || group?.settings?.membersCanMessage!==false;
+}
+
+function canAdd(){
+ return isAdmin() || group?.settings?.membersCanAdd!==false;
+}
+
+function canManageMember(uid){
+ if(uid===group?.ownerUid) return false;
+ if(isOwner()) return true;
+ return isAdmin() &&
+ group?.members?.[uid]?.role!=="admin";
+}
+
+function formatTime(time){
+ const d=new Date(Number(time));
+ if(isNaN(d.getTime())) return "";
+ return d.toLocaleTimeString("fr-FR",{
+ hour:"2-digit",minute:"2-digit"
+ });
+}
+
+function openPanel(id){
+ $(id).classList.add("show");
+ $("menuPanel").classList.remove("show");
+}
+
+function closePanel(id){
+ $(id).classList.remove("show");
+}
+
+document.querySelectorAll("[data-close]").forEach(button=>{
+ button.onclick=()=>closePanel(button.dataset.close);
+});
+
+document.querySelectorAll(".overlay").forEach(overlay=>{
+ overlay.addEventListener("click",e=>{
+  if(e.target===overlay) overlay.classList.remove("show");
+ });
+});
+
+/* PROFILS */
 
 async function loadProfiles(){
-
-  profiles = {};
-
-  const memberIds = Object.keys(group.members || {});
-
-  await Promise.all(memberIds.map(async uid => {
-
-    try{
-
-      const snapshot = await get(ref(db,"users/"+uid));
-
-      profiles[uid] = snapshot.exists()
-        ? snapshot.val()
-        : {};
-
-    }catch(error){
-
-      console.error("Profil:",error);
-      profiles[uid] = {};
-
-    }
-
-  }));
-
+ const ids=Object.keys(group.members||{});
+ const results=await Promise.all(ids.map(async uid=>{
+  try{
+   const s=await get(ref(db,"users/"+uid));
+   return [uid,s.exists()?s.val():{}];
+  }catch(e){return [uid,{}]}
+ }));
+ profiles=Object.fromEntries(results);
 }
 
-/* AFFICHER LES MEMBRES */
+/* AFFICHAGE DES MEMBRES */
 
 function renderMembers(){
+ const list=$("membersList");
+ list.innerHTML="";
 
-  const list = $("membersList");
-  list.innerHTML = "";
+ const entries=Object.entries(group.members||{});
 
-  Object.entries(group.members || {}).forEach(([uid,member])=>{
+ if(!entries.length){
+  list.innerHTML='<div class="empty">Aucun membre.</div>';
+  return;
+ }
 
-    const user = profiles[uid] || {};
+ entries.forEach(([uid,member])=>{
+  const user=profiles[uid]||{};
+  const owner=uid===group.ownerUid;
+  const admin=member.role==="admin";
+  const row=document.createElement("div");
+  row.className="member";
 
-    const row = document.createElement("div");
-    row.className = "member";
+  const actions=document.createElement("div");
 
-    row.innerHTML = `
-      <img src="${safe(photoOf(user))}" alt="">
-      <div class="member-info">
-        <strong>${safe(displayName(user))}</strong>
-        <small>${uid === currentUser.uid ? "Vous" : "Membre GENESIX"}</small>
-      </div>
-      ${member.role === "admin" ? '<span class="admin">ADMIN</span>' : ""}
-    `;
+  if(canManageMember(uid)){
+   const roleBtn=document.createElement("button");
+   roleBtn.textContent=admin?"Retirer admin":"Nommer admin";
+   roleBtn.onclick=()=>changeRole(uid,admin?"member":"admin");
+   actions.appendChild(roleBtn);
 
-    list.appendChild(row);
+   const removeBtn=document.createElement("button");
+   removeBtn.textContent="Retirer";
+   removeBtn.style.marginLeft="5px";
+   removeBtn.onclick=()=>removeMember(uid);
+   actions.appendChild(removeBtn);
+  }
 
-  });
+  row.innerHTML=`
+   <img src="${escapeHTML(userPhoto(user))}">
+   <div class="member-info">
+    <strong>${escapeHTML(userName(user))}</strong>
+    <small>${uid===currentUser.uid?"Vous":owner?"Propriétaire":"Membre GENESIX"}</small>
+   </div>
+   <span class="role">${owner?"PROPRIÉTAIRE":admin?"ADMIN":""}</span>
+  `;
 
-  $("groupSubtitle").textContent =
-    Object.keys(group.members || {}).length + " membres";
-
+  row.appendChild(actions);
+  list.appendChild(row);
+ });
 }
 
-/* AFFICHER LES MESSAGES */
+/* MESSAGES */
 
 function renderMessages(data){
+ const area=$("messages");
+ area.innerHTML="";
 
-  $("messages").innerHTML = "";
+ const entries=Object.entries(data||{}).sort((a,b)=>
+ Number(a[1]?.createdAt||0)-Number(b[1]?.createdAt||0)
+ );
 
-  const entries = Object.entries(data || {}).sort((a,b)=>
-    (Number(a[1]?.createdAt)||0) -
-    (Number(b[1]?.createdAt)||0)
-  );
+ if(!entries.length){
+  area.innerHTML='<div class="system-message">Bienvenue dans le groupe ! Envoyez le premier message.</div>';
+  return;
+ }
 
-  if(entries.length === 0){
+ entries.forEach(([id,msg])=>{
+  if(!msg||typeof msg!=="object")return;
 
-    $("messages").innerHTML =
-      '<div class="system-message">Le groupe est créé. Envoyez le premier message !</div>';
-
-    return;
+  if(msg.type==="system"){
+   const div=document.createElement("div");
+   div.className="system-message";
+   div.textContent=msg.text||"Événement du groupe";
+   area.appendChild(div);
+   return;
   }
 
-  entries.forEach(([id,msg])=>{
+  const mine=msg.senderUid===currentUser.uid;
+  const user=profiles[msg.senderUid]||{};
+  const row=document.createElement("div");
+  row.className="message-row"+(mine?" mine":"");
 
-    if(!msg || typeof msg !== "object") return;
+  const bubble=document.createElement("div");
+  bubble.className="bubble";
 
-    if(msg.type === "system"){
+  if(!mine){
+   const sender=document.createElement("div");
+   sender.className="sender";
+   sender.textContent=msg.senderName||userName(user);
+   bubble.appendChild(sender);
+  }
 
-      const system = document.createElement("div");
-      system.className = "system-message";
-      system.textContent = msg.text || "Événement du groupe";
+  if(msg.type==="audio"&&msg.audioUrl){
+   const audio=document.createElement("audio");
+   audio.controls=true;
+   audio.src=msg.audioUrl;
+   audio.className="message-audio";
+   bubble.appendChild(audio);
+  }else{
+   const content=document.createElement("div");
+   content.className="message-text";
+   content.textContent=msg.text||"";
+   bubble.appendChild(content);
+  }
 
-      $("messages").appendChild(system);
-      return;
-    }
+  const meta=document.createElement("div");
+  meta.className="message-meta";
+  meta.textContent=formatTime(msg.createdAt)+(mine?" ✓":"");
+  bubble.appendChild(meta);
 
-    const mine = msg.senderUid === currentUser.uid;
-    const user = profiles[msg.senderUid] || {};
+  const avatar=document.createElement("img");
+  avatar.className="message-avatar";
+  avatar.src=userPhoto(user);
 
-    const row = document.createElement("div");
+  row.append(avatar,bubble);
+  area.appendChild(row);
+ });
 
-    row.className = "message-row" + (mine ? " mine" : "");
-
-    row.innerHTML = `
-      <img class="message-avatar" src="${safe(photoOf(user))}" alt="">
-      <div class="bubble">
-        ${mine ? "" : `<div class="sender">${safe(msg.senderName || displayName(user))}</div>`}
-        <div class="message-text">${safe(msg.text || "")}</div>
-        <div class="message-meta">${formatTime(msg.createdAt)}${mine ? " ✓" : ""}</div>
-      </div>
-    `;
-
-    $("messages").appendChild(row);
-
-  });
-
-  $("messages").scrollTop = $("messages").scrollHeight;
-
+ area.scrollTop=area.scrollHeight;
 }
 
-/* CHARGER LE GROUPE */
+/* SYSTEME DE JOURNAL */
+
+async function systemMessage(text){
+ const messageRef=push(ref(db,"groups/"+groupId+"/messages"));
+ await set(messageRef,{
+  id:messageRef.key,
+  type:"system",
+  text,
+  createdAt:Date.now()
+ });
+}
+
+/* CHARGEMENT GROUPE */
 
 async function startGroup(){
+ if(!groupId){
+  $("messages").innerHTML='<div class="error">Identifiant du groupe manquant.</div>';
+  return;
+ }
 
-  if(!groupId){
+ const snapshot=await get(ref(db,"groups/"+groupId));
 
-    $("messages").innerHTML =
-      '<div class="error">Identifiant du groupe manquant.</div>';
+ if(!snapshot.exists()){
+  $("messages").innerHTML='<div class="error">Groupe introuvable.</div>';
+  return;
+ }
 
-    return;
+ group=snapshot.val();
+
+ if(!group.ownerUid){
+  $("messages").innerHTML='<div class="error">Ce groupe ne possède pas de propriétaire configuré.</div>';
+  return;
+ }
+
+ if(!isMember()){
+  $("messages").innerHTML='<div class="error">Vous ne faites pas partie de ce groupe.</div>';
+  $("messageInput").disabled=true;
+  $("sendButton").disabled=true;
+  return;
+ }
+
+ group.settings={...DEFAULT_SETTINGS,...(group.settings||{})};
+
+ $("groupName").textContent=group.name||"Groupe GENESIX";
+ $("groupPhoto").src=group.photo||userPhoto({});
+ $("groupSubtitle").textContent=Object.keys(group.members||{}).length+" membres";
+
+ await loadProfiles();
+ renderMembers();
+ updateComposer();
+
+ if(stopMessages)stopMessages();
+ stopMessages=onValue(ref(db,"groups/"+groupId+"/messages"),s=>{
+  messagesData=s.exists()?s.val():{};
+  renderMessages(messagesData);
+ },e=>{
+  console.error(e);
+  $("messages").innerHTML='<div class="error">Erreur de chargement des messages. Vérifiez les règles Firebase.</div>';
+ });
+
+ if(stopGroup)stopGroup();
+ stopGroup=onValue(ref(db,"groups/"+groupId),async s=>{
+  if(!s.exists()){
+   location.replace("discussions.html");
+   return;
   }
-
-  try{
-
-    const snapshot = await get(ref(db,"groups/"+groupId));
-
-    if(!snapshot.exists()){
-
-      $("messages").innerHTML =
-        '<div class="error">Ce groupe est introuvable.</div>';
-
-      return;
-    }
-
-    group = snapshot.val();
-
-    if(!group.members || !group.members[currentUser.uid]){
-
-      $("messages").innerHTML =
-        '<div class="error">Vous ne faites pas partie de ce groupe.</div>';
-
-      $("messageInput").disabled = true;
-      $("sendButton").disabled = true;
-
-      return;
-    }
-
-    $("groupName").textContent = group.name || "Groupe GENESIX";
-
-    $("groupPhoto").src = group.photo ||
-      "https://ui-avatars.com/api/?name="+
-      encodeURIComponent(group.name || "G")+
-      "&background=087bff&color=fff";
-
-    await loadProfiles();
-    renderMembers();
-
-    stopMessages = onValue(
-      ref(db,"groups/"+groupId+"/messages"),
-      snapshot => {
-        renderMessages(snapshot.exists() ? snapshot.val() : {});
-      },
-      error => {
-        console.error("Messages:",error);
-        $("messages").innerHTML =
-          '<div class="error">Impossible de charger les messages. Vérifiez les règles Firebase.</div>';
-      }
-    );
-
-  }catch(error){
-
-    console.error("Chargement groupe:",error);
-
-    $("messages").innerHTML =
-      '<div class="error">Erreur lors du chargement du groupe.</div>';
-
+  const latest=s.val();
+  if(!latest.members?.[currentUser.uid]){
+   $("messages").innerHTML='<div class="error">Vous avez été retiré du groupe.</div>';
+   $("messageInput").disabled=true;
+   $("sendButton").disabled=true;
+   if(stopMessages)stopMessages();
+   return;
   }
+  group=latest;
+  group.settings={...DEFAULT_SETTINGS,...(group.settings||{})};
+  $("groupName").textContent=group.name||"Groupe GENESIX";
+  $("groupSubtitle").textContent=Object.keys(group.members||{}).length+" membres";
+  updateComposer();
+ });
 
 }
 
-/* ENVOYER UN MESSAGE */
+/* COMPOSITEUR */
 
-$("messageForm").addEventListener("submit",async event=>{
-
-  event.preventDefault();
-
-  const text = $("messageInput").value.trim();
-
-  if(!text || !currentUser || !group) return;
-
-  if(!group.members || !group.members[currentUser.uid]){
-    alert("Vous ne faites plus partie de ce groupe.");
-    return;
-  }
-
-  $("sendButton").disabled = true;
-
-  try{
-
-    const now = Date.now();
-
-    const messagesRef = ref(db,"groups/"+groupId+"/messages");
-    const newMessage = push(messagesRef);
-
-    const messageData = {
-      id:newMessage.key,
-      text,
-      senderUid:currentUser.uid,
-      senderName:displayName(profiles[currentUser.uid] || {}),
-      createdAt:now,
-      type:"text"
-    };
-
-    await set(newMessage,messageData);
-
-    // Actualiser les informations du groupe.
-    const updates = {};
-
-    updates["groups/"+groupId+"/lastMessage"] = text;
-    updates["groups/"+groupId+"/lastMessageAt"] = now;
-    updates["groups/"+groupId+"/updatedAt"] = now;
-
-    Object.keys(group.members || {}).forEach(uid=>{
-
-      updates["userGroups/"+uid+"/"+groupId+"/lastMessage"] = text;
-      updates["userGroups/"+uid+"/"+groupId+"/lastMessageAt"] = now;
-
-    });
-
-    await update(ref(db),updates);
-
-    $("messageInput").value = "";
-
-  }catch(error){
-
-    console.error("Envoi message:",error);
-
-    alert("Impossible d'envoyer le message. Vérifiez les règles Firebase.");
-
-  }finally{
-
-    $("sendButton").disabled = false;
-    $("messageInput").focus();
-
-  }
-
-});
-
-/* MENU MEMBRES */
-
-function openMembers(){
-  $("membersPanel").classList.add("show");
+function updateComposer(){
+ const allowed=canMessage();
+ $("messageInput").disabled=!allowed;
+ $("sendButton").disabled=!allowed;
+ $("messageInput").placeholder=allowed?
+ "Écrire un message...":"Seuls les administrateurs peuvent écrire";
 }
 
-function closeMembers(){
-  $("membersPanel").classList.remove("show");
+/* ENVOI MESSAGE */
+
+$("messageForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const text=$("messageInput").value.trim();
+ if(!text||!isMember()||!canMessage())return;
+
+ $("sendButton").disabled=true;
+
+ try{
+  const now=Date.now();
+  const messageRef=push(ref(db,"groups/"+groupId+"/messages"));
+
+  await set(messageRef,{
+   id:messageRef.key,
+   text,
+   senderUid:currentUser.uid,
+   senderName:userName(profiles[currentUser.uid]||{}),
+   createdAt:now,
+   type:"text"
+  });
+
+  const updates={};
+  updates["groups/"+groupId+"/lastMessage"]=text;
+  updates["groups/"+groupId+"/lastMessageAt"]=now;
+  updates["groups/"+groupId+"/updatedAt"]=now;
+
+  Object.keys(group.members||{}).forEach(uid=>{
+   updates["userGroups/"+uid+"/"+groupId+"/lastMessage"]=text;
+   updates["userGroups/"+uid+"/"+groupId+"/lastMessageAt"]=now;
+  });
+
+  await update(ref(db),updates);
+  $("messageInput").value="";
+ }catch(e){
+  console.error(e);
+  alert("Impossible d'envoyer le message.");
+ }finally{
+  updateComposer();
+ }
+});
+
+/* PARAMÈTRES ADMIN */
+
+async function saveSetting(key,value){
+ if(!isAdmin())return;
+ await update(ref(db,"groups/"+groupId+"/settings"),{[key]:value});
+ group.settings[key]=value;
+ updateComposer();
 }
 
-$("membersButton").addEventListener("click",openMembers);
-$("showMembersButton").addEventListener("click",()=>{
-  $("menuPanel").classList.remove("show");
-  openMembers();
+/* AFFICHER PARAMÈTRES */
+
+function renderSettings(){
+ const content=$("settingsContent");
+ content.innerHTML="";
+
+ if(!isAdmin()){
+  content.innerHTML='<div class="empty">Accès réservé aux administrateurs.</div>';
+  return;
+ }
+
+ const options=[
+  ["membersCanMessage","Autoriser les membres à envoyer des messages","Désactiver pour les annonces administratives."],
+  ["membersCanAdd","Autoriser les membres à ajouter des utilisateurs","Les administrateurs conservent ce droit."],
+  ["linkEnabled","Activer le lien d'invitation","Masquer le lien pour empêcher les invitations."],
+  ["repliesEnabled","Autoriser les réponses","Autoriser les membres à répondre aux messages."],
+  ["approvalRequired","Approuver les nouveaux membres","Chaque demande doit être acceptée."]
+ ];
+
+ options.forEach(([key,title,description])=>{
+  const row=document.createElement("div");
+  row.className="switch-row";
+  const label=document.createElement("div");
+  label.innerHTML=`<strong>${title}</strong><small>${description}</small>`;
+  const input=document.createElement("input");
+  input.type="checkbox";
+  input.checked=group.settings?.[key]===true;
+  input.onchange=()=>saveSetting(key,input.checked).catch(()=>alert("Modification impossible."));
+  row.append(label,input);
+  content.appendChild(row);
+ });
+}
+
+/* GESTION DES ROLES */
+
+async function changeRole(uid,role){
+ if(!canManageMember(uid))return;
+ if(uid===group.ownerUid)return;
+
+ const label=role==="admin"?"nommer administrateur":"retirer le rôle administrateur";
+ if(!confirm("Voulez-vous "+label+" ?"))return;
+
+ try{
+  await update(ref(db,"groups/"+groupId+"/members/"+uid),{role});
+  await systemMessage(role==="admin"?
+   (userName(profiles[uid])+" est maintenant administrateur."):
+   (userName(profiles[uid])+" n'est plus administrateur."));
+  group.members[uid].role=role;
+  renderMembers();
+ }catch(e){alert("Impossible de modifier le rôle.");}
+}
+
+/* RETIRER MEMBRE */
+
+async function removeMember(uid){
+ if(!canManageMember(uid)||uid===group.ownerUid)return;
+
+ if(!confirm("Retirer définitivement cet utilisateur du groupe ?"))return;
+
+ try{
+  const updates={};
+  updates["groups/"+groupId+"/members/"+uid]=null;
+  updates["groups/"+groupId+"/blockedMembers/"+uid]={
+   removedBy:currentUser.uid,
+   removedAt:Date.now()
+  };
+  updates["userGroups/"+uid+"/"+groupId]=null;
+
+  await update(ref(db),updates);
+  await systemMessage(userName(profiles[uid])+" a été retiré du groupe.");
+
+  delete group.members[uid];
+  renderMembers();
+ }catch(e){
+  console.error(e);
+  alert("Impossible de retirer ce membre.");
+ }
+}
+
+/* AJOUTER UTILISATEUR */
+
+$("userSearch").addEventListener("input",async()=>{
+ const query=$("userSearch").value.trim().toLowerCase();
+ const results=$("userResults");
+ results.innerHTML="";
+ if(query.length<2)return;
+
+ try{
+  const snapshot=await get(ref(db,"users"));
+  if(!snapshot.exists())return;
+
+  const users=snapshot.val();
+  Object.entries(users).slice(0,1000).forEach(([uid,user])=>{
+   if(!user||uid===currentUser.uid)return;
+   if(group.members?.[uid]||group.blockedMembers?.[uid])return;
+
+   const name=userName(user);
+   const searchText=[name,user.email,user.telephone,user.phone,user.username].join(" ").toLowerCase();
+
+   if(!searchText.includes(query))return;
+
+   const row=document.createElement("div");
+   row.className="member";
+   row.innerHTML=`
+    <img src="${escapeHTML(userPhoto(user))}">
+    <div class="member-info"><strong>${escapeHTML(name)}</strong>
+    <small>Utilisateur GENESIX</small></div>
+   `;
+
+   const button=document.createElement("button");
+   button.textContent="Ajouter";
+   button.onclick=()=>addMember(uid);
+   row.appendChild(button);
+   results.appendChild(row);
+  });
+
+  if(!results.children.length){
+   results.innerHTML='<div class="empty">Aucun utilisateur trouvé.</div>';
+  }
+ }catch(e){
+  results.innerHTML='<div class="error">Erreur de recherche.</div>';
+ }
 });
-$("closeMembers").addEventListener("click",closeMembers);
 
-$("membersPanel").addEventListener("click",event=>{
-  if(event.target === $("membersPanel")) closeMembers();
-});
+async function addMember(uid){
+ if(!isAdmin()&&!canAdd()){
+  alert("Vous ne pouvez pas ajouter de membres.");
+  return;
+ }
+ if(group.blockedMembers?.[uid]){
+  alert("Cet utilisateur a été retiré. Seul un administrateur peut le réintégrer après vérification.");
+  return;
+ }
 
-/* MENU OPTIONS */
+ try{
+  const updates={};
+  updates["groups/"+groupId+"/members/"+uid]={
+   role:"member",
+   joinedAt:Date.now()
+  };
+  updates["userGroups/"+uid+"/"+groupId]={
+   name:group.name,
+   photo:group.photo||"",
+   joinedAt:Date.now()
+  };
+  await update(ref(db),updates);
+  await update(ref(db,"groups/"+groupId+"/blockedMembers"),{[uid]:null});
+  await systemMessage("Un nouvel utilisateur a rejoint le groupe.");
+  alert("Utilisateur ajouté.");
+  $("userSearch").value="";
+  $("userResults").innerHTML="";
+  await loadProfiles();
+  renderMembers();
+ }catch(e){
+  alert("Impossible d'ajouter cet utilisateur.");
+ }
+}
 
-$("menuButton").addEventListener("click",event=>{
-  event.stopPropagation();
-  $("menuPanel").classList.toggle("show");
-});
+/* DEMANDES D'ADHESION */
 
-$("menuPanel").addEventListener("click",event=>{
-  event.stopPropagation();
-});
+async function renderRequests(){
+ if(!isAdmin())return;
+ const list=$("requestsList");
+ list.innerHTML='<div class="loading">Chargement...</div>';
 
-document.addEventListener("click",()=>{
-  $("menuPanel").classList.remove("show");
-});
-
-$("groupInfoButton").addEventListener("click",()=>{
-  $("menuPanel").classList.remove("show");
-  openMembers();
-});
-
-/* QUITTER LE GROUPE */
-
-$("leaveGroupButton").addEventListener("click",async()=>{
-
-  $("menuPanel").classList.remove("show");
-
-  if(!group || !currentUser) return;
-
-  if(!confirm("Voulez-vous vraiment quitter ce groupe ?")) return;
-
-  try{
-
-    const updates = {};
-
-    updates["groups/"+groupId+"/members/"+currentUser.uid] = null;
-    updates["userGroups/"+currentUser.uid+"/"+groupId] = null;
-
-    await update(ref(db),updates);
-
-    alert("Vous avez quitté le groupe.");
-
-    location.replace("discussions.html");
-
-  }catch(error){
-
-    console.error("Quitter groupe:",error);
-
-    alert("Impossible de quitter ce groupe. Vérifiez les permissions Firebase.");
-
+ try{
+  const snapshot=await get(ref(db,"groups/"+groupId+"/joinRequests"));
+  list.innerHTML="";
+  if(!snapshot.exists()){
+   list.innerHTML='<div class="empty">Aucune demande actuellement.</div>';
+   return;
   }
 
+  const requests=snapshot.val();
+  for(const [uid,request] of Object.entries(requests)){
+   if(request.status!=="pending")continue;
+   let user={};
+   try{
+    const s=await get(ref(db,"users/"+uid));
+    if(s.exists())user=s.val();
+   }catch(e){}
+
+   const row=document.createElement("div");
+   row.className="member";
+   row.innerHTML=`
+    <img src="${escapeHTML(userPhoto(user))}">
+    <div class="member-info">
+     <strong>${escapeHTML(userName(user))}</strong>
+     <small>Demande d'adhésion</small>
+    </div>
+   `;
+
+   const accept=document.createElement("button");
+   accept.textContent="Accepter";
+   accept.onclick=()=>decideRequest(uid,true);
+
+   const reject=document.createElement("button");
+   reject.textContent="Refuser";
+   reject.style.marginLeft="5px";
+   reject.onclick=()=>decideRequest(uid,false);
+
+   row.append(accept,reject);
+   list.appendChild(row);
+  }
+
+  if(!list.children.length){
+   list.innerHTML='<div class="empty">Aucune demande en attente.</div>';
+  }
+ }catch(e){
+  list.innerHTML='<div class="error">Impossible de charger les demandes.</div>';
+ }
+}
+
+async function decideRequest(uid,accept){
+ if(!isAdmin())return;
+
+ try{
+  const updates={};
+  updates["groups/"+groupId+"/joinRequests/"+uid]={
+   status:accept?"accepted":"rejected",
+   decidedBy:currentUser.uid,
+   decidedAt:Date.now()
+  };
+
+  if(accept){
+   updates["groups/"+groupId+"/members/"+uid]={
+    role:"member",joinedAt:Date.now()
+   };
+   updates["userGroups/"+uid+"/"+groupId]={
+    name:group.name,
+    photo:group.photo||"",
+    joinedAt:Date.now()
+   };
+  }
+
+  await update(ref(db),updates);
+  await renderRequests();
+  alert(accept?"Demande acceptée.":"Demande refusée.");
+ }catch(e){
+  alert("Erreur lors du traitement.");
+ }
+}
+
+/* LIEN INVITATION */
+
+async function renderInvite(){
+ const content=$("inviteContent");
+ content.innerHTML="";
+
+ if(!isAdmin()||group.settings?.linkEnabled===false){
+  content.innerHTML='<div class="empty">Le lien d’invitation est désactivé ou indisponible.</div>';
+  return;
+ }
+
+ let code=group.inviteCode;
+
+ if(!code){
+  code=push(ref(db,"groupInviteCodes")).key;
+  await update(ref(db),{
+   ["groups/"+groupId+"/inviteCode"]:code,
+   ["groupInviteCodes/"+code]:groupId
+  });
+  group.inviteCode=code;
+ }
+
+ const url=location.origin+location.pathname.replace(/[^/]*$/,"")+
+ "rejoindre-groupe.html?code="+encodeURIComponent(code);
+
+ content.innerHTML=`
+  <div class="notice">Partagez ce lien pour inviter de nouveaux membres. Les demandes peuvent nécessiter une approbation.</div>
+  <input class="field" readonly id="inviteLink" value="${escapeHTML(url)}">
+  <button class="action primary" id="copyInvite">Copier le lien</button>
+  <button class="action" id="renewInvite">Renouveler le lien</button>
+ `;
+
+ $("copyInvite").onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(url);
+   alert("Lien copié.");
+  }catch(e){$("inviteLink").select();alert("Copiez le lien manuellement.");}
+ };
+
+ $("renewInvite").onclick=async()=>{
+  if(!isOwner())return alert("Seul le propriétaire peut renouveler le lien.");
+  if(!confirm("Renouveler le lien ? L'ancien lien ne fonctionnera plus."))return;
+
+  const old=group.inviteCode;
+  const newCode=push(ref(db,"groupInviteCodes")).key;
+  const updates={};
+  if(old)updates["groupInviteCodes/"+old]=null;
+  updates["groupInviteCodes/"+newCode]=groupId;
+  updates["groups/"+groupId+"/inviteCode"]=newCode;
+  await update(ref(db),updates);
+  group.inviteCode=newCode;
+  renderInvite();
+ };
+}
+
+/* INFORMATIONS */
+
+function renderInfo(){
+ $("infoContent").innerHTML=`
+  <div class="notice">
+   <strong>${escapeHTML(group.name||"Groupe GENESIX")}</strong><br>
+   Identifiant : ${escapeHTML(groupId)}<br>
+   Propriétaire : ${escapeHTML(userName(profiles[group.ownerUid]||{}))}<br>
+   Membres : ${Object.keys(group.members||{}).length}<br>
+   Créé le : ${group.createdAt?new Date(group.createdAt).toLocaleDateString("fr-FR"):"Non renseigné"}
+  </div>
+  ${isOwner()?'<button class="action" id="renameGroup">✏️ Modifier le nom du groupe</button><button class="action" id="changePhoto">🖼️ Modifier la photo du groupe</button>':""}
+ `;
+
+ if(isOwner()){
+  $("renameGroup").onclick=async()=>{
+   const name=prompt("Nouveau nom du groupe",group.name||"");
+   if(!name?.trim())return;
+   await update(ref(db,"groups/"+groupId),{name:name.trim()});
+   group.name=name.trim();
+   $("groupName").textContent=name.trim();
+   renderInfo();
+  };
+
+  $("changePhoto").onclick=async()=>{
+   const photo=prompt("Adresse URL de la photo du groupe",group.photo||"");
+   if(!photo?.trim())return;
+   if(!/^https:\/\/.+/i.test(photo.trim()))return alert("Utilisez une URL HTTPS valide.");
+   await update(ref(db,"groups/"+groupId),{photo:photo.trim()});
+   group.photo=photo.trim();
+   $("groupPhoto").src=photo.trim();
+  };
+ }
+}
+
+/* QUITTER */
+
+async function leaveGroup(){
+ if(isOwner()){
+  alert("Le propriétaire doit transférer la propriété ou supprimer le groupe avant de partir.");
+  return;
+ }
+ if(!confirm("Voulez-vous quitter ce groupe ?"))return;
+
+ try{
+  const updates={};
+  updates["groups/"+groupId+"/members/"+currentUser.uid]=null;
+  updates["userGroups/"+currentUser.uid+"/"+groupId]=null;
+  await update(ref(db),updates);
+  location.replace("discussions.html");
+ }catch(e){alert("Impossible de quitter le groupe.");}
+}
+
+/* SUPPRIMER GROUPE */
+
+async function deleteGroup(){
+ if(!isOwner()){
+  alert("Seul le propriétaire peut supprimer le groupe.");
+  return;
+ }
+
+ if(!confirm("Supprimer définitivement ce groupe et ses messages ?"))return;
+ if(!confirm("Cette action est irréversible. Continuer ?"))return;
+
+ try{
+  const updates={};
+  Object.keys(group.members||{}).forEach(uid=>{
+   updates["userGroups/"+uid+"/"+groupId]=null;
+  });
+
+  if(group.inviteCode){
+   updates["groupInviteCodes/"+group.inviteCode]=null;
+  }
+
+  updates["groups/"+groupId]=null;
+  await update(ref(db),updates);
+  alert("Groupe supprimé.");
+  location.replace("discussions.html");
+ }catch(e){
+  alert("Suppression impossible. Vérifiez les permissions Firebase.");
+ }
+}
+
+/* MENU */
+
+$("menuButton").onclick=e=>{
+ e.stopPropagation();
+ $("menuPanel").classList.toggle("show");
+};
+
+$("menuPanel").onclick=async e=>{
+ const button=e.target.closest("[data-action]");
+ if(!button)return;
+ const action=button.dataset.action;
+ $("menuPanel").classList.remove("show");
+
+ switch(action){
+  case"members":
+   await loadProfiles();
+   renderMembers();
+   openPanel("membersOverlay");
+   break;
+  case"settings":
+   renderSettings();
+   openPanel("settingsOverlay");
+   break;
+  case"requests":
+   if(!isAdmin())return alert("Accès administrateur uniquement.");
+   await renderRequests();
+   openPanel("requestsOverlay");
+   break;
+  case"add":
+   if(!canAdd())return alert("Ajout désactivé par l'administration.");
+   openPanel("addOverlay");
+   break;
+  case"invite":
+   await renderInvite();
+   openPanel("inviteOverlay");
+   break;
+  case"info":
+   renderInfo();
+   openPanel("infoOverlay");
+   break;
+  case"leave":leaveGroup();break;
+  case"delete":deleteGroup();break;
+ }
+};
+
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".menu-panel")&&!e.target.closest("#menuButton")){
+  $("menuPanel").classList.remove("show");
+ }
 });
 
-/* RETOUR */
+/* APPELS */
 
-$("backButton").addEventListener("click",()=>{
-  location.href = "discussions.html";
-});
+$("audioCall").onclick=()=>{
+ if(!isMember())return;
+ location.href="appel-groupe.html?groupId="+encodeURIComponent(groupId)+"&type=audio";
+};
 
-/* AUTHENTIFICATION */
+$("videoCall").onclick=()=>{
+ if(!isMember())return;
+ location.href="appel-groupe.html?groupId="+encodeURIComponent(groupId)+"&type=video";
+};
+
+/* MESSAGE VOCAL */
+
+$("voiceButton").onclick=async()=>{
+ if(!canMessage())return alert("Les messages sont désactivés.");
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
+  alert("Enregistrement audio non pris en charge sur cet appareil.");
+  return;
+ }
+
+ if(recording){
+  mediaRecorder.stop();
+  return;
+ }
+
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  audioChunks=[];
+  mediaRecorder=new MediaRecorder(stream);
+
+  mediaRecorder.ondataavailable=e=>{
+   if(e.data.size)audioChunks.push(e.data);
+  };
+
+  mediaRecorder.onstop=()=>{
+   stream.getTracks().forEach(t=>t.stop());
+   recording=false;
+   $("voiceButton").classList.remove("recording");
+   $("voiceButton").textContent="🎤";
+
+   const blob=new Blob(audioChunks,{type:mediaRecorder.mimeType||"audio/webm"});
+
+   const audioURL=URL.createObjectURL(blob);
+   const audio=document.createElement("audio");
+   audio.controls=true;
+   audio.src=audioURL;
+   audio.style.width="100%";
+
+   const preview=document.createElement("div");
+   preview.className="notice";
+   preview.textContent="Enregistrement terminé. Pour le partager avec tous les membres, configurez le téléversement dans Firebase Storage ou Cloudinary.";
+
+   preview.appendChild(audio);
+   $("messages").appendChild(preview);
+   $("messages").scrollTop=$("messages").scrollHeight;
+  };
+
+  mediaRecorder.start();
+  recording=true;
+  $("voiceButton").textContent="■";
+  $("voiceButton").classList.add("recording");
+
+ }catch(e){
+  alert("Autorisez l'accès au microphone.");
+ }
+};
+
+/* REJOINDRE VIA UN LIEN */
+
+async function handleJoinLink(){
+ const code=params.get("invite");
+ if(!code)return;
+
+ const s=await get(ref(db,"groupInviteCodes/"+code));
+ if(!s.exists())return alert("Lien d'invitation invalide.");
+
+ const targetId=s.val();
+ const targetRef=ref(db,"groups/"+targetId);
+ const gs=await get(targetRef);
+ if(!gs.exists())return alert("Groupe introuvable.");
+
+ const target=gs.val();
+
+ if(target.blockedMembers?.[currentUser.uid]){
+  alert("Vous avez été retiré de ce groupe. Un administrateur doit vous ajouter à nouveau.");
+  return;
+ }
+
+ if(target.members?.[currentUser.uid]){
+  location.replace("conversation-groupe.html?groupId="+encodeURIComponent(targetId));
+  return;
+ }
+
+ const needsApproval=target.settings?.approvalRequired===true;
+
+ if(needsApproval){
+  await set(ref(db,"groups/"+targetId+"/joinRequests/"+currentUser.uid),{
+   status:"pending",
+   requestedAt:Date.now()
+  });
+  alert("Votre demande a été envoyée aux administrateurs.");
+ }else{
+  alert("Demandez à un administrateur de vous ajouter au groupe.");
+ }
+}
+
+/* AUTH */
 
 onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.replace("login.html");
+  return;
+ }
 
-  if(stopMessages){
-    stopMessages();
-    stopMessages = null;
+ currentUser=user;
+
+ try{
+  if(params.has("invite")){
+   await handleJoinLink();
+   return;
   }
-
-  if(!user){
-    location.replace("login.html");
-    return;
-  }
-
-  currentUser = user;
-
   await startGroup();
-
+ }catch(e){
+  console.error(e);
+  $("messages").innerHTML='<div class="error">Erreur de connexion à Firebase.</div>';
+ }
 });
 
+$("backButton").onclick=()=>location.href="discussions.html";
+
 window.addEventListener("beforeunload",()=>{
-  if(stopMessages) stopMessages();
-  if(stopGroup) stopGroup();
+ if(stopMessages)stopMessages();
+ if(stopGroup)stopGroup();
+ if(stopRequests)stopRequests();
 });
 
 </script>
