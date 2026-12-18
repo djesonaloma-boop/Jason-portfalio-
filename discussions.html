@@ -117,7 +117,6 @@ button,input{font-family:inherit}button{cursor:pointer}
 </div>
 </div>
 <script>
-// === SYNC THEME GENESIX ===
 function applyGenesixTheme(){
   const t = localStorage.getItem('genesix_theme') || 'dark';
   const c = localStorage.getItem('genesix_custom_color');
@@ -130,7 +129,6 @@ function applyGenesixTheme(){
 applyGenesixTheme();
 window.addEventListener('storage', e=>{ if(e.key==='genesix_theme'||e.key==='genesix_custom_color') applyGenesixTheme(); });
 window.addEventListener('pageshow', applyGenesixTheme);
-window.addEventListener('focus', applyGenesixTheme);
 function changeTheme(t){document.body.classList.remove('white','black');if(t==='white'||t==='black')document.body.classList.add(t);localStorage.setItem('genesix_theme',t);if(t!=='custom')localStorage.removeItem('genesix_custom_color');applyGenesixTheme();closeTheme();}
 function openTheme(){document.getElementById('themeOverlay').classList.add('show')}
 function closeTheme(){document.getElementById('themeOverlay').classList.remove('show')}
@@ -148,21 +146,17 @@ const $=id=>document.getElementById(id);
 let allChats=[];let currentUid=null;let filter='all';let stops=[];let personalData={};let groupData={};
 function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function timeFormat(v){if(!v)return '';const d=new Date(Number(v));if(isNaN(d.getTime()))return '';return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('fr-FR');}
-
-// === OUVRIR UNE DISCUSSION - CONNECTÉ À conversation-groupe.html ===
+// === CONNEXION CHANGÉE : groupe -> groupe_conversation.html ===
 function openChat(chat){
   const gid = chat.groupId || chat.id;
   const cid = chat.conversationId || chat.id;
-  console.log('OUVERTURE:', chat.name, chat.type, gid);
   if(chat.type==='group'){
-    // GROUPE -> conversation-groupe.html pour écrire
-    location.href = 'conversation-groupe.html?groupId=' + encodeURIComponent(gid);
+    location.href = 'groupe_conversation.html?groupId=' + encodeURIComponent(gid);
   } else {
     location.href = 'conversation.html?conversationId=' + encodeURIComponent(cid);
   }
 }
 window.openChat = openChat;
-
 function render(){
 const q=$('searchInput').value.trim().toLowerCase();
 let chats=allChats.filter(c=>{const matches=(c.name+' '+c.lastMessage).toLowerCase().includes(q);const f=filter==='all'||(filter==='unread'&&c.unread>0)||(filter==='groups'&&c.type==='group')||(filter==='pinned'&&c.pinned);return matches&&f;});
