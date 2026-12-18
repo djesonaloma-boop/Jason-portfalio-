@@ -26,7 +26,7 @@ body{
   color:var(--text);
   font-family:Arial,sans-serif;
 }
-button,input{font:inherit}
+button,input,textarea{font:inherit}
 .header{
   height:65px;
   display:flex;
@@ -110,6 +110,7 @@ button,input{font:inherit}
   font-size:15px;
 }
 .field:focus{border-color:var(--cyan)}
+.field::placeholder{color:#71819a}
 textarea.field{resize:vertical;min-height:75px}
 .search-wrap{position:relative;margin-bottom:13px}
 .search-wrap span{
@@ -161,8 +162,15 @@ textarea.field{resize:vertical;min-height:75px}
   font-size:14px;
   overflow:hidden;
   text-overflow:ellipsis;
+  white-space:nowrap;
 }
-.member-status{font-size:12px;color:var(--muted);margin-top:4px}
+.member-status{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
 .check{
   width:23px;
   height:23px;
@@ -172,6 +180,7 @@ textarea.field{resize:vertical;min-height:75px}
   place-items:center;
   color:#00101a;
   font-size:13px;
+  flex-shrink:0;
 }
 .member.selected .check{
   background:var(--cyan);
@@ -182,6 +191,7 @@ textarea.field{resize:vertical;min-height:75px}
   color:var(--muted);
   padding:30px 10px;
   font-size:14px;
+  line-height:1.5;
 }
 .selected-count{
   color:var(--muted);
@@ -220,7 +230,7 @@ textarea.field{resize:vertical;min-height:75px}
 <body>
 
 <header class="header">
-  <button class="back" onclick="history.back()" aria-label="Retour">‹</button>
+  <button class="back" id="backButton" aria-label="Retour">‹</button>
   <h2>Créer un groupe</h2>
 </header>
 
@@ -259,10 +269,13 @@ textarea.field{resize:vertical;min-height:75px}
 
   <div class="search-wrap">
     <span>⌕</span>
-    <input id="searchMembers" class="field" placeholder="Rechercher un contact..." type="search">
+    <input id="searchMembers" class="field"
+      placeholder="Rechercher un contact..." type="search">
   </div>
 
-  <div class="selected-count" id="selectedCount">0 membre sélectionné</div>
+  <div class="selected-count" id="selectedCount">
+    0 membre sélectionné
+  </div>
 
   <div class="member-list" id="memberList">
     <div class="empty">Chargement des contacts...</div>
@@ -270,6 +283,7 @@ textarea.field{resize:vertical;min-height:75px}
 
   <p class="notice">
     Les membres sélectionnés seront ajoutés au groupe après sa création.
+    Tu seras automatiquement administrateur du groupe.
   </p>
 
 </main>
@@ -290,6 +304,13 @@ import {
   onAuthStateChanged
 } from "./assets/js/firebase.js";
 
+/* ==========================================
+   GENESIX — CRÉATION DE GROUPE
+   Créé par Jason Aloma 🇨🇩
+   Kinshasa, RDC
+   Firebase : davbot-v2
+========================================== */
+
 const memberList = document.getElementById("memberList");
 const searchInput = document.getElementById("searchMembers");
 const groupNameInput = document.getElementById("groupName");
@@ -304,6 +325,7 @@ let currentUser = null;
 let users = [];
 let selectedMembers = new Set();
 let groupPhotoData = "";
+let creating = false;
 
 function escapeHTML(value=""){
   return String(value).replace(/[&<>"']/g, char => ({
@@ -330,10 +352,17 @@ function getUserPhoto(user){
 
 function updateCount(){
   const count = selectedMembers.size;
-  selectedCount.textContent =
-    count + (count > 1 ? " membres sélectionnés" : " membre sélectionné");
 
-  createButton.disabled = !groupNameInput.value.trim() || count === 0;
+  selectedCount.textContent =
+    count + (count > 1
+      ? " membres sélectionnés"
+      : " membre sélectionné");
+
+  createButton.disabled =
+    !currentUser ||
+    !groupNameInput.value.trim() ||
+    count === 0 ||
+    creating;
 }
 
 function renderUsers(){
@@ -342,6 +371,7 @@ function renderUsers(){
   const filtered = users.filter(user => {
     const name = getUserName(user).toLowerCase();
     const email = (user.email || "").toLowerCase();
+
     return name.includes(query) || email.includes(query);
   });
 
@@ -356,17 +386,22 @@ function renderUsers(){
     const name = escapeHTML(getUserName(user));
     const email = escapeHTML(user.email || "Membre GENESIX");
     const photo = getUserPhoto(user);
+
     const avatar = photo
       ? `<img src="${escapeHTML(photo)}" alt="">`
       : escapeHTML(name.charAt(0).toUpperCase());
 
     return `
-      <div class="member ${selected ? "selected" : ""}" data-uid="${escapeHTML(user.uid)}">
+      <div class="member ${selected ? "selected" : ""}"
+           data-uid="${escapeHTML(user.uid)}">
+
         <div class="member-avatar">${avatar}</div>
+
         <div class="member-info">
           <div class="member-name">${name}</div>
           <div class="member-status">${email}</div>
         </div>
+
         <div class="check">${selected ? "✓" : ""}</div>
       </div>
     `;
@@ -375,6 +410,8 @@ function renderUsers(){
   memberList.querySelectorAll(".member").forEach(element => {
     element.addEventListener("click", () => {
       const uid = element.dataset.uid;
+
+      if(!uid || !users.some(user => user.uid === uid)) return;
 
       if(selectedMembers.has(uid)){
         selectedMembers.delete(uid);
@@ -389,7 +426,8 @@ function renderUsers(){
 }
 
 async function loadUsers(){
-  memberList.innerHTML = '<div class="empty">Chargement des membres...</div>';
+  memberList.innerHTML =
+    '<div class="empty">Chargement des membres...</div>';
 
   try{
     const snapshot = await get(ref(db, "users"));
@@ -403,7 +441,10 @@ async function loadUsers(){
     const data = snapshot.val();
 
     users = Object.entries(data)
-      .filter(([uid, user]) => uid !== currentUser.uid && user)
+      .filter(([uid, user]) =>
+        uid !== currentUser.uid && user &&
+        typeof user === "object"
+      )
       .map(([uid, user]) => ({
         ...user,
         uid
@@ -413,17 +454,21 @@ async function loadUsers(){
 
   }catch(error){
     console.error("Erreur chargement membres :", error);
+
     memberList.innerHTML =
-      '<div class="empty">Impossible de charger les membres. Vérifiez les règles Firebase.</div>';
+      '<div class="empty">Impossible de charger les membres.<br>Vérifiez les règles de lecture Firebase.</div>';
   }
 }
 
+/* Photo du groupe */
 photoInput.addEventListener("change", () => {
   const file = photoInput.files[0];
+
   if(!file) return;
 
   if(!file.type.startsWith("image/")){
     alert("Veuillez choisir une image.");
+    photoInput.value = "";
     return;
   }
 
@@ -442,14 +487,32 @@ photoInput.addEventListener("change", () => {
     avatarIcon.style.display = "none";
   };
 
+  reader.onerror = () => {
+    alert("Impossible de lire cette image.");
+  };
+
   reader.readAsDataURL(file);
 });
 
+/* Recherche et formulaire */
 searchInput.addEventListener("input", renderUsers);
 groupNameInput.addEventListener("input", updateCount);
 
+document.getElementById("backButton").addEventListener("click", () => {
+  if(history.length > 1){
+    history.back();
+  }else{
+    location.replace("discussions.html");
+  }
+});
+
+/* ==========================================
+   CRÉATION DU GROUPE ET CONNEXION
+   À conversation-groupe.html
+========================================== */
+
 createButton.addEventListener("click", async () => {
-  if(!currentUser) return;
+  if(!currentUser || creating) return;
 
   const name = groupNameInput.value.trim();
   const description = descriptionInput.value.trim();
@@ -459,18 +522,30 @@ createButton.addEventListener("click", async () => {
     return;
   }
 
+  if(name.length > 40){
+    alert("Le nom du groupe est trop long.");
+    return;
+  }
+
   if(selectedMembers.size === 0){
     alert("Sélectionnez au moins un membre.");
     return;
   }
 
+  creating = true;
+  updateCount();
+
   const oldText = createButton.textContent;
-  createButton.disabled = true;
   createButton.textContent = "Création en cours...";
 
   try{
     const groupRef = push(ref(db, "groups"));
     const groupId = groupRef.key;
+
+    if(!groupId){
+      throw new Error("Impossible de générer l'identifiant du groupe.");
+    }
+
     const now = Date.now();
 
     const members = {
@@ -481,10 +556,12 @@ createButton.addEventListener("click", async () => {
     };
 
     selectedMembers.forEach(uid => {
-      members[uid] = {
-        role: "member",
-        joinedAt: now
-      };
+      if(uid !== currentUser.uid){
+        members[uid] = {
+          role: "member",
+          joinedAt: now
+        };
+      }
     });
 
     const groupData = {
@@ -495,12 +572,20 @@ createButton.addEventListener("click", async () => {
       createdBy: currentUser.uid,
       createdAt: now,
       updatedAt: now,
-      members
+      members,
+      lastMessage: "Groupe créé",
+      lastMessageAt: now
     };
 
+    /*
+      1. Enregistrer le groupe.
+    */
     await set(groupRef, groupData);
 
-    // Ajouter le groupe dans la liste des groupes de chaque membre.
+    /*
+      2. Ajouter le groupe à la liste de chaque membre.
+      Ces chemins correspondent à ceux lus par discussions.html.
+    */
     const updates = {};
 
     Object.keys(members).forEach(uid => {
@@ -509,22 +594,41 @@ createButton.addEventListener("click", async () => {
         name,
         photo: groupPhotoData,
         role: members[uid].role,
-        joinedAt: now
+        joinedAt: now,
+        lastMessage: "Groupe créé",
+        lastMessageAt: now
       };
     });
 
     await update(ref(db), updates);
 
-    alert("Votre groupe a été créé avec succès !");
-    location.replace("discussions.html");
+    /*
+      3. Ouvrir directement la conversation.
+      conversation-groupe.html récupère groupId
+      avec URLSearchParams.
+    */
+    location.replace(
+      "conversation-groupe.html?groupId=" +
+      encodeURIComponent(groupId)
+    );
 
   }catch(error){
     console.error("Erreur création groupe :", error);
-    alert("Impossible de créer le groupe : " + error.message);
-    createButton.disabled = false;
+
+    creating = false;
     createButton.textContent = oldText;
+    updateCount();
+
+    alert(
+      "Impossible de créer le groupe.\n\n" +
+      (error.message || "Erreur Firebase inconnue.")
+    );
   }
 });
+
+/* ==========================================
+   AUTHENTIFICATION
+========================================== */
 
 onAuthStateChanged(auth, async user => {
   if(!user){
@@ -533,6 +637,7 @@ onAuthStateChanged(auth, async user => {
   }
 
   currentUser = user;
+
   await loadUsers();
   updateCount();
 });
