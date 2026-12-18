@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#050914">
 <title>GENESIX — Créer un groupe</title>
-
 <style>
 :root{
   --bg:#050914;
@@ -18,299 +16,94 @@
   --cyan:#00d4ff;
   --blue:#0077ff;
 }
+/* === SYNC THEME GENESIX === */
+body.white{--bg:#f3f6fb;--surface:#ffffff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--border:rgba(0,0,0,.08)}
+body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--border:#292929}
+body.white .header{background:rgba(255,255,255,.95) !important}
+body.white .back{color:#142033 !important}
+body.white .field{background:#fff !important;color:#142033 !important}
+body.white .field::placeholder{color:#77849a !important}
+body.black .header{background:rgba(0,0,0,.95) !important}
+body.black .field{background:#1b1b1b !important;color:#fff !important}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  min-height:100vh;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 button,input,textarea{font:inherit}
-.header{
-  height:65px;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  padding:0 17px;
-  background:rgba(11,20,37,.95);
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-.back{
-  border:0;
-  background:transparent;
-  color:white;
-  font-size:27px;
-  cursor:pointer;
-}
+.header{height:65px;display:flex;align-items:center;gap:14px;padding:0 17px;background:rgba(11,20,37,.95);background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.back{border:0;background:transparent;color:var(--text);font-size:27px;cursor:pointer}
 .header h2{font-size:18px;margin:0}
-.container{
-  width:100%;
-  max-width:650px;
-  margin:auto;
-  padding:22px 17px 110px;
-}
-.avatar-area{
-  display:flex;
-  justify-content:center;
-  margin:12px 0 25px;
-}
-.avatar-upload{
-  width:112px;
-  height:112px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#0077ff,#00d4ff);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-size:40px;
-  position:relative;
-  overflow:hidden;
-  cursor:pointer;
-  border:3px solid rgba(0,212,255,.3);
-}
-.avatar-upload img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:none;
-}
-.camera{
-  position:absolute;
-  bottom:0;
-  right:0;
-  background:#0077ff;
-  border:3px solid var(--bg);
-  border-radius:50%;
-  width:34px;
-  height:34px;
-  display:grid;
-  place-items:center;
-  font-size:15px;
-}
-.section-title{
-  font-size:13px;
-  color:var(--cyan);
-  font-weight:bold;
-  margin:22px 0 10px;
-  text-transform:uppercase;
-  letter-spacing:1px;
-}
-.field{
-  width:100%;
-  background:var(--surface);
-  color:white;
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:16px;
-  outline:none;
-  font-size:15px;
-}
+.container{width:100%;max-width:650px;margin:auto;padding:22px 17px 110px}
+.avatar-area{display:flex;justify-content:center;margin:12px 0 25px}
+.avatar-upload{width:112px;height:112px;border-radius:50%;background:linear-gradient(135deg,#0077ff,#00d4ff);display:flex;justify-content:center;align-items:center;font-size:40px;position:relative;overflow:hidden;cursor:pointer;border:3px solid rgba(0,212,255,.3)}
+.avatar-upload img{width:100%;height:100%;object-fit:cover;display:none}
+.camera{position:absolute;bottom:0;right:0;background:#0077ff;border:3px solid var(--bg);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:15px}
+.section-title{font-size:13px;color:var(--cyan);font-weight:bold;margin:22px 0 10px;text-transform:uppercase;letter-spacing:1px}
+.field{width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:13px;padding:16px;outline:none;font-size:15px}
 .field:focus{border-color:var(--cyan)}
-.field::placeholder{color:#71819a}
+.field::placeholder{color:#71819a;color:var(--muted)}
 textarea.field{resize:vertical;min-height:75px}
 .search-wrap{position:relative;margin-bottom:13px}
-.search-wrap span{
-  position:absolute;
-  left:15px;
-  top:14px;
-  font-size:18px;
-}
+.search-wrap span{position:absolute;left:15px;top:14px;font-size:18px}
 .search-wrap input{padding-left:43px}
-.member-list{
-  display:flex;
-  flex-direction:column;
-  gap:9px;
-}
-.member{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:11px;
-  cursor:pointer;
-}
-.member.selected{
-  border-color:var(--cyan);
-  background:rgba(0,212,255,.08);
-}
-.member-avatar{
-  width:45px;
-  height:45px;
-  flex-shrink:0;
-  border-radius:50%;
-  background:var(--surface2);
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  font-weight:bold;
-  color:var(--cyan);
-}
-.member-avatar img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
+.member-list{display:flex;flex-direction:column;gap:9px}
+.member{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:11px;cursor:pointer}
+.member.selected{border-color:var(--cyan);background:rgba(0,212,255,.08)}
+.member-avatar{width:45px;height:45px;flex-shrink:0;border-radius:50%;background:var(--surface2);display:grid;place-items:center;overflow:hidden;font-weight:bold;color:var(--cyan)}
+.member-avatar img{width:100%;height:100%;object-fit:cover}
 .member-info{flex:1;min-width:0}
-.member-name{
-  font-weight:bold;
-  font-size:14px;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-.member-status{
-  font-size:12px;
-  color:var(--muted);
-  margin-top:4px;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.check{
-  width:23px;
-  height:23px;
-  border:1px solid #65758d;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:#00101a;
-  font-size:13px;
-  flex-shrink:0;
-}
-.member.selected .check{
-  background:var(--cyan);
-  border-color:var(--cyan);
-}
-.empty{
-  text-align:center;
-  color:var(--muted);
-  padding:30px 10px;
-  font-size:14px;
-  line-height:1.5;
-}
-.selected-count{
-  color:var(--muted);
-  font-size:13px;
-  margin:12px 0;
-}
-.create-button{
-  position:fixed;
-  bottom:18px;
-  left:17px;
-  right:17px;
-  width:calc(100% - 34px);
-  max-width:616px;
-  margin:auto;
-  display:block;
-  border:0;
-  border-radius:14px;
-  padding:16px;
-  color:#00101a;
-  font-weight:bold;
-  font-size:15px;
-  background:linear-gradient(90deg,#00d4ff,#0077ff);
-  box-shadow:0 8px 25px rgba(0,119,255,.25);
-  cursor:pointer;
-}
+.member-name{font-weight:bold;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.member-status{font-size:12px;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis}
+.check{width:23px;height:23px;border:1px solid #65758d;border-radius:50%;display:grid;place-items:center;color:#00101a;font-size:13px;flex-shrink:0}
+.member.selected .check{background:var(--cyan);border-color:var(--cyan)}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:14px;line-height:1.5}
+.selected-count{color:var(--muted);font-size:13px;margin:12px 0}
+.create-button{position:fixed;bottom:18px;left:17px;right:17px;width:calc(100% - 34px);max-width:616px;margin:auto;display:block;border:0;border-radius:14px;padding:16px;color:#00101a;font-weight:bold;font-size:15px;background:linear-gradient(90deg,#00d4ff,#0077ff);box-shadow:0 8px 25px rgba(0,119,255,.25);cursor:pointer}
 .create-button:disabled{opacity:.45;cursor:not-allowed}
-.notice{
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.5;
-  margin-top:10px;
-}
+.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
 </style>
 </head>
-
 <body>
-
 <header class="header">
-  <button class="back" id="backButton" aria-label="Retour">‹</button>
-  <h2>Créer un groupe</h2>
+<button class="back" id="backButton" aria-label="Retour">‹</button>
+<h2>Créer un groupe</h2>
 </header>
-
 <main class="container">
-
-  <div class="avatar-area">
-    <label class="avatar-upload" for="groupPhoto">
-      <span id="avatarIcon">👥</span>
-      <img id="avatarPreview" alt="Photo du groupe">
-      <span class="camera">📷</span>
-    </label>
-    <input id="groupPhoto" type="file" accept="image/*" hidden>
-  </div>
-
-  <div class="section-title">Informations du groupe</div>
-
-  <input
-    id="groupName"
-    class="field"
-    type="text"
-    maxlength="40"
-    placeholder="Nom du groupe"
-    autocomplete="off"
-  >
-
-  <div style="height:12px"></div>
-
-  <textarea
-    id="groupDescription"
-    class="field"
-    maxlength="180"
-    placeholder="Description du groupe (facultatif)"
-  ></textarea>
-
-  <div class="section-title">Ajouter des membres</div>
-
-  <div class="search-wrap">
-    <span>⌕</span>
-    <input id="searchMembers" class="field"
-      placeholder="Rechercher un contact..." type="search">
-  </div>
-
-  <div class="selected-count" id="selectedCount">
-    0 membre sélectionné
-  </div>
-
-  <div class="member-list" id="memberList">
-    <div class="empty">Chargement des contacts...</div>
-  </div>
-
-  <p class="notice">
-    Les membres sélectionnés seront ajoutés au groupe après sa création.
-    Tu seras automatiquement administrateur du groupe.
-  </p>
-
+<div class="avatar-area">
+<label class="avatar-upload" for="groupPhoto">
+<span id="avatarIcon">👥</span>
+<img id="avatarPreview" alt="Photo du groupe">
+<span class="camera">📷</span>
+</label>
+<input id="groupPhoto" type="file" accept="image/*" hidden>
+</div>
+<div class="section-title">Informations du groupe</div>
+<input id="groupName" class="field" type="text" maxlength="40" placeholder="Nom du groupe" autocomplete="off">
+<div style="height:12px"></div>
+<textarea id="groupDescription" class="field" maxlength="180" placeholder="Description du groupe (facultatif)"></textarea>
+<div class="section-title">Ajouter des membres</div>
+<div class="search-wrap"><span>⌕</span><input id="searchMembers" class="field" placeholder="Rechercher un contact..." type="search"></div>
+<div class="selected-count" id="selectedCount">0 membre sélectionné</div>
+<div class="member-list" id="memberList"><div class="empty">Chargement des contacts...</div></div>
+<p class="notice">Les membres sélectionnés seront ajoutés au groupe après sa création. Tu seras automatiquement administrateur du groupe.</p>
 </main>
-
-<button class="create-button" id="createGroupButton" disabled>
-  Créer le groupe
-</button>
-
+<button class="create-button" id="createGroupButton" disabled>Créer le groupe</button>
+<script>
+// === SYNC THEME GENESIX ===
+function applyGenesixTheme(){
+  const theme = localStorage.getItem('genesix_theme') || 'dark';
+  const color = localStorage.getItem('genesix_custom_color');
+  document.body.classList.remove('white','black');
+  document.documentElement.style.removeProperty('--primary');
+  if(theme === 'white') document.body.classList.add('white');
+  if(theme === 'black') document.body.classList.add('black');
+  if(theme === 'custom' && color){ document.documentElement.style.setProperty('--primary', color); }
+}
+applyGenesixTheme();
+window.addEventListener('storage', (e)=>{ if(e.key==='genesix_theme'||e.key==='genesix_custom_color') applyGenesixTheme(); });
+window.addEventListener('pageshow', applyGenesixTheme);
+window.addEventListener('focus', applyGenesixTheme);
+</script>
 <script type="module">
-import {
-  auth,
-  db,
-  ref,
-  get,
-  set,
-  push,
-  update,
-  onAuthStateChanged
-} from "./assets/js/firebase.js";
-
-/* ==========================================
-   GENESIX — CRÉATION DE GROUPE
-   Créé par Jason Aloma 🇨🇩
-   Kinshasa, RDC
-   Firebase : davbot-v2
-========================================== */
-
+import {auth,db,ref,get,set,push,update,onAuthStateChanged} from "./assets/js/firebase.js";
 const memberList = document.getElementById("memberList");
 const searchInput = document.getElementById("searchMembers");
 const groupNameInput = document.getElementById("groupName");
@@ -320,328 +113,93 @@ const selectedCount = document.getElementById("selectedCount");
 const photoInput = document.getElementById("groupPhoto");
 const avatarPreview = document.getElementById("avatarPreview");
 const avatarIcon = document.getElementById("avatarIcon");
-
-let currentUser = null;
-let users = [];
-let selectedMembers = new Set();
-let groupPhotoData = "";
-let creating = false;
-
-function escapeHTML(value=""){
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
-}
-
-function getUserName(user){
-  return user.nomComplet ||
-    [user.prenom,user.nom].filter(Boolean).join(" ") ||
-    user.displayName ||
-    user.name ||
-    user.email ||
-    "Utilisateur GENESIX";
-}
-
-function getUserPhoto(user){
-  return user.photoURL || user.photo || user.avatar || "";
-}
-
+let currentUser = null, users = [], selectedMembers = new Set(), groupPhotoData = "", creating = false;
+function escapeHTML(value=""){ return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char])); }
+function getUserName(user){ return user.nomComplet || [user.prenom,user.nom].filter(Boolean).join(" ") || user.displayName || user.name || user.email || "Utilisateur GENESIX"; }
+function getUserPhoto(user){ return user.photoURL || user.photo || user.avatar || ""; }
 function updateCount(){
   const count = selectedMembers.size;
-
-  selectedCount.textContent =
-    count + (count > 1
-      ? " membres sélectionnés"
-      : " membre sélectionné");
-
-  createButton.disabled =
-    !currentUser ||
-    !groupNameInput.value.trim() ||
-    count === 0 ||
-    creating;
+  selectedCount.textContent = count + (count > 1 ? " membres sélectionnés" : " membre sélectionné");
+  createButton.disabled = !currentUser || !groupNameInput.value.trim() || count === 0 || creating;
 }
-
 function renderUsers(){
   const query = searchInput.value.trim().toLowerCase();
-
-  const filtered = users.filter(user => {
-    const name = getUserName(user).toLowerCase();
-    const email = (user.email || "").toLowerCase();
-
-    return name.includes(query) || email.includes(query);
-  });
-
-  if(!filtered.length){
-    memberList.innerHTML =
-      '<div class="empty">Aucun autre utilisateur trouvé.</div>';
-    return;
-  }
-
+  const filtered = users.filter(user => { const name = getUserName(user).toLowerCase(); const email = (user.email || "").toLowerCase(); return name.includes(query) || email.includes(query); });
+  if(!filtered.length){ memberList.innerHTML = '<div class="empty">Aucun autre utilisateur trouvé.</div>'; return; }
   memberList.innerHTML = filtered.map(user => {
     const selected = selectedMembers.has(user.uid);
     const name = escapeHTML(getUserName(user));
     const email = escapeHTML(user.email || "Membre GENESIX");
     const photo = getUserPhoto(user);
-
-    const avatar = photo
-      ? `<img src="${escapeHTML(photo)}" alt="">`
-      : escapeHTML(name.charAt(0).toUpperCase());
-
-    return `
-      <div class="member ${selected ? "selected" : ""}"
-           data-uid="${escapeHTML(user.uid)}">
-
-        <div class="member-avatar">${avatar}</div>
-
-        <div class="member-info">
-          <div class="member-name">${name}</div>
-          <div class="member-status">${email}</div>
-        </div>
-
-        <div class="check">${selected ? "✓" : ""}</div>
-      </div>
-    `;
+    const avatar = photo ? `<img src="${escapeHTML(photo)}" alt="">` : escapeHTML(name.charAt(0).toUpperCase());
+    return `<div class="member ${selected ? "selected" : ""}" data-uid="${escapeHTML(user.uid)}"><div class="member-avatar">${avatar}</div><div class="member-info"><div class="member-name">${name}</div><div class="member-status">${email}</div></div><div class="check">${selected ? "✓" : ""}</div></div>`;
   }).join("");
-
   memberList.querySelectorAll(".member").forEach(element => {
     element.addEventListener("click", () => {
       const uid = element.dataset.uid;
-
       if(!uid || !users.some(user => user.uid === uid)) return;
-
-      if(selectedMembers.has(uid)){
-        selectedMembers.delete(uid);
-      }else{
-        selectedMembers.add(uid);
-      }
-
-      renderUsers();
-      updateCount();
+      if(selectedMembers.has(uid)){ selectedMembers.delete(uid); }else{ selectedMembers.add(uid); }
+      renderUsers(); updateCount();
     });
   });
 }
-
 async function loadUsers(){
-  memberList.innerHTML =
-    '<div class="empty">Chargement des membres...</div>';
-
+  memberList.innerHTML = '<div class="empty">Chargement des membres...</div>';
   try{
     const snapshot = await get(ref(db, "users"));
-
-    if(!snapshot.exists()){
-      users = [];
-      renderUsers();
-      return;
-    }
-
+    if(!snapshot.exists()){ users = []; renderUsers(); return; }
     const data = snapshot.val();
-
-    users = Object.entries(data)
-      .filter(([uid, user]) =>
-        uid !== currentUser.uid && user &&
-        typeof user === "object"
-      )
-      .map(([uid, user]) => ({
-        ...user,
-        uid
-      }));
-
+    users = Object.entries(data).filter(([uid, user]) => uid !== currentUser.uid && user && typeof user === "object").map(([uid, user]) => ({...user, uid}));
     renderUsers();
-
-  }catch(error){
-    console.error("Erreur chargement membres :", error);
-
-    memberList.innerHTML =
-      '<div class="empty">Impossible de charger les membres.<br>Vérifiez les règles de lecture Firebase.</div>';
-  }
+  }catch(error){ console.error("Erreur chargement membres :", error); memberList.innerHTML = '<div class="empty">Impossible de charger les membres.<br>Vérifiez les règles de lecture Firebase.</div>'; }
 }
-
-/* Photo du groupe */
 photoInput.addEventListener("change", () => {
   const file = photoInput.files[0];
-
   if(!file) return;
-
-  if(!file.type.startsWith("image/")){
-    alert("Veuillez choisir une image.");
-    photoInput.value = "";
-    return;
-  }
-
-  if(file.size > 2 * 1024 * 1024){
-    alert("La photo doit faire moins de 2 Mo.");
-    photoInput.value = "";
-    return;
-  }
-
+  if(!file.type.startsWith("image/")){ alert("Veuillez choisir une image."); photoInput.value = ""; return; }
+  if(file.size > 2 * 1024 * 1024){ alert("La photo doit faire moins de 2 Mo."); photoInput.value = ""; return; }
   const reader = new FileReader();
-
-  reader.onload = () => {
-    groupPhotoData = reader.result;
-    avatarPreview.src = groupPhotoData;
-    avatarPreview.style.display = "block";
-    avatarIcon.style.display = "none";
-  };
-
-  reader.onerror = () => {
-    alert("Impossible de lire cette image.");
-  };
-
+  reader.onload = () => { groupPhotoData = reader.result; avatarPreview.src = groupPhotoData; avatarPreview.style.display = "block"; avatarIcon.style.display = "none"; };
+  reader.onerror = () => { alert("Impossible de lire cette image."); };
   reader.readAsDataURL(file);
 });
-
-/* Recherche et formulaire */
 searchInput.addEventListener("input", renderUsers);
 groupNameInput.addEventListener("input", updateCount);
-
-document.getElementById("backButton").addEventListener("click", () => {
-  if(history.length > 1){
-    history.back();
-  }else{
-    location.replace("discussions.html");
-  }
-});
-
-/* ==========================================
-   CRÉATION DU GROUPE ET CONNEXION
-   À conversation-groupe.html
-========================================== */
-
+document.getElementById("backButton").addEventListener("click", () => { if(history.length > 1){ history.back(); }else{ location.replace("discussions.html"); } });
 createButton.addEventListener("click", async () => {
   if(!currentUser || creating) return;
-
   const name = groupNameInput.value.trim();
   const description = descriptionInput.value.trim();
-
-  if(!name){
-    alert("Entrez le nom du groupe.");
-    return;
-  }
-
-  if(name.length > 40){
-    alert("Le nom du groupe est trop long.");
-    return;
-  }
-
-  if(selectedMembers.size === 0){
-    alert("Sélectionnez au moins un membre.");
-    return;
-  }
-
-  creating = true;
-  updateCount();
-
+  if(!name){ alert("Entrez le nom du groupe."); return; }
+  if(name.length > 40){ alert("Le nom du groupe est trop long."); return; }
+  if(selectedMembers.size === 0){ alert("Sélectionnez au moins un membre."); return; }
+  creating = true; updateCount();
   const oldText = createButton.textContent;
   createButton.textContent = "Création en cours...";
-
   try{
     const groupRef = push(ref(db, "groups"));
     const groupId = groupRef.key;
-
-    if(!groupId){
-      throw new Error("Impossible de générer l'identifiant du groupe.");
-    }
-
+    if(!groupId){ throw new Error("Impossible de générer l'identifiant du groupe."); }
     const now = Date.now();
-
-    const members = {
-      [currentUser.uid]: {
-        role: "admin",
-        joinedAt: now
-      }
-    };
-
-    selectedMembers.forEach(uid => {
-      if(uid !== currentUser.uid){
-        members[uid] = {
-          role: "member",
-          joinedAt: now
-        };
-      }
-    });
-
-    const groupData = {
-      id: groupId,
-      name,
-      description,
-      photo: groupPhotoData,
-      createdBy: currentUser.uid,
-      createdAt: now,
-      updatedAt: now,
-      members,
-      lastMessage: "Groupe créé",
-      lastMessageAt: now
-    };
-
-    /*
-      1. Enregistrer le groupe.
-    */
+    const members = { [currentUser.uid]: { role: "admin", joinedAt: now } };
+    selectedMembers.forEach(uid => { if(uid !== currentUser.uid){ members[uid] = { role: "member", joinedAt: now }; } });
+    const groupData = { id: groupId, name, description, photo: groupPhotoData, createdBy: currentUser.uid, createdAt: now, updatedAt: now, members, lastMessage: "Groupe créé", lastMessageAt: now };
     await set(groupRef, groupData);
-
-    /*
-      2. Ajouter le groupe à la liste de chaque membre.
-      Ces chemins correspondent à ceux lus par discussions.html.
-    */
     const updates = {};
-
-    Object.keys(members).forEach(uid => {
-      updates[`userGroups/${uid}/${groupId}`] = {
-        groupId,
-        name,
-        photo: groupPhotoData,
-        role: members[uid].role,
-        joinedAt: now,
-        lastMessage: "Groupe créé",
-        lastMessageAt: now
-      };
-    });
-
+    Object.keys(members).forEach(uid => { updates[`userGroups/${uid}/${groupId}`] = { groupId, name, photo: groupPhotoData, role: members[uid].role, joinedAt: now, lastMessage: "Groupe créé", lastMessageAt: now }; });
     await update(ref(db), updates);
-
-    /*
-      3. Ouvrir directement la conversation.
-      conversation-groupe.html récupère groupId
-      avec URLSearchParams.
-    */
-    location.replace(
-      "conversation-groupe.html?groupId=" +
-      encodeURIComponent(groupId)
-    );
-
+    location.replace("conversation-groupe.html?groupId=" + encodeURIComponent(groupId));
   }catch(error){
     console.error("Erreur création groupe :", error);
-
-    creating = false;
-    createButton.textContent = oldText;
-    updateCount();
-
-    alert(
-      "Impossible de créer le groupe.\n\n" +
-      (error.message || "Erreur Firebase inconnue.")
-    );
+    creating = false; createButton.textContent = oldText; updateCount();
+    alert("Impossible de créer le groupe.\n\n" + (error.message || "Erreur Firebase inconnue."));
   }
 });
-
-/* ==========================================
-   AUTHENTIFICATION
-========================================== */
-
 onAuthStateChanged(auth, async user => {
-  if(!user){
-    location.replace("login.html");
-    return;
-  }
-
+  if(!user){ location.replace("login.html"); return; }
   currentUser = user;
-
-  await loadUsers();
-  updateCount();
+  await loadUsers(); updateCount();
 });
 </script>
-
 </body>
 </html>
