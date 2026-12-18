@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -67,7 +66,6 @@ button{cursor:pointer}
 .time{color:var(--muted);font-size:10px}
 .message{color:var(--muted);font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .unread{min-width:19px;height:19px;display:grid;place-items:center;background:var(--primary);color:#00121d;border-radius:20px;font-size:10px;padding:0 5px}
-.type-label{font-size:9px;color:var(--primary);margin-right:5px}
 .empty,.loading{text-align:center;padding:45px 20px;color:var(--muted);font-size:12px}
 .empty{display:none}
 .empty h3{font-size:18px;color:var(--text);margin-bottom:10px}
@@ -90,6 +88,7 @@ button{cursor:pointer}
 .menu-close{margin-top:15px;width:100%;padding:14px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;color:var(--text)}
 .footer{text-align:center;color:var(--muted);font-size:10px;line-height:1.9;padding:25px 10px}
 .footer strong{color:var(--primary)}
+.toast{position:fixed;left:50%;bottom:95px;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 16px;border-radius:12px;font-size:12px;z-index:300;display:none;max-width:90%;text-align:center}
 </style>
 </head>
 <body>
@@ -103,10 +102,10 @@ button{cursor:pointer}
 </header>
 
 <div class="more-menu" id="moreMenu">
-<button class="more-item" onclick="menuNavigate('parametres.html')"><span>⚙</span>Paramètres</button>
+<button class="more-item" data-go="parametres.html"><span>⚙</span>Paramètres</button>
 <div class="more-divider"></div>
-<button class="more-item" onclick="menuNavigate('creer-groupe.html')"><span>👥</span>Créer un groupe</button>
-<button class="more-item" onclick="menuNavigate('appareils.html')"><span>📱</span>Connecter mon appareil</button>
+<button class="more-item" data-go="creer-groupe.html"><span>👥</span>Créer un groupe</button>
+<button class="more-item" data-go="appareils.html"><span>📱</span>Connecter mon appareil</button>
 <div class="more-divider"></div>
 <button class="more-item" id="changeAccountButton"><span>⇄</span>Changer de compte</button>
 </div>
@@ -115,8 +114,8 @@ button{cursor:pointer}
 <div class="search"><span>⌕</span><input type="search" id="searchInput" placeholder="Rechercher une discussion..."></div>
 
 <section class="status-section">
-<div class="section-title"><h3>Statuts</h3><a href="statut.html">Voir tout →</a></div>
-<div class="status-empty" onclick="location.href='statut.html'">
+<div class="section-title"><h3>Statuts</h3><a href="#" data-go="statut.html">Voir tout →</a></div>
+<div class="status-empty" data-go="statut.html">
 <div class="status-add">＋</div>
 <div><strong style="color:var(--text)">Ajouter un statut</strong><p style="margin-top:5px">Partagez une photo ou une pensée.</p></div>
 </div>
@@ -134,19 +133,19 @@ button{cursor:pointer}
 <div class="empty" id="empty">
 <h3 id="emptyTitle">Aucune discussion</h3>
 <p id="emptyDescription">Vos conversations et vos groupes apparaîtront ici.</p>
-<button onclick="location.href='nouvelle-discussion.html'">＋ Nouvelle discussion</button>
+<button data-go="nouvelle-discussion.html">＋ Nouvelle discussion</button>
 </div>
 <div class="footer"><strong>GENESIX</strong> © 2026<br>Kinshasa · RDC</div>
 </div>
 
-<button class="fab" onclick="location.href='nouvelle-discussion.html'">＋</button>
+<button class="fab" data-go="nouvelle-discussion.html">＋</button>
 
 <nav class="bottom-nav">
 <a class="nav-item active" href="discussions.html"><b>💬</b>Messages</a>
-<a class="nav-item" href="statut.html"><b>◉</b>Statuts</a>
-<a class="nav-item" href="appels.html"><b>☎</b>Appels</a>
-<a class="nav-item" href="contacts.html"><b>♧</b>Contacts</a>
-<a class="nav-item" href="profil.html"><b>◎</b>Profil</a>
+<a class="nav-item" href="#" data-go="statut.html"><b>◉</b>Statuts</a>
+<a class="nav-item" href="#" data-go="appels.html"><b>☎</b>Appels</a>
+<a class="nav-item" href="#" data-go="contacts.html"><b>♧</b>Contacts</a>
+<a class="nav-item" href="#" data-go="profil.html"><b>◎</b>Profil</a>
 </nav>
 
 <div class="overlay" id="themeOverlay">
@@ -160,8 +159,10 @@ button{cursor:pointer}
 <button class="menu-close" onclick="closeTheme()">Fermer</button>
 </div>
 </div>
+<div class="toast" id="toast"></div>
 
 <script>
+// --- THEME ---
 (function(){
 const t=localStorage.getItem('genesix_theme')||'dark';
 document.body.classList.remove('white','black');
@@ -176,56 +177,57 @@ function openTheme(){document.getElementById('themeOverlay').classList.add('show
 function closeTheme(){document.getElementById('themeOverlay').classList.remove('show')}
 const moreMenu=document.getElementById('moreMenu');
 function closeMoreMenu(){moreMenu.classList.remove('show')}
-document.getElementById('moreButton').addEventListener('click',e=>{
-e.stopPropagation();moreMenu.classList.toggle('show');
-});
+document.getElementById('moreButton').addEventListener('click',e=>{e.stopPropagation();moreMenu.classList.toggle('show');});
 moreMenu.addEventListener('click',e=>e.stopPropagation());
 document.addEventListener('click',closeMoreMenu);
-document.getElementById('themeButton').addEventListener('click',e=>{
-e.stopPropagation();closeMoreMenu();openTheme();
+document.getElementById('themeButton').addEventListener('click',e=>{e.stopPropagation();closeMoreMenu();openTheme();});
+document.getElementById('themeOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeTheme();});
+
+// --- NAVIGATION SECURISEE ANTI-404 ---
+function showToast(msg){
+const t=document.getElementById('toast');
+t.textContent=msg; t.style.display='block';
+clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',3500);
+}
+async function goTo(page){
+  closeMoreMenu();
+  const base = page.split('?')[0];
+  try{
+    const res = await fetch(base, {method:'HEAD'});
+    if(!res.ok) throw new Error('missing');
+    location.href = page;
+  }catch(e){
+    showToast('Page manquante sur Vercel : '+base+' — vérifie que le fichier est à la racine');
+  }
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-go]');
+  if(!el) return;
+  e.preventDefault();
+  goTo(el.getAttribute('data-go'));
 });
-document.getElementById('themeOverlay').addEventListener('click',e=>{
-if(e.target===e.currentTarget)closeTheme();
-});
-function menuNavigate(page){location.href=page}
 </script>
 
 <script type="module">
-import {auth,db,ref,get,onValue,onAuthStateChanged,signOut}
-from "./assets/js/firebase.js";
-
+import {auth,db,ref,get,onValue,onAuthStateChanged,signOut} from "./assets/js/firebase.js";
 const $=id=>document.getElementById(id);
-let allChats=[];
-let currentUid=null;
-let filter='all';
-let stops=[];
-let personalData={};
-let groupData={};
-
-function safe(v){
-return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+let allChats=[]; let currentUid=null; let filter='all'; let stops=[]; let personalData={}; let groupData={};
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function timeFormat(v){
-if(!v)return '';
-const d=new Date(Number(v));
-if(isNaN(d.getTime()))return '';
-return d.toDateString()===new Date().toDateString()
-?d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})
-:d.toLocaleDateString('fr-FR');
+if(!v) return '';
+const d=new Date(Number(v)); if(isNaN(d.getTime())) return '';
+return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('fr-FR');
 }
-
 function render(){
 const q=$('searchInput').value.trim().toLowerCase();
 let chats=allChats.filter(c=>{
 const matches=(c.name+' '+c.lastMessage).toLowerCase().includes(q);
-const f=filter==='all'||(filter==='unread'&&c.unread>0)||
-(filter==='groups'&&c.type==='group')||(filter==='pinned'&&c.pinned);
+const f=filter==='all'||(filter==='unread'&&c.unread>0)||(filter==='groups'&&c.type==='group')||(filter==='pinned'&&c.pinned);
 return matches&&f;
 });
 chats.sort((a,b)=>Number(b.pinned)-Number(a.pinned)||b.lastMessageAt-a.lastMessageAt);
 $('chatList').innerHTML='';
 $('chatCount').textContent=chats.length+(chats.length>1?' discussions':' discussion');
-
 if(!chats.length){
 $('empty').style.display='block';
 $('emptyTitle').textContent=q?'Aucun résultat':filter==='groups'?'Aucun groupe':'Aucune discussion';
@@ -233,10 +235,8 @@ $('emptyDescription').textContent=q?'Aucun résultat ne correspond à votre rech
 return;
 }
 $('empty').style.display='none';
-
 chats.forEach(chat=>{
-const item=document.createElement('div');
-item.className='chat';
+const item=document.createElement('div'); item.className='chat';
 const fallback='https://ui-avatars.com/api/?name='+encodeURIComponent(chat.name)+'&background=087bff&color=fff';
 item.innerHTML=`
 <img class="avatar" src="${safe(chat.photo||fallback)}" alt="">
@@ -247,95 +247,51 @@ item.innerHTML=`
 </div>`;
 item.querySelector('img').addEventListener('error',e=>{e.target.src=fallback});
 item.addEventListener('click',()=>{
-if(chat.type==='group'){
-location.href='conversation-groupe.html?groupId='+encodeURIComponent(chat.id);
-}else{
-location.href='conversation.html?conversationId='+encodeURIComponent(chat.id);
-}
+if(chat.type==='group'){ window.goToSafe('conversation-groupe.html?groupId='+encodeURIComponent(chat.id)); }
+else { window.goToSafe('conversation.html?conversationId='+encodeURIComponent(chat.id)); }
 });
 $('chatList').appendChild(item);
 });
 }
-
 async function mergeChats(){
-if(!currentUid)return;
+if(!currentUid) return;
 const personal=await Promise.all(Object.entries(personalData||{}).map(async([id,v])=>{
-const c=v||{};
-if(c.active===false)return null;
-let name=c.title||c.name||'';
-let photo=c.photo||c.photoURL||'';
+const c=v||{}; if(c.active===false) return null;
+let name=c.title||c.name||''; let photo=c.photo||c.photoURL||'';
 if(c.type!=='group'&&c.otherUid){
-try{
-const p=await get(ref(db,'users/'+c.otherUid));
-if(p.exists()){
-const u=p.val();
-name=name||u.displayName||[u.prenom,u.nom].filter(Boolean).join(' ')||u.username||u.email||'Discussion';
-photo=photo||u.photoURL||u.photo||'';
+try{ const p=await get(ref(db,'users/'+c.otherUid)); if(p.exists()){ const u=p.val(); name=name||u.displayName||[u.prenom,u.nom].filter(Boolean).join(' ')||u.username||u.email||'Discussion'; photo=photo||u.photoURL||u.photo||''; } }catch(e){console.error(e)}
 }
-}catch(e){console.error(e)}
-}
-return{id,name:name||'Discussion',photo,type:c.type||'person',
-lastMessage:c.lastMessage||'',lastMessageAt:Number(c.lastMessageAt)||0,
-unread:Number(c.unreadCount)||0,pinned:c.pinned===true};
+return {id,name:name||'Discussion',photo,type:c.type||'person',lastMessage:c.lastMessage||'',lastMessageAt:Number(c.lastMessageAt)||0,unread:Number(c.unreadCount)||0,pinned:c.pinned===true};
 }));
-
 const groups=await Promise.all(Object.entries(groupData||{}).map(async([id,m])=>{
-if(!m)return null;
-try{
-const s=await get(ref(db,'groups/'+id));
-if(!s.exists())return null;
-const g=s.val();
-if(!g.members||!g.members[currentUid])return null;
-return{id,name:g.name||m.name||'Groupe GENESIX',
-photo:g.photo||m.photo||'',type:'group',
-lastMessage:g.lastMessage||m.lastMessage||'Groupe créé',
-lastMessageAt:Number(g.lastMessageAt)||Number(g.updatedAt)||Number(g.createdAt)||0,
-unread:Number(m.unreadCount)||0,pinned:m.pinned===true};
-}catch(e){console.error('Groupe:',e);return null}
+if(!m) return null;
+try{ const s=await get(ref(db,'groups/'+id)); if(!s.exists()) return null; const g=s.val(); if(!g.members||!g.members[currentUid]) return null;
+return {id,name:g.name||m.name||'Groupe GENESIX',photo:g.photo||m.photo||'',type:'group',lastMessage:g.lastMessage||m.lastMessage||'Groupe créé',lastMessageAt:Number(g.lastMessageAt)||Number(g.updatedAt)||Number(g.createdAt)||0,unread:Number(m.unreadCount)||0,pinned:m.pinned===true};
+}catch(e){console.error('Groupe:',e); return null}
 }));
-
-const map=new Map();
-[...personal.filter(Boolean),...groups.filter(Boolean)].forEach(c=>{
-map.set(c.type+'_'+c.id,c);
-});
-allChats=Array.from(map.values());
-$('loading').style.display='none';
-render();
+const map=new Map(); [...personal.filter(Boolean),...groups.filter(Boolean)].forEach(c=>{map.set(c.type+'_'+c.id,c);});
+allChats=Array.from(map.values()); const l=$('loading'); if(l) l.style.display='none'; render();
 }
-
 function load(uid){
-currentUid=uid;
-$('loading').style.display='block';
-stops.push(onValue(ref(db,'userConversations/'+uid),s=>{
-personalData=s.exists()?s.val():{};
-mergeChats();
-},e=>console.error('Conversations:',e)));
-stops.push(onValue(ref(db,'userGroups/'+uid),s=>{
-groupData=s.exists()?s.val():{};
-mergeChats();
-},e=>console.error('Groupes:',e)));
+currentUid=uid; $('loading').style.display='block';
+stops.push(onValue(ref(db,'userConversations/'+uid),s=>{personalData=s.exists()?s.val():{}; mergeChats();},e=>console.error('Conversations:',e)));
+stops.push(onValue(ref(db,'userGroups/'+uid),s=>{groupData=s.exists()?s.val():{}; mergeChats();},e=>console.error('Groupes:',e)));
 }
-
 onAuthStateChanged(auth,user=>{
-stops.forEach(fn=>fn());
-stops=[];
-if(!user){location.replace('login.html');return}
-load(user.uid);
+stops.forEach(fn=>fn()); stops=[];
+if(!user){location.replace('login.html'); return} load(user.uid);
 });
-
 $('searchInput').addEventListener('input',render);
-document.querySelectorAll('.filter').forEach(b=>{
-b.addEventListener('click',()=>{
-document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
-b.classList.add('active');filter=b.dataset.filter;render();
-});
-});
-
+document.querySelectorAll('.filter').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active')); b.classList.add('active'); filter=b.dataset.filter; render();});});
 $('changeAccountButton').addEventListener('click',async()=>{
-if(!confirm('Voulez-vous vous déconnecter pour changer de compte ?'))return;
-try{await signOut(auth);location.replace('login.html')}
-catch(e){alert('Erreur de déconnexion.');console.error(e)}
+if(!confirm('Voulez-vous vous déconnecter pour changer de compte ?')) return;
+try{await signOut(auth); location.replace('login.html')}catch(e){alert('Erreur de déconnexion.'); console.error(e)}
 });
+window.goToSafe = async (page)=>{
+  const base=page.split('?')[0];
+  try{ const r=await fetch(base,{method:'HEAD'}); if(!r.ok) throw new Error('missing'); location.href=page; }
+  catch(e){ const t=document.getElementById('toast'); t.textContent='Page manquante : '+base; t.style.display='block'; setTimeout(()=>t.style.display='none',3500); }
+};
 </script>
 <script src="./assets/js/icons.js" defer></script>
 </body>
