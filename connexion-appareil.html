@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#050914">
 <title>GENESIX — Connexion appareil</title>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
-:root{--bg:#050914;--surface:#0b1425;--surface2:#101d32;--cyan:#00d4ff;--blue:#0077ff;--text:#f4f8ff;--muted:#91a2ba;--border:rgba(0,212,255,.16);--danger:#ff5368}
+:root{--bg:#050914;--surface:#0b1425;--surface2:#101d32;--cyan:#00d4ff;--blue:#0077ff;--text:#f4f8ff;--muted:#91a2ba;--border:rgba(0,212,255,.16)}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
 body{background:radial-gradient(circle at 50% 0%,rgba(0,119,255,.16),transparent 40%),var(--bg)}
@@ -23,7 +24,7 @@ button,input{font:inherit}button{cursor:pointer}
 .container{width:100%;max-width:520px;margin:auto;padding:25px 17px 40px}
 h1{font-size:25px;margin:12px 0 9px;text-align:center}
 .subtitle{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin:0 auto 25px;max-width:340px}
-.icon{width:76px;height:76px;border-radius:24px;margin:10px auto 17px;display:grid;place-items:center;font-size:35px;background:linear-gradient(145deg,rgba(0,212,255,.16),rgba(0,119,255,.08));border:1px solid var(--border);box-shadow:0 0 30px rgba(0,212,255,.08)}
+.icon{width:76px;height:76px;border-radius:24px;margin:10px auto 17px;display:grid;place-items:center;font-size:35px;background:linear-gradient(145deg,rgba(0,212,255,.16),rgba(0,119,255,.08));border:1px solid var(--border)}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:17px}
 .tab{border:1px solid var(--border);border-radius:13px;padding:13px 8px;color:var(--muted);background:var(--surface);font-weight:700}
 .tab.active{color:var(--cyan);border-color:var(--cyan);background:rgba(0,212,255,.08)}
@@ -33,17 +34,17 @@ h1{font-size:25px;margin:12px 0 9px;text-align:center}
 .desc{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 17px}
 .qr-area{width:220px;height:220px;margin:15px auto;background:white;border-radius:17px;display:grid;place-items:center;padding:10px;color:#111;overflow:hidden}
 .qr-area img{width:100%;height:100%;object-fit:contain}
-.qr-placeholder{color:#657083;text-align:center;font-size:12px;line-height:1.5}
-.qr-placeholder span{font-size:54px;display:block;margin-bottom:8px}
 .mycode-box{background:#070e1c;border:1px dashed var(--border);border-radius:14px;padding:14px;text-align:center;margin:12px 0}
 .mycode-box small{color:var(--muted);font-size:11px;letter-spacing:1px}
 .mycode-box b{font-size:26px;letter-spacing:4px;display:block;margin:8px 0;color:var(--cyan);word-break:break-all}
 .mycode-box span{color:var(--cyan);font-size:12px}
+#reader{width:100%;border-radius:14px;overflow:hidden;background:#000;display:none;margin:12px 0}
+#reader video{width:100%!important}
 .field-label{display:block;font-size:12px;color:var(--muted);margin:14px 0 8px}
 .input{width:100%;height:52px;border-radius:13px;border:1px solid var(--border);background:#070e1c;color:white;padding:0 14px;outline:none;font-size:16px}
-.input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,212,255,.08)}
+.input:focus{border-color:var(--cyan)}
 .code-input{text-align:center;letter-spacing:3px;font-size:19px;font-weight:900}
-.primary{width:100%;height:51px;border:0;border-radius:13px;margin-top:15px;color:#00121b;font-weight:900;background:linear-gradient(100deg,var(--cyan),#168cff);box-shadow:0 8px 24px rgba(0,119,255,.2)}
+.primary{width:100%;height:51px;border:0;border-radius:13px;margin-top:15px;color:#00121b;font-weight:900;background:linear-gradient(100deg,var(--cyan),#168cff)}
 .secondary{width:100%;height:46px;border:1px solid var(--border);border-radius:13px;background:var(--surface2);color:var(--text);font-weight:700;margin-top:10px}
 .status{margin-top:14px;padding:12px;border-radius:12px;background:rgba(0,212,255,.06);border:1px solid var(--border);font-size:12px;line-height:1.5;color:var(--muted);display:none}
 .status.show{display:block}.status.error{color:#ff8795;border-color:rgba(255,83,104,.3);background:rgba(255,83,104,.07)}
@@ -56,7 +57,7 @@ h1{font-size:25px;margin:12px 0 9px;text-align:center}
 </head>
 <body>
 <header class="header">
-<button class="back" onclick="history.back()" aria-label="Retour">‹</button>
+<button class="back" onclick="history.back()">‹</button>
 <div class="brand">GENESIX<small>APPAREILS CONNECTÉS</small></div>
 <button class="icon-btn" id="moreBtn">⋮</button>
 </header>
@@ -71,133 +72,141 @@ h1{font-size:25px;margin:12px 0 9px;text-align:center}
 <main class="container">
 <div class="icon">📱</div>
 <h1>Connecter un appareil</h1>
-<p class="subtitle">Associe un autre appareil à ton compte GENESIX grâce à un QR code ou un code de liaison.</p>
+<p class="subtitle">1. Montre ton code à l'autre appareil.<br>2. L'autre appareil te scanne OU entre ton code.</p>
 
 <div class="tabs">
 <button class="tab active" id="qrTab" onclick="showPanel('qr')">▦ QR Code</button>
 <button class="tab" id="codeTab" onclick="showPanel('code')">⌗ Code</button>
 </div>
 
+<!-- PANEL 1 : MON CODE + SCANNER POUR SCANNER L'AUTRE -->
 <section class="panel active" id="qrPanel">
-<h2>Scanner un QR code</h2>
-<p class="desc">Scanne le QR code affiché sur l'appareil déjà connecté. Le QR contient <b style="color:white">le même code de 10 caractères</b> que ci-dessous.</p>
-<div class="qr-area" id="qrArea">
-<img id="qrImg" alt="QR Code GENESIX">
-<div class="qr-placeholder hidden" id="qrPlaceholder"><span>▦</span>QR en cours de génération...</div>
-</div>
-<div class="mycode-box"><small>TON CODE AUTOMATIQUE — 10 CARACTÈRES</small><b id="myCodeDisplay">••••••••••</b><span id="timer">Expire dans 00:60</span></div>
-<button class="primary" onclick="startScanner()">Ouvrir le scanner</button>
-<button class="secondary" onclick="generateCode()">↻ Générer un nouveau code</button>
+<h2>1️⃣ Mon QR Code à faire scanner</h2>
+<p class="desc">Montre cet écran à l'autre appareil. Il va te scanner avec son téléphone.</p>
+<div class="qr-area"><img id="qrImg" alt="QR Code GENESIX"></div>
+<div class="mycode-box"><small>MON CODE AUTOMATIQUE — 10 CARACTÈRES</small><b id="myCodeDisplay">••••••••••</b><span id="timer">Expire dans 00:60</span></div>
+<button class="secondary" onclick="generateCode()">↻ Nouveau code</button>
+
+<div style="height:1px;background:var(--border);margin:22px 0"></div>
+
+<h2>2️⃣ Moi je scanne l'autre appareil</h2>
+<p class="desc">Si c'est toi qui dois scanner, clique ici. Ta caméra va s'ouvrir et lire le QR de l'autre.</p>
+<div id="reader"></div>
+<button class="primary" id="scanBtn" onclick="startScanner()">📷 Ouvrir le scanner</button>
+<button class="secondary hidden" id="stopBtn" onclick="stopScanner()">✕ Fermer la caméra</button>
 <div class="status" id="qrStatus"></div>
 </section>
 
+<!-- PANEL 2 : ENTRER LE CODE -->
 <section class="panel" id="codePanel">
-<h2>Utiliser un code de liaison</h2>
-<p class="desc">Le code est généré automatiquement. Copie-le ou entre le code affiché sur l'autre appareil. Il contient <b style="color:white">10 caractères : lettres + chiffres + symbole</b>.</p>
-<div class="mycode-box"><small>TON CODE AUTOMATIQUE</small><b id="myCodeDisplay2">••••••••••</b><span>Valide 60 secondes • 1 seule fois</span></div>
-<label class="field-label" for="linkCode">Entrer le code de l'autre appareil</label>
-<input class="input code-input" id="linkCode" type="text" inputmode="text" maxlength="10" autocomplete="one-time-code" placeholder="Ex: A7K9#M2Q8$">
+<h2>Entrer un code de liaison</h2>
+<p class="desc">Si la caméra ne marche pas, tape ici le code de 10 caractères affiché sur l'autre appareil. Lettres + chiffres + symbole.</p>
+<div class="mycode-box"><small>MON CODE AUTOMATIQUE</small><b id="myCodeDisplay2">••••••••••</b><span>Valide 60 secondes • 1 seule fois</span></div>
+<label class="field-label" for="linkCode">Code de l'autre appareil (10 caractères)</label>
+<input class="input code-input" id="linkCode" type="text" maxlength="10" placeholder="Ex: A7K9#M2Q8$">
 <button class="primary" onclick="connectWithCode()">Continuer</button>
 <button class="secondary" onclick="copyMyCode()">📋 Copier mon code</button>
 <div class="status" id="codeStatus"></div>
 </section>
 
 <div class="info"><strong>🔐 Sécurité GENESIX</strong><br>
-Le code est unique, temporaire (60 sec) et utilisable une seule fois.<br>
-Le QR code et le Code, c'est <b style="color:var(--cyan)">LE MÊME CODE</b>. Si quelqu'un te scanne, il ne voit PAS tes conversations tant que tu n'as pas dit <b style="color:var(--cyan)">OUI</b> sur ton téléphone.
+QR et Code = <b style="color:var(--cyan)">LE MÊME CODE</b>.<br>
+Si quelqu'un te scanne, il ne voit PAS tes conversations tant que tu n'as pas cliqué <b style="color:var(--cyan)">OUI - Autoriser</b> sur ton téléphone.
 </div>
 <div class="footer">© 2026 GENESIX · Jason Aloma 🇨🇩</div>
 </main>
 
 <script type="module">
 import {auth,onAuthStateChanged,signOut} from "./assets/js/firebase.js";
+const API_BASE="/api/device-pairing";
+let currentUser=null, currentCode="", timerInt=null, sec=60, html5Qr=null, scanning=false;
 
-const API_BASE = "/api/device-pairing";
-let currentUser = null;
-let currentCode = "";
-let timerInt = null, sec = 60;
+const moreMenu=document.getElementById('moreMenu');
+document.getElementById('moreBtn').addEventListener('click',e=>{e.stopPropagation();moreMenu.classList.toggle('show');});
+document.addEventListener('click',e=>{if(!moreMenu.contains(e.target)&&e.target.id!=='moreBtn')moreMenu.classList.remove('show');});
+window.goDevices=()=>{moreMenu.classList.remove('show');alert('Appareils connectés : Cet appareil (principal)');};
+window.logoutDevice=async()=>{moreMenu.classList.remove('show');if(!confirm('Se déconnecter de GENESIX sur cet appareil ?'))return;try{await signOut(auth);}catch(e){}location.href='login.html';};
 
-// --- 3 POINTS ---
-const moreMenu = document.getElementById('moreMenu');
-document.getElementById('moreBtn').addEventListener('click', e=>{e.stopPropagation(); moreMenu.classList.toggle('show');});
-document.addEventListener('click', e=>{ if(!moreMenu.contains(e.target) && e.target.id!=='moreBtn') moreMenu.classList.remove('show'); });
-window.goDevices = ()=>{ moreMenu.classList.remove('show'); alert('Appareils connectés : Cet appareil (principal)'); };
-window.logoutDevice = async ()=>{ moreMenu.classList.remove('show'); if(!confirm('Se déconnecter de GENESIX sur cet appareil ?')) return; try{ await signOut(auth); }catch(e){} location.href='login.html'; };
-
-// --- TABS ---
-const qrTab=document.getElementById("qrTab"), codeTab=document.getElementById("codeTab"), qrPanel=document.getElementById("qrPanel"), codePanel=document.getElementById("codePanel");
-function showPanel(name){ const qr=name==="qr"; qrTab.classList.toggle("active",qr); codeTab.classList.toggle("active",!qr); qrPanel.classList.toggle("active",qr); codePanel.classList.toggle("active",!qr); }
+const qrTab=document.getElementById("qrTab"),codeTab=document.getElementById("codeTab"),qrPanel=document.getElementById("qrPanel"),codePanel=document.getElementById("codePanel");
+function showPanel(n){const qr=n==="qr";qrTab.classList.toggle("active",qr);codeTab.classList.toggle("active",!qr);qrPanel.classList.toggle("active",qr);codePanel.classList.toggle("active",!qr);}
 window.showPanel=showPanel;
+function showStatus(id,m,t=""){const el=document.getElementById(id);el.textContent=m;el.className="status show "+t;}
 
-function showStatus(id,message,type=""){ const el=document.getElementById(id); el.textContent=message; el.className="status show "+type; }
-
-// --- CODE 10 CARACTERES : LETTRES + CHIFFRES + SYMBOLE - AUTOMATIQUE ---
+// CODE AUTOMATIQUE 10 CARACTERES
 function generateCode(){
   const letters="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz";
-  const digits="23456789";
-  const symbols="#@$%&*!?";
+  const digits="23456789"; const symbols="#@$%&*!?";
   let arr=[];
-  // On force : au moins 4 lettres, 3 chiffres, 1 symbole
   for(let i=0;i<4;i++) arr.push(letters[Math.floor(Math.random()*letters.length)]);
   for(let i=0;i<3;i++) arr.push(digits[Math.floor(Math.random()*digits.length)]);
   arr.push(symbols[Math.floor(Math.random()*symbols.length)]);
   const all=letters+digits+symbols;
   while(arr.length<10) arr.push(all[Math.floor(Math.random()*all.length)]);
-  // Mélanger
   arr=arr.sort(()=>Math.random()-0.5);
   currentCode=arr.join('');
   document.getElementById('myCodeDisplay').textContent=currentCode;
   document.getElementById('myCodeDisplay2').textContent=currentCode;
-  // QR = MEME CODE : on génère le QR avec le même code
   document.getElementById('qrImg').src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="+encodeURIComponent("GENESIX:"+currentCode);
-  startTimer();
-  return currentCode;
+  startTimer(); return currentCode;
 }
 window.generateCode=generateCode;
-window.copyMyCode=async()=>{ try{ await navigator.clipboard.writeText(currentCode); showStatus("codeStatus","Code copié : "+currentCode,"success"); }catch(e){ showStatus("codeStatus","Code : "+currentCode,"success"); } };
-
-function startTimer(){ clearInterval(timerInt); sec=60; const t=document.getElementById('timer'); timerInt=setInterval(()=>{ sec--; t.textContent="Expire dans 00:"+(sec<10?"0"+sec:sec); if(sec<=0){ clearInterval(timerInt); generateCode(); } },1000); }
-
-// Génère le code dès l'ouverture de la page
+window.copyMyCode=async()=>{try{await navigator.clipboard.writeText(currentCode);showStatus("codeStatus","Code copié : "+currentCode,"success");}catch(e){showStatus("codeStatus","Code : "+currentCode,"success");}};
+function startTimer(){clearInterval(timerInt);sec=60;const t=document.getElementById('timer');timerInt=setInterval(()=>{sec--;t.textContent="Expire dans 00:"+(sec<10?"0"+sec:sec);if(sec<=0){clearInterval(timerInt);generateCode();}},1000);}
 generateCode();
-
-onAuthStateChanged(auth,user=>{ currentUser=user; if(!user){ location.replace("login.html"); } });
+onAuthStateChanged(auth,user=>{currentUser=user;if(!user)location.replace("login.html");});
 
 async function requestPairing(action,payload){
   if(!currentUser) throw new Error("Connecte-toi d'abord à GENESIX.");
   const token=await currentUser.getIdToken();
-  const response=await fetch(API_BASE,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action,...payload})});
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok) throw new Error(data.message||"Service de liaison indisponible.");
+  const res=await fetch(API_BASE,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action,...payload})});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(data.message||"Service de liaison indisponible.");
   return data;
 }
 
+// ENTRER LE CODE A LA MAIN
 window.connectWithCode=async function(){
   const code=document.getElementById("linkCode").value.trim();
-  // 10 caractères exactement, avec lettre + chiffre + symbole
-  if(!/^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[#@$%&*!?]).{10}$/.test(code)){
-    showStatus("codeStatus","Code invalide. Il faut 10 caractères : lettres + chiffres + symbole. Ex: A7K9#M2Q8$","error");
-    return;
-  }
-  // Si c'est ton propre code, on refuse : tu ne peux pas te scanner toi-même
-  if(code===currentCode){ showStatus("codeStatus","C'est ton propre code. Entre le code de l'autre appareil.","error"); return; }
+  if(!/^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[#@$%&*!?]).{10}$/.test(code)){showStatus("codeStatus","Code invalide. Il faut 10 caractères : lettres + chiffres + symbole. Ex: A7K9#M2Q8$","error");return;}
+  if(code===currentCode){showStatus("codeStatus","C'est ton propre code. Entre le code de l'autre appareil.","error");return;}
   try{
     showStatus("codeStatus","Vérification du code en cours…");
-    const result=await requestPairing("redeem-code",{code});
-    if(result.status==="approval_required"){ showStatus("codeStatus","Demande envoyée. Valide la connexion depuis ton appareil déjà connecté.","success"); return; }
-    if(result.status==="connected"){ showStatus("codeStatus","Appareil connecté.","success"); return; }
-    showStatus("codeStatus","Réponse du serveur inattendue.","error");
-  }catch(error){ showStatus("codeStatus",error.message,"error"); }
+    const r=await requestPairing("redeem-code",{code});
+    if(r.status==="approval_required"){showStatus("codeStatus","Demande envoyée. Valide sur l'autre appareil : OUI / NON","success");return;}
+    if(r.status==="connected"){showStatus("codeStatus","Appareil connecté !","success");return;}
+    showStatus("codeStatus","Réponse serveur inattendue.","error");
+  }catch(e){showStatus("codeStatus",e.message,"error");}
 };
 
-// SCANNER = MEME CODE
+// VRAI SCANNER - LIT LE QR DE L'AUTRE
 window.startScanner=async function(){
+  if(scanning) return;
+  const reader=document.getElementById('reader');
+  reader.style.display='block';
+  document.getElementById('scanBtn').classList.add('hidden');
+  document.getElementById('stopBtn').classList.remove('hidden');
+  showStatus("qrStatus","Caméra ouverte. Pointe vers le QR de l'autre appareil...");
   try{
-    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
-    showStatus("qrStatus","Caméra ouverte. Pointe vers le QR. Le scanner lira le même code de 10 caractères. Quand le QR sera lu, on comparera avec le code attendu.","success");
-    // On coupe après 15 sec pour l'exemple, le vrai scan avec librairie viendra après
-    setTimeout(()=>{ stream.getTracks().forEach(t=>t.stop()); },15000);
-  }catch(e){ showStatus("qrStatus","Caméra refusée. Utilise l'onglet Code à la place.","error"); }
+    html5Qr=new Html5Qrcode("reader");
+    scanning=true;
+    await html5Qr.start({facingMode:"environment"},{fps:10,qrbox:{width:220,height:220}},
+    async (decoded)=>{
+      // Le QR contient GENESIX:CODE
+      let code=decoded.replace("GENESIX:","").trim();
+      await stopScanner();
+      document.getElementById('linkCode').value=code;
+      showStatus("qrStatus","QR lu : "+code+" — Vérification en cours...","success");
+      // On envoie direct comme si on avait tapé le code
+      connectWithCode();
+    },
+    ()=>{});
+  }catch(e){showStatus("qrStatus","Caméra refusée. Autorise la caméra ou utilise l'onglet Code.","error");stopScanner();}
+};
+window.stopScanner=async function(){
+  try{ if(html5Qr&&scanning){ await html5Qr.stop(); await html5Qr.clear(); } }catch(e){}
+  scanning=false; document.getElementById('reader').style.display='none';
+  document.getElementById('scanBtn').classList.remove('hidden');
+  document.getElementById('stopBtn').classList.add('hidden');
 };
 </script>
 </body>
