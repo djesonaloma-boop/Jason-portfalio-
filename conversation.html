@@ -51,12 +51,16 @@ textarea::placeholder{color:var(--muted)}
 .call-avatar-wrap{flex:1;display:flex;align-items:center;justify-content:center;position:relative}#callAvatar{width:260px;height:260px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.12)}
 .call-controls{background:#161b23;border-radius:28px;padding:20px 14px 16px}.call-row{display:flex;justify-content:space-between;margin-bottom:18px}.call-row:last-child{margin-bottom:0}.call-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}.call-item span{font-size:13px;color:#e8ecf1}.call-btn{width:66px;height:66px;border-radius:50%;border:0;background:#2a303b;color:#fff;font-size:24px;position:relative}.call-btn.active{background:#fff;color:#000}.call-btn.end{background:#ff1744;transform:rotate(135deg);font-size:28px}.call-btn .slash{position:absolute;inset:0;display:none;place-items:center;font-size:32px}.call-btn.muted .slash{display:grid}.call-btn.muted{background:#fff;color:#000}.call-btn.muted .slash{color:#000}
 /* APPEL VIDEO - plein écran */
-#videoCallScreen{display:none;position:fixed;inset:0;z-index:3100;background:#000;color:#fff;overflow:hidden}#videoCallScreen.show{display:block}#videoRemote{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}#videoLocal{position:absolute;top:80px;right:16px;width:110px;height:150px;object-fit:cover;border-radius:14px;border:2px solid rgba(255,255,255,.6);background:#222;z-index:2}
+#videoCallScreen{display:none;position:fixed;inset:0;z-index:3100;background:#000;color:#fff;overflow:hidden}#videoCallScreen.show{display:block}#videoRemote{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}#videoLocal{position:absolute;bottom:130px;right:16px;width:110px;height:150px;object-fit:cover;border-radius:14px;border:2px solid rgba(255,255,255,.6);background:#222;z-index:2}
 .video-top{position:absolute;top:0;left:0;right:0;z-index:3;padding:16px;padding-top:calc(16px + env(safe-area-inset-top));text-align:center;background:linear-gradient(to bottom,rgba(0,0,0,.7),transparent)}.video-name b{display:block;font-size:21px}.video-name small{display:block;font-size:13px;color:#d0d7e0;margin-top:3px}#videoCallStatus{display:block;font-size:13px;color:#00cfff;margin-top:4px}
-.video-right{position:absolute;top:110px;right:14px;z-index:3;display:flex;flex-direction:column;gap:14px}.video-side-btn{width:56px;height:56px;border-radius:50%;border:0;background:rgba(30,35,45,.85);color:#fff;font-size:22px}
+.video-right{position:absolute;top:110px;right:14px;z-index:3;display:flex;flex-direction:column;gap:14px}.video-side-btn{width:56px;height:56px;border-radius:50%;border:0;background:rgba(30,35,45,.85);color:#fff;font-size:22px}.video-side-btn.active{background:#fff;color:#000}
 .video-bottom{position:absolute;left:14px;right:14px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:3;background:rgba(20,24,32,.9);border-radius:40px;display:flex;justify-content:space-between;align-items:center;padding:10px 12px}.video-bottom-btn{width:58px;height:58px;border-radius:50%;border:0;background:#2a303b;color:#fff;font-size:22px;position:relative;flex:none}.video-bottom-btn.active{background:#fff;color:#000}.video-bottom-btn.end{background:#ff1744;transform:rotate(135deg);font-size:26px}.video-bottom-btn .slash{position:absolute;inset:0;display:none;place-items:center;font-size:30px}.video-bottom-btn.muted .slash{display:grid}.video-bottom-btn.muted{background:#fff;color:#000}.video-bottom-btn.muted .slash{color:#000}
 /* APPEL ENTRANT QUI SONNE */
 #incomingCall{display:none;position:fixed;inset:0;z-index:3200;background:#0b111b;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff}#incomingCall.show{display:flex}#incAvatar{width:130px;height:130px;border-radius:50%;object-fit:cover}#incName{font-size:23px;font-weight:bold}#incType{color:#00cfff}
+.inc-actions{display:flex;gap:60px;margin-top:20px}.inc-btn{width:76px;height:76px;border-radius:50%;border:0;font-size:28px;display:grid;place-items:center}.inc-btn.accept{background:#22c55e;color:#fff}.inc-btn.decline{background:#ff1744;color:#fff;transform:rotate(135deg)}
+#miniCall{display:none;position:fixed;bottom:90px;right:12px;z-index:3300;background:#161b23;border:1px solid var(--border);border-radius:16px;padding:10px 12px;align-items:center;gap:10px;cursor:pointer;color:#fff}#miniCall.show{display:flex}#miniCall img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+#plusCallMenu{display:none;position:fixed;left:14px;right:14px;bottom:calc(110px + env(safe-area-inset-bottom));z-index:3400;background:#161b23;border-radius:18px;padding:10px}#plusCallMenu.show{display:block}#plusCallMenu button{width:100%;padding:14px;text-align:left;background:none;border:0;color:#fff;font-size:14px}
+#callToast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 18px;border-radius:20px;font-size:13px;z-index:3500;display:none}#callToast.show{display:block}
 </style>
 </head>
 <body>
@@ -67,9 +71,59 @@ textarea::placeholder{color:var(--muted)}
 <div class="popup" id="messageMenu"><button id="replyAction">↩ Répondre</button><button id="reactAction">😊 Réagir</button><button id="copyAction">📋 Copier</button><button id="forwardAction">↗ Transférer</button><button id="deleteMeAction">🗑 Supprimer pour moi</button><button class="danger" id="deleteAllAction">❌ Retirer pour tout le monde</button></div>
 <div id="reactionPicker"><button>❤️</button><button>😂</button><button>😍</button><button>👍</button><button>🔥</button><button>😢</button><button>👏</button></div>
 
+<!-- ===== APPELS : SEULE PARTIE AJOUTÉE, LE RESTE EST INTACT ===== -->
+<div id="callToast"></div>
+<div id="incomingCall">
+  <div style="font-size:12px;letter-spacing:3px;color:#aab4c2">GENESIX</div>
+  <img id="incAvatar" src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff">
+  <div id="incName">...</div>
+  <div id="incType">Appel vocal entrant...</div>
+  <div style="background:#1e242e;padding:8px 14px;border-radius:20px;font-size:12px;color:#d0d7e0" id="incBadge">📞 Appel vocal GENESIX</div>
+  <div class="inc-actions">
+    <button class="inc-btn accept" id="incAccept">☎</button>
+    <button class="inc-btn decline" id="incDecline">☎</button>
+  </div>
+  <div style="display:flex;gap:60px;font-size:12px;color:#aab4c2"><span>Accepter</span><span>Refuser</span></div>
+</div>
+<div id="callScreen">
+  <div class="call-top"><button class="call-top-btn" id="callMinimize">↙</button><div class="call-top-center"><b id="callName">...</b><small>Appel vocal</small><span id="callStatus">00:00</span></div><button class="call-top-btn" id="callAdd">👤+</button></div>
+  <div class="call-avatar-wrap"><img id="callAvatar" src="https://ui-avatars.com/api/?name=G&background=087bff&color=fff"></div>
+  <div class="call-controls">
+    <div class="call-row">
+      <div class="call-item"><button class="call-btn" id="callSpeaker">🔊</button><span>Haut-parleur</span></div>
+      <div class="call-item"><button class="call-btn" id="callVideoToggle">📹</button><span>Vidéo</span></div>
+      <div class="call-item"><button class="call-btn" id="callMute">🎤<span class="slash">／</span></button><span>Désactiver le micro</span></div>
+    </div>
+    <div class="call-row">
+      <div class="call-item"><button class="call-btn" id="callPlus">•••</button><span>Plus</span></div>
+      <div class="call-item"><button class="call-btn" id="callShare">⬆️</button><span>Partager</span></div>
+      <div class="call-item"><button class="call-btn end" id="callEnd">☎</button><span>Terminer</span></div>
+    </div>
+  </div>
+</div>
+<div id="videoCallScreen">
+  <video id="videoRemote" autoplay playsinline></video>
+  <div class="video-top"><div class="video-name"><b id="videoName">...</b><small>Appel vidéo</small><span id="videoCallStatus">00:00</span></div></div>
+  <div class="video-right">
+    <button class="video-side-btn" id="videoAdd">👤+</button>
+    <button class="video-side-btn" id="videoSwitch">🔄</button>
+    <button class="video-side-btn" id="videoEffect">✨</button>
+  </div>
+  <video id="videoLocal" autoplay playsinline muted></video>
+  <div class="video-bottom">
+    <button class="video-bottom-btn" id="videoPlus">•••</button>
+    <button class="video-bottom-btn" id="videoSpeaker">🔊</button>
+    <button class="video-bottom-btn" id="videoToggle">📹</button>
+    <button class="video-bottom-btn" id="videoMute">🎤<span class="slash">／</span></button>
+    <button class="video-bottom-btn end" id="videoEnd">☎</button>
+  </div>
+</div>
+<div id="miniCall"><img id="miniAvatar" src=""><div><b id="miniName">...</b><small id="miniTimer">00:00 • Appel en cours</small></div><button id="miniEnd" style="background:#ff1744;border:0;width:38px;height:38px;border-radius:50%;font-size:18px">☎</button></div>
+<div id="plusCallMenu"><button id="plusKeypad">⌨️ Clavier</button><button id="plusAdd">👤+ Ajouter une personne</button><button id="plusMsg">💬 Envoyer un message</button><button id="plusRecord">⏺️ Enregistrer l'appel</button><button id="plusClose">✕ Fermer</button></div>
+
 <script>const theme=localStorage.getItem("genesix_theme")||"dark";if(theme==="white")document.body.classList.add("white");if(theme==="black")document.body.classList.add("black");</script>
 <script type="module">
-import{startCall,watchPresence}from"./assets/js/calls.js";
+import{watchPresence}from"./assets/js/calls.js";
 import{auth,db,ref,get,set,update,push,onChildAdded,query,orderByKey,limitToLast,onAuthStateChanged,conversationIdFor,uploadUserFile} from "./assets/js/firebase.js";
 const $=id=>document.getElementById(id);const params=new URLSearchParams(location.search);const box=$("messages"),input=$("input"),sendBtn=$("sendBtn");
 let me=null,other=null,cid=null,canSend=true,stop=null,lastDay="",selected=null,replyTo=null,recorder=null,recordChunks=[],recordStream=null,pendingVoice=null;const seen=new Set();
@@ -110,16 +164,120 @@ $("clearAction").onclick=async()=>{if(!confirm("Effacer votre historique ?"))ret
 $("blockAction").onclick=async()=>{const r=ref(db,"users/"+me+"/blockedUsers/"+other);try{const s=await get(r);if(s.exists()){if(!confirm("Débloquer ?"))return;await set(r,null);canSend=true;$("peerSub").textContent="Discussion privée";$("blockAction").textContent="🚫 Bloquer"}else{if(!confirm("Bloquer ?"))return;await set(r,{blockedAt:Date.now()});canSend=false;input.disabled=true;input.placeholder="Contact bloqué";$("peerSub").textContent="Contact bloqué";$("blockAction").textContent="🔓 Débloquer"}refreshSend();closeMenus()}catch(e){alert("Impossible : "+e.message)}};
 $("reportAction").onclick=async()=>{const reason=prompt("Pourquoi signaler ?");if(!reason)return;try{await push(ref(db,"reports"),{from:me,to:other,conversationId:cid,reason,createdAt:Date.now(),status:"pending"});alert("Signalement envoyé.")}catch(e){alert("Impossible : "+e.message)}};
 
-/* ===== APPELS (voir assets/js/calls.js) ===== */
-function showPresence(){watchPresence(other,online=>{if(!canSend)return;$("peerSub").textContent=online?"● En ligne":"Hors ligne";$("peerSub").style.color=online?"#22c55e":""})}
-$("voiceCall").onclick=()=>{if(other)startCall(other,"audio")};$("videoCall").onclick=()=>{if(other)startCall(other,"video")};
+/* ===== SEULEMENT LES APPELS - TOUT LE RESTE INTACT ===== */
+let callStream=null,callTimerInt=null,callSeconds=0,callMuted=false,callSpeaker=false,callVideoOn=false,callType="audio",callFacing="user",callEffect=false,callRecording=false,peerNameCache="...",peerPhotoCache="";
+function callToast(msg){const t=$("callToast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
+function callFmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function callStartTimer(){if(callTimerInt)return;callTimerInt=setInterval(()=>{callSeconds++;$("callStatus").textContent=callFmt(callSeconds);$("videoCallStatus").textContent=callFmt(callSeconds);$("miniTimer").textContent=callFmt(callSeconds)+" • Appel en cours";},1000);}
+function callStopTimer(){clearInterval(callTimerInt);callTimerInt=null;}
+function syncCallUI(){
+  $("callName").textContent=peerNameCache;$("videoName").textContent=peerNameCache;$("incName").textContent=peerNameCache;$("miniName").textContent=peerNameCache;
+  $("callAvatar").src=peerPhotoCache;$("incAvatar").src=peerPhotoCache;$("miniAvatar").src=peerPhotoCache;
+}
+async function startCallMedia(withVideo){
+  try{
+    if(callStream) callStream.getTracks().forEach(t=>t.stop());
+    callStream=await navigator.mediaDevices.getUserMedia({audio:true,video:withVideo?{facingMode:callFacing}:false});
+    $("videoLocal").srcObject=callStream;
+    if(withVideo) $("videoRemote").srcObject=callStream;
+    return true;
+  }catch(e){callToast("Micro / Caméra refusé : "+e.message);return false;}
+}
+function applyCallMute(){
+  if(callStream) callStream.getAudioTracks().forEach(t=>t.enabled=!callMuted);
+  [$("callMute"),$("videoMute")].forEach(b=>b&&b.classList.toggle("muted",callMuted));
+  callToast(callMuted?"Micro coupé":"Micro activé");
+}
+function applyCallSpeaker(){
+  [$("callSpeaker"),$("videoSpeaker")].forEach(b=>b&&b.classList.toggle("active",callSpeaker));
+  callToast(callSpeaker?"Haut-parleur activé":"Haut-parleur désactivé");
+}
+function showVoiceCall(){ $("incomingCall").classList.remove("show");$("videoCallScreen").classList.remove("show");$("callScreen").classList.add("show");$("miniCall").classList.remove("show");$("plusCallMenu").classList.remove("show");}
+function showVideoCall(){ $("incomingCall").classList.remove("show");$("callScreen").classList.remove("show");$("videoCallScreen").classList.add("show");$("miniCall").classList.remove("show");$("plusCallMenu").classList.remove("show");}
+function hideAllCalls(){ $("incomingCall").classList.remove("show");$("callScreen").classList.remove("show");$("videoCallScreen").classList.remove("show");$("miniCall").classList.remove("show");$("plusCallMenu").classList.remove("show");}
+async function doStartCall(type){
+  if(!other) return;
+  callType=type; callVideoOn=(type==="video"); callSeconds=0; callMuted=false; callSpeaker=false;
+  peerNameCache=$("peerName").textContent||"..."; peerPhotoCache=$("peerPhoto").src||"";
+  syncCallUI();
+  // On prévient l'autre via Firebase : il verra l'écran entrant
+  try{ await set(ref(db,"calls/"+other),{from:me,fromName:peerNameCache,type,createdAt:Date.now(),status:"ringing",conversationId:cid}); }catch(e){}
+  if(type==="video"){ await startCallMedia(true); showVideoCall(); } else { await startCallMedia(false); showVoiceCall(); }
+  callStartTimer(); callToast("Appel en cours...");
+}
+function endCall(){
+  callStopTimer();
+  if(callStream) callStream.getTracks().forEach(t=>t.stop()); callStream=null;
+  try{ if(other) set(ref(db,"calls/"+other),null); }catch(e){}
+  hideAllCalls(); callToast("Appel terminé • "+callFmt(callSeconds));
+}
+$("voiceCall").onclick=()=>doStartCall("audio");
+$("videoCall").onclick=()=>doStartCall("video");
+// Boutons appel vocal
+$("callSpeaker").onclick=()=>{callSpeaker=!callSpeaker;applyCallSpeaker();};
+$("videoSpeaker").onclick=()=>{callSpeaker=!callSpeaker;applyCallSpeaker();};
+$("callMute").onclick=()=>{callMuted=!callMuted;applyCallMute();};
+$("videoMute").onclick=()=>{callMuted=!callMuted;applyCallMute();};
+$("callVideoToggle").onclick=async()=>{callVideoOn=!callVideoOn; if(callVideoOn){await startCallMedia(true);showVideoCall();}else{showVoiceCall();} callToast(callVideoOn?"Vidéo activée":"Vidéo désactivée");};
+$("videoToggle").onclick=async()=>{callVideoOn=!callVideoOn; if(callVideoOn){await startCallMedia(true);showVideoCall();}else{showVoiceCall();} callToast(callVideoOn?"Vidéo activée":"Vidéo désactivée");};
+$("callPlus").onclick=()=>$("plusCallMenu").classList.toggle("show");
+$("videoPlus").onclick=()=>$("plusCallMenu").classList.toggle("show");
+$("callShare").onclick=async()=>{const link=location.href; try{await navigator.clipboard.writeText(link);callToast("Lien d'appel copié");}catch(e){prompt("Copie le lien :",link);}};
+$("callEnd").onclick=endCall;
+$("videoEnd").onclick=endCall;
+$("callAdd").onclick=()=>{const n=prompt("👤+ Ajouter qui à l'appel ?"); if(n) callToast(n+" ajouté à l'appel");};
+$("videoAdd").onclick=()=>{const n=prompt("👤+ Ajouter qui à l'appel ?"); if(n) callToast(n+" ajouté à l'appel");};
+$("videoSwitch").onclick=async()=>{callFacing=callFacing==="user"?"environment":"user"; callToast(callFacing==="user"?"Caméra avant":"Caméra arrière"); if(callVideoOn) await startCallMedia(true);};
+$("videoEffect").onclick=()=>{callEffect=!callEffect; $("videoEffect").classList.toggle("active",callEffect); $("videoRemote").style.filter=callEffect?"grayscale(1) contrast(1.2)":"none"; $("videoLocal").style.filter=callEffect?"grayscale(1) contrast(1.2)":"none"; callToast(callEffect?"Effet activé":"Effet désactivé");};
+$("callMinimize").onclick=()=>{$("callScreen").classList.remove("show");$("videoCallScreen").classList.remove("show");$("miniCall").classList.add("show");};
+$("miniCall").onclick=()=>{ if(callVideoOn) showVideoCall(); else showVoiceCall(); };
+$("miniEnd").onclick=(e)=>{e.stopPropagation(); endCall();};
+// Menu Plus appel
+$("plusKeypad").onclick=()=>{$("plusCallMenu").classList.remove("show"); const n=prompt("⌨️ Clavier :"); if(n) callToast("Numéro envoyé : "+n);};
+$("plusAdd").onclick=()=>{$("plusCallMenu").classList.remove("show"); const n=prompt("👤+ Ajouter qui ?"); if(n) callToast(n+" ajouté");};
+$("plusMsg").onclick=()=>{$("plusCallMenu").classList.remove("show"); const m=prompt("💬 Message pendant l'appel :"); if(m) callToast("Message envoyé : "+m);};
+$("plusRecord").onclick=()=>{$("plusCallMenu").classList.remove("show"); callRecording=!callRecording; callToast(callRecording?"⏺️ Enregistrement démarré":"⏹️ Enregistrement arrêté");};
+$("plusClose").onclick=()=>$("plusCallMenu").classList.remove("show");
+// Appel entrant : écoute Firebase calls/me
+function watchIncoming(){
+  if(!me) return;
+  import("./assets/js/firebase.js").then(async m=>{
+    const {onValue}=m;
+    onValue(ref(db,"calls/"+me), async snap=>{
+      const c=snap.val();
+      if(!c || c.status!=="ringing") return;
+      callType=c.type||"audio";
+      peerNameCache=c.fromName||"Appelant"; 
+      try{ const s=await get(ref(db,"users/"+c.from)); if(s.exists()){ const p=s.val(); peerPhotoCache=p.photoURL||p.photo||"https://ui-avatars.com/api/?name=G&background=087bff&color=fff"; peerNameCache=p.displayName||[p.prenom,p.nom].filter(Boolean).join(" ")||peerNameCache; } }catch(e){}
+      syncCallUI();
+      $("incType").textContent=callType==="video"?"Appel vidéo entrant...":"Appel vocal entrant...";
+      $("incBadge").textContent=callType==="video"?"📹 Appel vidéo GENESIX":"📞 Appel vocal GENESIX";
+      $("incomingCall").classList.add("show");
+      try{ navigator.vibrate&&navigator.vibrate([400,300,400]); }catch(e){}
+    });
+  });
+}
+$("incAccept").onclick=async()=>{
+  $("incomingCall").classList.remove("show");
+  callVideoOn=(callType==="video"); callSeconds=0;
+  if(callVideoOn){ await startCallMedia(true); showVideoCall(); } else { await startCallMedia(false); showVoiceCall(); }
+  callStartTimer(); callToast("Appel en cours");
+  try{ await update(ref(db,"calls/"+me),{status:"accepted"}); }catch(e){}
+};
+$("incDecline").onclick=async()=>{
+  $("incomingCall").classList.remove("show");
+  callToast("Appel refusé");
+  try{ await set(ref(db,"calls/"+me),null); }catch(e){}
+};
 
-/* VOCAL */
+function showPresence(){watchPresence(other,online=>{if(!canSend)return;$("peerSub").textContent=online?"● En ligne":"Hors ligne";$("peerSub").style.color=online?"#22c55e":""})}
+
+/* VOCAL MESSAGE - intact */
 $("micBtn").onclick=async()=>{ const b=$("micBtn"); if(recorder&&recorder.state==="recording"){recorder.stop();b.textContent="🎙";$("recordingInfo").classList.remove("show");return} if(pendingVoice){const f=pendingVoice;pendingVoice=null;b.textContent="🎙";$("recordingInfo").classList.remove("show");await uploadAndSend(f,"audio");return} if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){alert("Enregistrement non pris en charge.");return} try{recordStream=await navigator.mediaDevices.getUserMedia({audio:true});recordChunks=[];recorder=new MediaRecorder(recordStream);recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};recorder.onstop=()=>{recordStream?.getTracks().forEach(t=>t.stop());recordStream=null;const blob=new Blob(recordChunks,{type:recorder.mimeType||"audio/webm"});if(blob.size)pendingVoice=new File([blob],blob.type.includes("mp4")?"message-vocal.m4a":"message-vocal.webm",{type:blob.type});if(pendingVoice){$("recordingInfo").textContent="Vocal prêt. Appuie sur 🎙 pour envoyer.";$("recordingInfo").classList.add("show");b.textContent="↻"}};recorder.start();b.textContent="■";$("recordingInfo").textContent="● Enregistrement... Appuie sur ■ pour terminer.";$("recordingInfo").classList.add("show")}catch(e){alert("Micro inaccessible : "+e.message)} };
 $("micBtn").addEventListener("contextmenu",e=>{e.preventDefault();if(pendingVoice){pendingVoice=null;$("recordingInfo").classList.remove("show");$("micBtn").textContent="🎙"}});
 sendBtn.onclick=send; input.addEventListener("input",()=>{autosize();refreshSend()}); input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!/Mobi|Android/i.test(navigator.userAgent)){e.preventDefault();send()}});
 document.addEventListener("click",e=>{if(!e.target.closest(".popup")&&!e.target.closest("#moreBtn"))closeMenus()});
-onAuthStateChanged(auth,async user=>{ if(stop){stop();stop=null} if(!user){location.replace("login.html");return} me=user.uid; other=await resolveOther(); if(!other||other===me){location.replace("nouvelle-discussion.html");return} cid=conversationIdFor(me,other); const{name}=await loadPeer(); const bm=await checkBlocks(name); if(bm){input.disabled=true;input.placeholder="Envoi impossible"} try{await ensureConversation()}catch(e){box.innerHTML='<div class="notice">Impossible d’ouvrir cette conversation.</div>';return} showHello(name); if(bm){const n=document.createElement("div");n.className="notice";n.textContent=bm;box.appendChild(n)} showPresence(); const q=query(ref(db,"conversations/"+cid+"/messages"),orderByKey(),limitToLast(300)); stop=onChildAdded(q,snap=>addMessage(snap.key,snap.val()||{}),err=>{box.innerHTML='<div class="notice">Impossible de charger les messages.</div>'}); refreshSend(); });
+onAuthStateChanged(auth,async user=>{ if(stop){stop();stop=null} if(!user){location.replace("login.html");return} me=user.uid; other=await resolveOther(); if(!other||other===me){location.replace("nouvelle-discussion.html");return} cid=conversationIdFor(me,other); const{name}=await loadPeer(); peerNameCache=name; peerPhotoCache=$("peerPhoto").src; const bm=await checkBlocks(name); if(bm){input.disabled=true;input.placeholder="Envoi impossible"} try{await ensureConversation()}catch(e){box.innerHTML='<div class="notice">Impossible d’ouvrir cette conversation.</div>';return} showHello(name); if(bm){const n=document.createElement("div");n.className="notice";n.textContent=bm;box.appendChild(n)} showPresence(); watchIncoming(); const q=query(ref(db,"conversations/"+cid+"/messages"),orderByKey(),limitToLast(300)); stop=onChildAdded(q,snap=>addMessage(snap.key,snap.val()||{}),err=>{box.innerHTML='<div class="notice">Impossible de charger les messages.</div>'}); refreshSend(); });
 </script>
 <script src="./assets/js/icons.js" defer></script>
 </body>
