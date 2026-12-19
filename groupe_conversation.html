@@ -88,6 +88,12 @@ button,input{font-family:inherit}button{cursor:pointer;color:inherit}
 .sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .sticker-grid button{font-size:32px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px}
 </style>
+<style>
+.gx-callbar{display:none;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(90deg,rgba(0,119,255,.28),rgba(0,207,255,.18));border-bottom:1px solid rgba(0,207,255,.25);font-size:14px}
+.gx-callbar.show{display:flex}
+.gx-callbar b{flex:1;font-weight:600}
+.gx-callbar button{border:0;border-radius:18px;padding:9px 18px;background:#22c55e;color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+</style>
 </head>
 <body>
 <header class="header">
@@ -106,6 +112,7 @@ button,input{font-family:inherit}button{cursor:pointer;color:inherit}
 </div>
 <div class="pinned-bar" id="pinnedBar" onclick="showPinned()">📌 <span id="pinnedText"></span></div>
 <div class="typing" id="typing">✍️ <span id="typingName"></span> est en train d'écrire...</div>
+<div class="gx-callbar" id="callBar"><span id="callBarIcon">📞</span><b id="callBarText">Appel de groupe en cours</b><button id="callBarJoin">Rejoindre</button></div>
 <main class="chat-area" id="messages"><div class="loading">Chargement des messages...</div></main>
 <div class="composer">
 <div class="reply-preview" id="replyPreview"><span><b id="replyName"></b> <span id="replyText"></span></span><button onclick="cancelReply()" style="background:none;border:0;font-size:18px;color:var(--text)">×</button></div>
@@ -145,6 +152,7 @@ function openAnnounce(){const t=prompt('📢 Annonce à envoyer à tout le group
 </script>
 <script type="module">
 import {auth,db,ref,get,set,push,update,onValue,onAuthStateChanged} from "./assets/js/firebase.js";
+import {startGroupCall,joinGroupCall,watchGroupCall,inCall} from "./assets/js/calls.js";
 const params=new URLSearchParams(location.search);const groupId=params.get("groupId");const $=id=>document.getElementById(id);
 let currentUser=null,group=null,profiles={},stopMessages=null,stopGroup=null,recording=false,mediaRecorder=null,audioChunks=[],replyTo=null,allMessages={},pinnedMsg=null,lastTyping=0;
 const DEFAULT_SETTINGS={membersCanMessage:true,membersCanAdd:true,linkEnabled:true,repliesEnabled:true,approvalRequired:false,onlyAdminCanWrite:false,editGroupSettings:false,sendHistory:true,disappearing:0,slowMode:0};
@@ -292,8 +300,8 @@ $("searchInGroup").addEventListener("input",()=>{
 // === 3 POINTS = 1 SEULE LIGNE -> plus-de-parametres.html ===
 $("menuButton").onclick=e=>{e.stopPropagation();$("menuPanel").classList.toggle("show");};
 document.addEventListener("click",e=>{if(!e.target.closest(".menu-panel")&&!e.target.closest("#menuButton"))$("menuPanel").classList.remove("show");});
-$("audioCall").onclick=()=>{if(!isMember())return;location.href="appel-groupe.html?groupId="+encodeURIComponent(groupId)+"&type=audio";};
-$("videoCall").onclick=()=>{if(!isMember())return;location.href="appel-groupe.html?groupId="+encodeURIComponent(groupId)+"&type=video";};
+$("audioCall").onclick=()=>{if(!isMember())return;startGroupCall(groupId,"audio");};
+$("videoCall").onclick=()=>{if(!isMember())return;startGroupCall(groupId,"video");};
 async function handleJoinLink(){
   const code=params.get("invite");if(!code)return;
   const s=await get(ref(db,"groupInviteCodes/"+code));if(!s.exists())return alert("Lien invalide.");
@@ -304,9 +312,22 @@ async function handleJoinLink(){
   if(target.settings?.approvalRequired===true){const r=push(ref(db,"groups/"+targetId+"/joinRequests"));await set(r,{type:"join",fromUid:currentUser.uid,fromName:userName(profiles[currentUser.uid]||{}),status:"pending",requestedAt:Date.now()});alert("Demande envoyée. L'admin va accepter.");}
   else alert("Demande à un admin de t'ajouter.");
 }
+/* APPEL DE GROUPE EN COURS : bandeau « Rejoindre » */
+let liveCall=null;
+function showCallBanner(info){
+  liveCall=info&&!inCall(info.callId)?info:null;
+  const bar=$("callBar");if(!bar)return;
+  if(!liveCall){bar.classList.remove("show");return;}
+  $("callBarIcon").textContent=liveCall.type==="video"?"📹":"📞";
+  $("callBarText").textContent=(liveCall.type==="video"?"Appel vidéo":"Appel vocal")+" en cours · "+liveCall.count+" participant"+(liveCall.count>1?"s":"");
+  bar.classList.add("show");
+}
+$("callBarJoin").onclick=()=>{if(liveCall)joinGroupCall(liveCall.callId);};
+
 onAuthStateChanged(auth,async user=>{
   if(!user){location.replace("login.html");return;}
   currentUser=user;
+ if(groupId&&!params.has("invite"))watchGroupCall(groupId,showCallBanner);
   try{if(params.has("invite")){await handleJoinLink();return;}await startGroup();}
   catch(e){console.error(e);$("messages").innerHTML='<div class="error">Erreur Firebase.</div>';}
 });
