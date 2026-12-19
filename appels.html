@@ -57,7 +57,7 @@ const t=localStorage.getItem("genesix_theme")||"dark";if(t==="white")document.bo
 </script>
 <script type="module">
 import {auth,db,ref,onValue,onAuthStateChanged,get,update} from "./assets/js/firebase.js";
-import {startCall} from "./assets/js/calls.js";
+import {startCall,startGroupCall} from "./assets/js/calls.js";
 const list=document.getElementById("callList");let calls=[];let filter="all";let me=null;
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function dateLabel(ts){if(!ts)return "";const d=new Date(Number(ts));if(isNaN(d))return "";return d.toLocaleDateString("fr-FR")+" · "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}
@@ -78,7 +78,7 @@ function render(){
     <p>${esc(dateLabel(c.createdAt))}</p>
    </div>
    <button class="call-btn" title="Rappeler">${c.type==="video"?"▣":"☎"}</button>`;
-  row.querySelector(".call-btn").onclick=()=>{if(c.otherUid)startCall(c.otherUid,c.type||"audio")};
+  row.querySelector(".call-btn").onclick=()=>{if(c.group&&c.groupId)startGroupCall(c.groupId,c.type||"audio");else if(c.otherUid)startCall(c.otherUid,c.type||"audio")};
   list.appendChild(row);
  });
 }
@@ -92,7 +92,7 @@ onAuthStateChanged(auth,user=>{
    const raw=snap.val();
    for(const [id,c] of Object.entries(raw)){
     if(!c)continue;
-    calls.push({id,...c});
+    calls.push({id,...c,...(c.group?{name:"👥 "+(c.groupName||"Groupe GENESIX"),otherUid:null}:{})});
    }
    calls.sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));
   }
