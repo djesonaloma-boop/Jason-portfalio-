@@ -7,12 +7,12 @@
    bloquée par un réseau lent. Jamais de notification muette ni de son personnalisé. */
 "use strict";
 
-const CACHE = "genesix-v4";
+const CACHE = "genesix-v5";
 const ACTIONS = "genesix-actions";               // action « Décrocher / Refuser » en attente
 const MEDIA = "genesix-media";                   // photos déjà vues
 const SCOPE = self.registration.scope;
 const url = (p) => new URL(p, SCOPE).href;
-const PRECACHE = [" qui-peut-voir-mes-statuts.html", "Conversation-groupe.html", "a-propos-de-genesix.html", "admin.html", "aide.html", "appareils-connectes.html", "appels.html", "assistant.html", "bloques.html", "boostage-statut.html", "chaine.html", "confidentialite.html", "connexion-appareil.html", "contacts.html", "conversation.html", "creer-groupe.html", "discussions.html", "forgot-password.html", "groupe_conversation.html", "index.html", "login.html", "notifications.html", "nouvelle-discussion.html", "offline.html", "parametres-profil.html", "parametres.html", "plus-de-parametres.html", "profil.html", "qui-peut-voir-mes-statuts.html", "reaction-jaime.html", "register.html", "securite-comptes.html", "signiale.html", "statut.html", "stockage.html", "pwa.js", "icons.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/js/firebase.js", "assets/js/calls.js", "assets/js/icons.js", "assets/js/offline-data.js", "assets/js/outbox.js"].map(url);
+const PRECACHE = ["offline.html", "manifest.webmanifest", "index.html", "discussions.html", "conversation.html", "pwa.js", "assets/js/firebase.js", "assets/js/offline-data.js", "assets/js/outbox.js", "assets/js/calls.js", "icon-192.png"].map(url);
 const SDK = ["app", "auth", "database", "storage", "messaging"].map((n) => "https://www.gstatic.com/firebasejs/10.14.1/firebase-" + n + ".js");
 
 const VIBRATE_MESSAGE = [200, 100, 200];
@@ -23,7 +23,7 @@ const RING_TIMES = 6;                            // …environ 30 secondes au to
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((c) => Promise.all(PRECACHE.concat(SDK).map((u) => c.add(u).catch(() => {}))))
+      .then((c) => PRECACHE.concat(SDK).reduce((done, u) => done.then(() => c.match(u)).then((hit) => hit || c.add(u).catch(() => {})), Promise.resolve()))
       .then(() => self.skipWaiting())
   );
 });

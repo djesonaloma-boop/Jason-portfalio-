@@ -157,7 +157,7 @@ function openAnnounce(){const t=prompt('📢 Annonce à envoyer à tout le group
 </script>
 <script type="module">
 import {auth,db,ref,get,set,push,update,onValue,onAuthStateChanged,sendPush} from "./assets/js/firebase.js";
-import {enqueue,pendingFor} from "./assets/js/outbox.js";
+let enqueue=null,pendingFor=()=>[];import("./assets/js/outbox.js").then(m=>{enqueue=m.enqueue;pendingFor=m.pendingFor;renderPending()}).catch(e=>console.warn("File d'attente indisponible :",e));
 import {startGroupCall,joinGroupCall,watchGroupCall,inCall} from "./assets/js/calls.js";
 const params=new URLSearchParams(location.search);const groupId=params.get("groupId");const $=id=>document.getElementById(id);
 let currentUser=null,group=null,profiles={},stopMessages=null,stopGroup=null,recording=false,mediaRecorder=null,audioChunks=[],replyTo=null,allMessages={},pinnedMsg=null,lastTyping=0;
@@ -270,7 +270,7 @@ function updateComposer(){const allowed=canMessage();$("messageInput").disabled=
 $("messageInput").addEventListener("input",async()=>{const now=Date.now();if(now-lastTyping>2000){lastTyping=now;try{await update(ref(db,"groups/"+groupId+"/typing"),{[currentUser.uid]:{time:now}});}catch(e){}}});
 async function sendText(text,extra={}){
   if(!text&&!extra.type)return;
-  if(!extra.type){enqueue({id:push(ref(db,"groups/"+groupId+"/messages")).key,kind:"group",target:groupId,text,replyTo:replyTo||null,senderName:userName(profiles[currentUser.uid]||{}),members:Object.keys(group.members||{})});return;}
+  if(!extra.type&&enqueue){enqueue({id:push(ref(db,"groups/"+groupId+"/messages")).key,kind:"group",target:groupId,text,replyTo:replyTo||null,senderName:userName(profiles[currentUser.uid]||{}),members:Object.keys(group.members||{})});return;}
   const now=Date.now();const r=push(ref(db,"groups/"+groupId+"/messages"));
   await set(r,{id:r.key,text:text||"",senderUid:currentUser.uid,senderName:userName(profiles[currentUser.uid]||{}),createdAt:now,type:extra.type||"text",replyTo:replyTo||null,...extra});
   const u={};u["groups/"+groupId+"/lastMessage"]=text||extra.type||"Message";u["groups/"+groupId+"/lastMessageAt"]=now;u["groups/"+groupId+"/updatedAt"]=now;
