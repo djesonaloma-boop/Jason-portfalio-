@@ -193,7 +193,7 @@ createButton.addEventListener("click", async () => {
     const updates = {};
     Object.keys(members).forEach(uid => { updates[`userGroups/${uid}/${groupId}`] = { groupId, name, photo: groupPhotoData, role: members[uid].role, joinedAt: now, lastMessage: "Groupe créé", lastMessageAt: now }; });
     await update(ref(db), updates);
-    location.replace("conversation-groupe.html?groupId=" + encodeURIComponent(groupId));
+    location.replace("groupe_conversation.html?groupId=" + encodeURIComponent(groupId));
   }catch(error){
     console.error("Erreur création groupe :", error);
     creating = false; createButton.textContent = oldText; updateCount();

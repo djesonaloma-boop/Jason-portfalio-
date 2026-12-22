@@ -156,7 +156,7 @@ function openSearch(){document.getElementById('searchOverlay').classList.add('sh
 function openAnnounce(){const t=prompt('📢 Annonce à envoyer à tout le groupe :');if(t&&t.trim())sendAnnounce(t.trim());}
 </script>
 <script type="module">
-import {auth,db,ref,get,set,push,update,onValue,onAuthStateChanged} from "./assets/js/firebase.js";
+import {auth,db,ref,get,set,push,update,onValue,onAuthStateChanged,sendPush} from "./assets/js/firebase.js";
 import {startGroupCall,joinGroupCall,watchGroupCall,inCall} from "./assets/js/calls.js";
 const params=new URLSearchParams(location.search);const groupId=params.get("groupId");const $=id=>document.getElementById(id);
 let currentUser=null,group=null,profiles={},stopMessages=null,stopGroup=null,recording=false,mediaRecorder=null,audioChunks=[],replyTo=null,allMessages={},pinnedMsg=null,lastTyping=0;
@@ -270,6 +270,7 @@ async function sendText(text,extra={}){
   const u={};u["groups/"+groupId+"/lastMessage"]=text||extra.type||"Message";u["groups/"+groupId+"/lastMessageAt"]=now;u["groups/"+groupId+"/updatedAt"]=now;
   Object.keys(group.members||{}).forEach(uid=>{u["userGroups/"+uid+"/"+groupId+"/lastMessage"]=text||"Message";u["userGroups/"+uid+"/"+groupId+"/lastMessageAt"]=now;});
   await update(ref(db),u);
+  sendPush({type:"group",groupId,messageId:r.key});
 }
 $("messageForm").addEventListener("submit",async e=>{
   e.preventDefault();const text=$("messageInput").value.trim();

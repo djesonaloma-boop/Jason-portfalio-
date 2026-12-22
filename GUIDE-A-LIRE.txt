@@ -1,0 +1,95 @@
+GENESIX - GUIDE ÉTAPE PAR ÉTAPE (débutant)
+==========================================
+
+A. CE QUI A ÉTÉ CORRIGÉ
+- Notifications : rien n'envoyait les messages quand l'app était fermée.
+  Nouveau petit serveur : api/send-push.js (Vercel le lance tout seul).
+- Appels : notification « Décrocher / Refuser », répétée environ 30 secondes.
+- Autorisation micro / caméra demandée AVANT l'appel, avec un message si refus.
+- Service worker refait : plus léger, il ne bloque plus le chargement.
+- Page hors ligne avec reconnexion automatique.
+- Écran bloqué au démarrage : bouton « Réessayer » après 10 secondes.
+- Après la création d'un groupe, la page s'ouvrait sur une adresse introuvable : corrigé.
+- Déconnexion : le téléphone ne reçoit plus les notifications de ce compte.
+
+
+B. CE QU'UNE PWA NE PEUT PAS FAIRE (à savoir avant de tester)
+1. Sonnerie : une PWA ne peut PAS jouer la sonnerie d'appel du téléphone.
+   Elle joue le son de NOTIFICATION (répété pour les appels). Aucun son GENESIX.
+   Astuce : Paramètres > Applis > GENESIX > Notifications > choisir la
+   catégorie > Son, puis prendre un son long qui ressemble à une sonnerie.
+2. Autorisations : dans Paramètres > GENESIX tu verras surtout « Notifications ».
+   Le micro et la caméra d'une PWA passent par Chrome. Téléphone, Contacts et
+   Stockage ne sont pas utilisés par une PWA. PWABuilder ne permet pas de
+   les ajouter depuis les fichiers du site.
+3. Pas d'écran d'appel plein écran sur le téléphone verrouillé.
+   « Décrocher » ou « Refuser » ouvre d'abord GENESIX.
+4. La vibration (longue ou courte) peut être remplacée par celle choisie dans
+   les réglages Android.
+Pour avoir tout comme WhatsApp, il faut une vraie application Android (Kotlin).
+
+
+C. ÉTAPE 1 - METTRE LE PROJET EN LIGNE
+1. Dézippe le fichier.
+2. Envoie TOUT le contenu du dossier « Jason-portfalio--main » sur GitHub
+   (ou Vercel), à la place de l'ancien.
+3. ATTENTION : vérifie que les dossiers « api » et « .well-known » sont bien
+   partis. Les dossiers qui commencent par un point sont souvent cachés.
+
+
+D. ÉTAPE 2 - LA CLÉ SECRÈTE (obligatoire, une seule fois)
+Sans elle, aucune notification n'est envoyée. Elle ne peut pas être dans le
+ZIP : c'est un secret.
+1. console.firebase.google.com > projet davbot-v2 > roue dentée >
+   Paramètres du projet > Comptes de service > Générer une nouvelle clé privée.
+2. Un fichier .json est téléchargé.
+3. vercel.com > ton projet > Settings > Environment Variables > Add.
+   Nom   : FIREBASE_SERVICE_ACCOUNT
+   Valeur: tout le contenu du fichier .json
+4. Enregistre, puis Deployments > Redeploy.
+NE METS JAMAIS ce fichier sur GitHub.
+L'ancienne clé visible dans le dépôt Davbot doit être supprimée (mais d'abord
+donne la nouvelle à Davbot, sinon son serveur s'arrête).
+
+
+E. ÉTAPE 3 - VÉRIFIER (remplace TON-SITE)
+  https://TON-SITE.vercel.app/firebase-messaging-sw.js   -> du code s'affiche
+  https://TON-SITE.vercel.app/.well-known/assetlinks.json -> du texte avec [ {
+  https://TON-SITE.vercel.app/api/send-push              -> « POST uniquement »
+
+
+F. ÉTAPE 4 - PWABUILDER (enlève la barre d'adresse)
+1. pwabuilder.com > colle l'adresse de ton site > Package for stores > Android.
+2. Laisse « Notification delegation » activé. Télécharge le paquet.
+   Si tu as DÉJÀ publié l'app, garde le même Package ID et la même clé de
+   signature qu'avant.
+3. Dans le paquet, il y a un fichier « assetlinks.json ».
+4. Mets ce fichier À LA PLACE de .well-known/assetlinks.json (même nom),
+   puis redéploie. Rien à écrire à la main.
+   Celui du ZIP est un modèle vide : sans le vrai, la barre reste visible.
+5. Garde précieusement la clé de signature fournie (signing.keystore et mots
+   de passe).
+6. Désinstalle l'ancienne app, installe le nouvel APK, puis ouvre-la avec internet.
+   Sur le Play Store, il faut aussi ajouter l'empreinte SHA-256 de Google
+   (Play Console > Intégrité de l'application > Signature).
+
+
+G. ÉTAPE 5 - RÉGLAGES DU TÉLÉPHONE
+- Paramètres > Applis > GENESIX > Notifications :
+  Bannières, Écran de verrouillage, Son, Vibreur = activés.
+- Paramètres > Applis > GENESIX et Chrome > Batterie : « Non restreinte ».
+- Au premier lancement : « Activer les notifications », puis accepte le micro
+  et la caméra au premier appel.
+Le code n'utilise jamais de notification muette : en mode silencieux ou
+vibreur, c'est ton téléphone qui décide.
+
+
+H. ÉTAPE 6 - TESTER AVEC DEUX TÉLÉPHONES
+1. Chacun se connecte avec son compte et active les notifications.
+2. Ferme GENESIX sur le téléphone B. Envoie un message depuis A.
+3. Appelle depuis A. Le téléphone B doit afficher Décrocher / Refuser.
+4. Coupe internet, ouvre GENESIX, puis remets internet : retour automatique.
+
+À SAVOIR : le fichier database.rules.genesix.json ne contient pas de règles
+pour les groupes (groups, userGroups, groupCalls). Si tes groupes marchent
+déjà, ne change rien. Sinon, ce sont ces règles qui manquent.

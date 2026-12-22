@@ -77,6 +77,16 @@ body{
   Vérification de votre session...
 </p>
 
+<button id="retry" hidden onclick="location.reload()" style="margin-top:18px;padding:12px 22px;border:0;border-radius:99px;background:#7655ff;color:#fff;font-weight:700">Réessayer</button>
+
+<script>
+/* Jamais d'écran bloqué : script classique, il fonctionne même si Firebase ne charge pas. */
+setTimeout(function(){
+  document.getElementById("message").textContent = "La connexion est lente ou coupée.";
+  document.getElementById("retry").hidden = false;
+}, 10000);
+</script>
+
 <script type="module">
 
 import {
