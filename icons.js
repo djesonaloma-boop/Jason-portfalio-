@@ -94,6 +94,7 @@
       if (GLYPHS[ch]) {
         if (buf) { frag.appendChild(document.createTextNode(buf)); buf = ""; }
         frag.appendChild(wrap(svg(GLYPHS[ch])));
+        if (text.charAt(i + 1) === "\uFE0F") i++;   // ignore le sélecteur d'emoji (⚙️)
       } else {
         buf += ch;
       }
