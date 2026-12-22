@@ -9,4 +9,5 @@
    (sans ça, la barre d'adresse Chrome reste visible dans l'app).
 6. Au premier lancement connecté, GENESIX propose « Activer les notifications ».
 
-Envoi des notifications (app fermée) : `api/send-push.js` + variable `FIREBASE_SERVICE_ACCOUNT` sur Vercel. Voir `GUIDE-A-LIRE.txt`.
+Envoi réel des notifications (app fermée) : il faut un serveur qui envoie via FCM aux jetons enregistrés dans
+`genesix/users/<uid>/fcmTokens` (non inclus).

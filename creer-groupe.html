@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0a0724">
+<meta name="theme-color" content="#050914">
 <title>GENESIX — Créer un groupe</title>
 <style>
 :root{
-  --bg:#0a0724;
-  --surface:#141038;
+  --bg:#050914;
+  --surface:#0b1425;
   --surface2:#101d32;
   --text:#f4f8ff;
   --muted:#8494ad;
   --border:rgba(255,255,255,.09);
-  --cyan:#9b6bff;
-  --blue:#6d28d9;
+  --cyan:#00d4ff;
+  --blue:#0077ff;
 }
 /* === SYNC THEME GENESIX === */
 body.white{--bg:#f3f6fb;--surface:#ffffff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--border:rgba(0,0,0,.08)}
@@ -33,9 +33,9 @@ button,input,textarea{font:inherit}
 .header h2{font-size:18px;margin:0}
 .container{width:100%;max-width:650px;margin:auto;padding:22px 17px 110px}
 .avatar-area{display:flex;justify-content:center;margin:12px 0 25px}
-.avatar-upload{width:112px;height:112px;border-radius:50%;background:linear-gradient(135deg,#6d28d9,#9b6bff);display:flex;justify-content:center;align-items:center;font-size:40px;position:relative;overflow:hidden;cursor:pointer;border:3px solid rgba(0,212,255,.3)}
+.avatar-upload{width:112px;height:112px;border-radius:50%;background:linear-gradient(135deg,#0077ff,#00d4ff);display:flex;justify-content:center;align-items:center;font-size:40px;position:relative;overflow:hidden;cursor:pointer;border:3px solid rgba(0,212,255,.3)}
 .avatar-upload img{width:100%;height:100%;object-fit:cover;display:none}
-.camera{position:absolute;bottom:0;right:0;background:#6d28d9;border:3px solid var(--bg);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:15px}
+.camera{position:absolute;bottom:0;right:0;background:#0077ff;border:3px solid var(--bg);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:15px}
 .section-title{font-size:13px;color:var(--cyan);font-weight:bold;margin:22px 0 10px;text-transform:uppercase;letter-spacing:1px}
 .field{width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:13px;padding:16px;outline:none;font-size:15px}
 .field:focus{border-color:var(--cyan)}
@@ -56,7 +56,7 @@ textarea.field{resize:vertical;min-height:75px}
 .member.selected .check{background:var(--cyan);border-color:var(--cyan)}
 .empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:14px;line-height:1.5}
 .selected-count{color:var(--muted);font-size:13px;margin:12px 0}
-.create-button{position:fixed;bottom:18px;left:17px;right:17px;width:calc(100% - 34px);max-width:616px;margin:auto;display:block;border:0;border-radius:14px;padding:16px;color:#00101a;font-weight:bold;font-size:15px;background:linear-gradient(90deg,#9b6bff,#6d28d9);box-shadow:0 8px 25px rgba(0,119,255,.25);cursor:pointer}
+.create-button{position:fixed;bottom:18px;left:17px;right:17px;width:calc(100% - 34px);max-width:616px;margin:auto;display:block;border:0;border-radius:14px;padding:16px;color:#00101a;font-weight:bold;font-size:15px;background:linear-gradient(90deg,#00d4ff,#0077ff);box-shadow:0 8px 25px rgba(0,119,255,.25);cursor:pointer}
 .create-button:disabled{opacity:.45;cursor:not-allowed}
 .notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
 </style>
@@ -193,7 +193,7 @@ createButton.addEventListener("click", async () => {
     const updates = {};
     Object.keys(members).forEach(uid => { updates[`userGroups/${uid}/${groupId}`] = { groupId, name, photo: groupPhotoData, role: members[uid].role, joinedAt: now, lastMessage: "Groupe créé", lastMessageAt: now }; });
     await update(ref(db), updates);
-    location.replace("groupe_conversation.html?groupId=" + encodeURIComponent(groupId));
+    location.replace("conversation-groupe.html?groupId=" + encodeURIComponent(groupId));
   }catch(error){
     console.error("Erreur création groupe :", error);
     creating = false; createButton.textContent = oldText; updateCount();
