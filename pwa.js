@@ -1,26 +1,26 @@
-/* GENESIX — PWA : service worker, bouton d'installation, permission des notifications.
-   Chargé par toutes les pages (<script src="pwa.js" defer>). */
+/* GENESIX — PWA : service worker + install + notifications
+   Son = sonnerie système du téléphone, même app fermée */
 (function () {
   "use strict";
 
-  var SW_URL = "firebase-messaging-sw.js";
-  var ASK_KEY = "genesix_notif_asked";       // dernière fois qu'on a demandé (ms)
-  var ASK_DELAY = 3 * 24 * 3600 * 1000;      // on redemande après 3 jours si "Plus tard"
+  // On utilise UN SEUL service worker pour tout : Firebase + PWA
+  var SW_URL = "./firebase-messaging-sw.js";
+  var ASK_KEY = "genesix_notif_asked";
+  var ASK_DELAY = 3 * 24 * 3600 * 1000;
 
   /* ---------- 1. Service worker ---------- */
-  var swReady = null;
   if ("serviceWorker" in navigator) {
-    swReady = new Promise(function (resolve) {
-      var go = function () {
-        navigator.serviceWorker.register(SW_URL, { updateViaCache: "none" })
-          .then(resolve).catch(function (e) { console.warn("Service worker :", e); resolve(null); });
-      };
-      if (document.readyState === "complete") go(); else addEventListener("load", go);
-    });
+    var go = function () {
+      navigator.serviceWorker.register(SW_URL, { scope: "./", updateViaCache: "none" })
+        .then(function (reg) { console.log("GENESIX SW OK"); })
+        .catch(function (e) { console.warn("Service worker :", e); });
+    };
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go);
   }
 
-  /* ---------- 2. Installation (navigateur ; inutile dans l'app Android) ---------- */
-  addEventListener("beforeinstallprompt", function (e) {
+  /* ---------- 2. Bouton Installer ---------- */
+  window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     var old = document.getElementById("pwa-install"); if (old) old.remove();
     var b = document.createElement("button");
@@ -31,7 +31,7 @@
     document.body.appendChild(b);
     setTimeout(function () { b.remove(); }, 12000);
   });
-  addEventListener("appinstalled", function () {
+  window.addEventListener("appinstalled", function () {
     var b = document.getElementById("pwa-install"); if (b) b.remove();
   });
 
@@ -39,7 +39,6 @@
   var supported = "Notification" in window && "serviceWorker" in navigator;
 
   function fb() { return window.GenesixFirebase || null; }
-
   function enable() {
     var f = fb();
     if (!f || !f.registerPushToken) return Promise.resolve(null);
@@ -61,7 +60,7 @@
     box.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:99998;padding:14px;border-radius:18px;background:#0b1535;color:#eef1fb;border:1px solid #2b4cff;box-shadow:0 8px 30px rgba(0,0,0,.5);font-family:sans-serif";
     box.innerHTML =
       '<div style="font-weight:700;margin-bottom:4px">Activer les notifications ?</div>' +
-      '<div style="font-size:13px;opacity:.85;margin-bottom:12px">Reçois tes messages, appels et statuts même quand GENESIX est fermé.</div>' +
+      '<div style="font-size:13px;opacity:.85;margin-bottom:12px">Reçois tes messages et appels même quand GENESIX est fermé, avec la sonnerie de ton téléphone.</div>' +
       '<div style="display:flex;gap:10px;justify-content:flex-end">' +
       '<button id="gx-notif-later" style="padding:9px 14px;border:0;border-radius:99px;background:transparent;color:#9fb0e6;font-weight:600">Plus tard</button>' +
       '<button id="gx-notif-yes" style="padding:9px 18px;border:0;border-radius:99px;background:#2b6bff;color:#fff;font-weight:700">Activer</button>' +
@@ -90,7 +89,7 @@
   function onUser(user) {
     if (!user || !supported) return;
     if (Notification.permission === "granted") {
-      enable();                                   // renouvelle le jeton en silence
+      enable();
     } else if (Notification.permission === "default" && !recentlyAsked()) {
       setTimeout(showBanner, 2500);
     }
@@ -100,15 +99,20 @@
     var f = fb();
     if (!f || !f.auth) return false;
     f.auth.onAuthStateChanged(onUser);
-    // Message reçu pendant que l'app est ouverte mais en arrière-plan
     if (supported && f.onForegroundMessage) {
       f.onForegroundMessage(function (payload) {
         if (!document.hidden || Notification.permission !== "granted") return;
         var n = payload.notification || {}, d = payload.data || {};
         navigator.serviceWorker.ready.then(function (reg) {
+          // PAS de silent:true, PAS de son custom = Android joue la sonnerie système
           reg.showNotification(n.title || d.title || "GENESIX", {
             body: n.body || d.text || "",
             icon: "icon-192.png",
+            badge: "icon-192.png",
+            tag: d.chatId || "genesix-msg",
+            renotify: true,
+            requireInteraction: false,
+            vibrate: [200, 100, 200],
             data: { link: d.link || "discussions.html" }
           });
         });
@@ -117,8 +121,6 @@
     return true;
   }
 
-  // firebase.js est un module : on attend qu'il ait exposé window.GenesixFirebase
-  // (pages sans firebase.js, comme offline.html : rien à faire).
   if (supported) {
     var tries = 0;
     var timer = setInterval(function () {
@@ -126,7 +128,6 @@
     }, 250);
   }
 
-  /* API utilisable depuis une page : GenesixPWA.enableNotifications(), .testNotification() */
   window.GenesixPWA = {
     enableNotifications: enable,
     testNotification: function () {
@@ -135,6 +136,8 @@
         return reg.showNotification("GENESIX", {
           body: "Les notifications fonctionnent 🎉",
           icon: "icon-192.png",
+          badge: "icon-192.png",
+          vibrate: [200, 100, 200],
           data: { link: "notifications.html" }
         }).then(function () { return true; });
       });
