@@ -1,8 +1,11 @@
-/* GENESIX — service worker unique (PWA + notifications push Firebase Cloud Messaging).
+/* GENESIX — service worker unique (PWA + notifications push Firebase)
    Doit rester à la racine du site : /firebase-messaging-sw.js
    - Hors ligne : page offline.html quand le réseau est coupé
-   - Cache léger des fichiers statiques de GENESIX (jamais Firebase / Cloudinary / API)
-   - Notifications push application fermée */
+   - Cache léger des fichiers statiques (jamais Firebase / Cloudinary / API)
+   - Notifications : SON = sonnerie système du téléphone
+     On ne met JAMAIS de son custom, JAMAIS silent:true
+     Comme ça Android joue la sonnerie choisie dans Paramètres */
+
 importScripts("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
 importScripts("https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js");
 
@@ -42,7 +45,7 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const u = new URL(req.url);
-  if (u.origin !== location.origin) return;           // Firebase, Cloudinary, CDN : jamais touchés
+  if (u.origin !== location.origin) return; // Firebase, Cloudinary, CDN : jamais touchés
   if (u.pathname.endsWith("firebase-messaging-sw.js")) return;
 
   // Pages : réseau d'abord, page hors ligne si échec
@@ -70,16 +73,47 @@ self.addEventListener("fetch", (event) => {
 });
 
 /* ------------------------------ Notifications push ------------------------------ */
-/* Message "notification" : le navigateur l'affiche déjà tout seul (pas de doublon).
-   Message "data" seul : on l'affiche ici. */
 messaging.onBackgroundMessage((payload) => {
-  if (payload.notification) return;
   const d = payload.data || {};
+  const n = payload.notification || {};
+
+  // --- 1. APPEL : on affiche NOUS-MÊME, même si Firebase a envoyé une notification ---
+  // Sinon l'appel ne sonne pas comme un appel, il disparaît vite
+  if (d.type === "call" || d.type === "incoming_call") {
+    return self.registration.showNotification(d.title || n.title || "Appel GENESIX", {
+      body: d.body || n.body || d.text || "Quelqu'un t'appelle...",
+      icon: d.icon || url("icon-192.png"),
+      badge: url("icon-192.png"),
+      tag: "genesix-call-" + (d.callId || "1"),
+      renotify: true,
+      requireInteraction: true, // reste affiché tant que tu ne réponds pas
+      vibrate: [500, 300, 500, 300, 500, 300, 500], // vibration comme un appel
+      // PAS DE silent, PAS DE sound = sonnerie système du téléphone
+      actions: [
+        { action: "answer", title: "Décrocher" },
+        { action: "decline", title: "Refuser" }
+      ],
+      data: {
+        link: d.link || "calls.html",
+        callId: d.callId || "",
+        type: "call",
+        caller: d.caller || d.from || ""
+      }
+    });
+  }
+
+  // --- 2. MESSAGE NORMAL ---
+  // Si Firebase a déjà envoyé "notification", le navigateur l'affiche tout seul, on ne fait pas de doublon
+  if (payload.notification) return;
+
   return self.registration.showNotification(d.title || "GENESIX", {
     body: d.text || d.body || "",
     icon: d.icon || url("icon-192.png"),
     badge: url("icon-192.png"),
-    tag: d.tag || undefined,
+    tag: d.tag || d.chatId || "genesix-msg",
+    renotify: true,
+    vibrate: [200, 100, 200], // petite vibration message
+    // PAS DE silent, PAS DE sound = sonnerie système du téléphone
     data: { link: d.link || "discussions.html" }
   });
 });
@@ -88,7 +122,21 @@ self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const data = event.notification.data || {};
   const fcm = data.FCM_MSG && data.FCM_MSG.data ? data.FCM_MSG.data : {};
-  const target = new URL(data.link || fcm.link || "discussions.html", SCOPE).href;
+  const action = event.action;
+
+  // Si l'utilisateur a cliqué "Refuser" sur un appel
+  if (data.type === "call" && action === "decline") {
+    // On ne rouvre pas l'app, on ferme juste
+    return;
+  }
+
+  // Si "Décrocher" ou clic normal -> ouvrir la bonne page
+  let link = data.link || fcm.link || "discussions.html";
+  if (data.type === "call" && data.callId) {
+    link = "calls.html?callId=" + data.callId + "&answer=1";
+  }
+
+  const target = new URL(link, SCOPE).href;
   event.waitUntil(
     clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
       for (const c of list) {
