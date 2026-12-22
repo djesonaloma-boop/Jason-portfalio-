@@ -1,5 +1,6 @@
-/* GENESIX — PWA : service worker + install + notifications
-   Son = sonnerie système du téléphone, même app fermée */
+/* GENESIX — PWA : service worker + install + notifications + autorisations
+   Son = sonnerie système du téléphone, même app fermée
+   Autorisations : Notifications + Microphone + Caméra comme WhatsApp */
 (function () {
   "use strict";
 
@@ -104,7 +105,6 @@
         var n = payload.notification || {}, d = payload.data || {};
         var isCall = d.type === "call" || d.type === "incoming_call";
         navigator.serviceWorker.ready.then(function (reg) {
-          // APPEL quand tu es déjà dans l'app mais sur une autre page
           if (isCall) {
             return reg.showNotification(d.title || n.title || "Appel GENESIX", {
               body: d.body || n.body || "Quelqu'un t'appelle...",
@@ -114,7 +114,7 @@
               renotify: true,
               requireInteraction: true,
               vibrate: [500, 300, 500, 300, 500],
-              // PAS de silent, PAS de son custom = sonnerie système
+              // PAS de silent, PAS de son custom = sonnerie système du téléphone
               actions: [
                 { action: "answer", title: "Décrocher" },
                 { action: "decline", title: "Refuser" }
@@ -122,7 +122,6 @@
               data: { link: d.link || "calls.html", callId: d.callId || "", type: "call" }
             });
           }
-          // MESSAGE normal
           return reg.showNotification(n.title || d.title || "GENESIX", {
             body: n.body || d.text || "",
             icon: "icon-192.png",
@@ -147,8 +146,63 @@
     }, 250);
   }
 
+  /* ---------- 4. AUTORISATIONS COMME WHATSAPP : Micro + Caméra + Notifications ---------- */
+  // Android ne montre Micro / Caméra dans Paramètres que si on les a demandés au moins 1 fois.
+  // On crée les fonctions ici, et on les appelle quand l'utilisateur clique sur Appeler.
+
+  function stopStream(stream) {
+    try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+  }
+
+  // Demande MICRO seul - pour appel vocal
+  function askMic() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve(false);
+    return navigator.mediaDevices.getUserMedia({ audio: true })
+      .then(function (s) { stopStream(s); return true; })
+      .catch(function () { return false; });
+  }
+
+  // Demande MICRO + CAMERA - pour appel vidéo
+  function askCallPermissions() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve(false);
+    return navigator.mediaDevices.getUserMedia({ audio: true, video: true })
+      .then(function (s) { stopStream(s); return true; })
+      .catch(function () {
+        // Si vidéo refusée, on réessaie juste audio
+        return navigator.mediaDevices.getUserMedia({ audio: true })
+          .then(function (s) { stopStream(s); return true; })
+          .catch(function () { return false; });
+      });
+  }
+
+  // Demande NOTIFICATIONS - pour bannière en haut comme WhatsApp
+  function askNotifications() {
+    if (!("Notification" in window)) return Promise.resolve("denied");
+    if (Notification.permission === "default") {
+      return Notification.requestPermission();
+    }
+    return Promise.resolve(Notification.permission);
+  }
+
+  // Demande tout d'un coup, à appeler après connexion, sur un bouton "Activer tout"
+  function askAll() {
+    return askNotifications().then(function () {
+      return true;
+    });
+  }
+
+  // On expose pour calls.js et pour les boutons Appeler
+  window.GenesixAskMic = askMic;
+  window.GenesixAskCallPermissions = askCallPermissions;
+  window.GenesixAskNotifications = askNotifications;
+  window.GenesixAskAllPermissions = askAll;
+
   window.GenesixPWA = {
     enableNotifications: enable,
+    askMic: askMic,
+    askCallPermissions: askCallPermissions,
+    askNotifications: askNotifications,
+    askAllPermissions: askAll,
     testNotification: function () {
       if (!supported || Notification.permission !== "granted") return Promise.resolve(false);
       return navigator.serviceWorker.ready.then(function (reg) {
@@ -158,6 +212,25 @@
           badge: "icon-192.png",
           vibrate: [200, 100, 200],
           data: { link: "notifications.html" }
+        }).then(function () { return true; });
+      });
+    },
+    testCallNotification: function () {
+      if (!supported || Notification.permission !== "granted") return Promise.resolve(false);
+      return navigator.serviceWorker.ready.then(function (reg) {
+        return reg.showNotification("Appel GENESIX - Test", {
+          body: "Quelqu'un t'appelle...",
+          icon: "icon-192.png",
+          badge: "icon-192.png",
+          tag: "genesix-call-test",
+          renotify: true,
+          requireInteraction: true,
+          vibrate: [500, 300, 500, 300, 500],
+          actions: [
+            { action: "answer", title: "Décrocher" },
+            { action: "decline", title: "Refuser" }
+          ],
+          data: { link: "calls.html", type: "call" }
         }).then(function () { return true; });
       });
     }
