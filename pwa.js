@@ -3,7 +3,6 @@
 (function () {
   "use strict";
 
-  // On utilise UN SEUL service worker pour tout : Firebase + PWA
   var SW_URL = "./firebase-messaging-sw.js";
   var ASK_KEY = "genesix_notif_asked";
   var ASK_DELAY = 3 * 24 * 3600 * 1000;
@@ -12,7 +11,7 @@
   if ("serviceWorker" in navigator) {
     var go = function () {
       navigator.serviceWorker.register(SW_URL, { scope: "./", updateViaCache: "none" })
-        .then(function (reg) { console.log("GENESIX SW OK"); })
+        .then(function () { console.log("GENESIX SW OK"); })
         .catch(function (e) { console.warn("Service worker :", e); });
     };
     if (document.readyState === "complete") go();
@@ -103,9 +102,28 @@
       f.onForegroundMessage(function (payload) {
         if (!document.hidden || Notification.permission !== "granted") return;
         var n = payload.notification || {}, d = payload.data || {};
+        var isCall = d.type === "call" || d.type === "incoming_call";
         navigator.serviceWorker.ready.then(function (reg) {
-          // PAS de silent:true, PAS de son custom = Android joue la sonnerie système
-          reg.showNotification(n.title || d.title || "GENESIX", {
+          // APPEL quand tu es déjà dans l'app mais sur une autre page
+          if (isCall) {
+            return reg.showNotification(d.title || n.title || "Appel GENESIX", {
+              body: d.body || n.body || "Quelqu'un t'appelle...",
+              icon: "icon-192.png",
+              badge: "icon-192.png",
+              tag: "genesix-call-" + (d.callId || "1"),
+              renotify: true,
+              requireInteraction: true,
+              vibrate: [500, 300, 500, 300, 500],
+              // PAS de silent, PAS de son custom = sonnerie système
+              actions: [
+                { action: "answer", title: "Décrocher" },
+                { action: "decline", title: "Refuser" }
+              ],
+              data: { link: d.link || "calls.html", callId: d.callId || "", type: "call" }
+            });
+          }
+          // MESSAGE normal
+          return reg.showNotification(n.title || d.title || "GENESIX", {
             body: n.body || d.text || "",
             icon: "icon-192.png",
             badge: "icon-192.png",
@@ -113,6 +131,7 @@
             renotify: true,
             requireInteraction: false,
             vibrate: [200, 100, 200],
+            // PAS de silent, PAS de son custom = sonnerie système
             data: { link: d.link || "discussions.html" }
           });
         });
