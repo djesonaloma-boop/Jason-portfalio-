@@ -4,18 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0a0724">
+<meta name="theme-color" content="#050914">
 <title>GENESIX — Paramètres</title>
 
 <style>
 :root{
---bg:#0a0724;
---surface:#141038;
---surface2:#1d1750;
+--bg:#050914;
+--surface:#0b1425;
+--surface2:#101e34;
 --text:#f4f8ff;
 --muted:#8293ad;
---primary:#9b6bff;
---border:rgba(155,107,255,.15);
+--primary:#00cfff;
+--border:rgba(0,207,255,.15);
 }
 
 body.white{
@@ -82,7 +82,7 @@ gap:11px
 width:43px;
 height:43px;
 border-radius:14px;
-background:linear-gradient(135deg,#6d28d9,#9b6bff);
+background:linear-gradient(135deg,#006dff,#00d4ff);
 display:grid;
 place-items:center;
 color:white;
@@ -322,7 +322,7 @@ width:100%;
 padding:15px;
 border:0;
 border-radius:12px;
-background:linear-gradient(135deg,#6d28d9,#9b6bff);
+background:linear-gradient(135deg,#0077ff,#00cfff);
 color:white;
 font-weight:bold;
 font-size:13px
@@ -438,10 +438,6 @@ border-radius:20px;
 transition:width .4s
 }
 </style>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="pwa.js" defer></script>
 </head>
 
 <body>
@@ -855,7 +851,7 @@ transition:width .4s
 
   <div class="field" style="margin-top:18px">
    <label data-i18n="custom_color">Créer ma propre couleur</label>
-   <input type="color" id="customColorPicker" value="#9b6bff">
+   <input type="color" id="customColorPicker" value="#00cfff">
   </div>
 
   <button class="primary-btn" onclick="applyPickerColor()" data-i18n="apply_color">Appliquer ma couleur</button>

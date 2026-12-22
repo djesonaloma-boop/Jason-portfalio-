@@ -1,36 +1,31 @@
 {
-  "id": "./index.html",
   "name": "GENESIX",
   "short_name": "GENESIX",
-  "description": "GENESIX — Chat, partage, connexion. Votre univers de communication.",
+  "description": "Votre univers de communication",
   "lang": "fr",
-  "dir": "ltr",
+  "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
-  "background_color": "#010319",
-  "theme_color": "#0a0724",
-  "categories": ["social", "communication"],
-  "prefer_related_applications": false,
+  "background_color": "#050a1a",
+  "theme_color": "#050a1a",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ],
-  "shortcuts": [
     {
-      "name": "Discussions",
-      "short_name": "Discussions",
-      "url": "./discussions.html",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
     },
     {
-      "name": "Notifications",
-      "short_name": "Notifications",
-      "url": "./notifications.html",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

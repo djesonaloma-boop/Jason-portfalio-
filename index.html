@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0a0724">
+<meta name="theme-color" content="#050a1a">
 <meta name="description" content="GENESIX - Votre espace de communication">
 <title>GENESIX — Connexion</title>
 
@@ -22,7 +22,7 @@ body{
   align-items:center;
   justify-content:center;
   flex-direction:column;
-  background:#0a0724;
+  background:#050a1a;
   color:#fff;
   font-family:Arial,sans-serif;
 }
@@ -60,11 +60,6 @@ body{
 }
 
 </style>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="pwa.js" defer></script>
-<script src="./assets/js/icons.js" defer></script>
 </head>
 
 <body>
@@ -76,16 +71,6 @@ body{
 <p class="message" id="message">
   Vérification de votre session...
 </p>
-
-<button id="retry" hidden onclick="location.reload()" style="margin-top:18px;padding:12px 22px;border:0;border-radius:99px;background:#7655ff;color:#fff;font-weight:700">Réessayer</button>
-
-<script>
-/* Jamais d'écran bloqué : script classique, il fonctionne même si Firebase ne charge pas. */
-setTimeout(function(){
-  document.getElementById("message").textContent = "La connexion est lente ou coupée.";
-  document.getElementById("retry").hidden = false;
-}, 10000);
-</script>
 
 <script type="module">
 
