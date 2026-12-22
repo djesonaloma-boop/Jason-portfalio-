@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#050914">
+<meta name="theme-color" content="#0a0724">
 <title>GENESIX — Groupe</title>
 <style>
-:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--blue:#0077ff;--border:rgba(0,207,255,.14);--danger:#ff526b;--success:#26d99b}
+:root{--bg:#0a0724;--surface:#141038;--surface2:#1d1750;--text:#f4f8ff;--muted:#8293ad;--primary:#9b6bff;--blue:#6d28d9;--border:rgba(155,107,255,.14);--danger:#ff526b;--success:#26d99b}
 body.white{--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--border:rgba(0,0,0,.08)}
 body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--border:#292929}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -21,7 +21,7 @@ button,input{font-family:inherit}button{cursor:pointer;color:inherit}
 .group-info p{font-size:10px;color:var(--muted);margin-top:4px}
 .header-actions{display:flex;align-items:center;gap:2px}
 .header-actions button{background:none;border:0;font-size:21px;padding:8px;color:var(--text)}
-.pinned-bar{display:none;background:rgba(0,207,255,.1);border-bottom:1px solid var(--border);padding:9px 12px;font-size:12px;cursor:pointer}
+.pinned-bar{display:none;background:rgba(155,107,255,.1);border-bottom:1px solid var(--border);padding:9px 12px;font-size:12px;cursor:pointer}
 .pinned-bar.show{display:block}
 .typing{display:none;padding:6px 12px;font-size:11px;color:var(--muted)}
 .typing.show{display:block}
@@ -34,7 +34,7 @@ button,input{font-family:inherit}button{cursor:pointer;color:inherit}
 .bubble{background:var(--surface);border:1px solid var(--border);padding:10px 12px;border-radius:15px 15px 15px 4px;min-width:90px;overflow-wrap:anywhere;max-width:100%}
 .mine .bubble{background:linear-gradient(135deg,#0758b8,#007eae);border:0;border-radius:15px 15px 4px 15px}
 .sender{font-size:10px;color:var(--primary);font-weight:bold;margin-bottom:5px}
-.reply-box{background:rgba(0,207,255,.12);border-left:3px solid var(--primary);padding:7px 9px;border-radius:6px;font-size:11px;margin-bottom:7px;color:var(--muted)}
+.reply-box{background:rgba(155,107,255,.12);border-left:3px solid var(--primary);padding:7px 9px;border-radius:6px;font-size:11px;margin-bottom:7px;color:var(--muted)}
 .reply-box b{color:var(--primary);display:block;margin-bottom:2px}
 .message-text{font-size:14px;line-height:1.5;white-space:pre-wrap}
 .message-meta{text-align:right;font-size:9px;color:var(--muted);margin-top:5px}
@@ -56,7 +56,7 @@ button,input{font-family:inherit}button{cursor:pointer;color:inherit}
 .composer-inner{min-height:70px;display:flex;align-items:center;gap:8px;padding:9px 10px calc(9px + env(safe-area-inset-bottom))}
 .composer input{flex:1;min-width:0;background:var(--surface2);border:1px solid var(--border);border-radius:25px;padding:14px;color:var(--text);outline:none}
 .icon-btn{width:39px;height:42px;border:0;background:transparent;font-size:21px;flex-shrink:0}
-.send{width:43px;height:43px;border:0;border-radius:50%;background:linear-gradient(135deg,#0077ff,#00d4ff);font-size:19px}
+.send{width:43px;height:43px;border:0;border-radius:50%;background:linear-gradient(135deg,#6d28d9,#9b6bff);font-size:19px}
 .send:disabled{opacity:.4}
 .recording{color:var(--danger)!important}
 .plus-panel{display:none;background:var(--surface);border-top:1px solid var(--border);padding:12px;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -84,12 +84,12 @@ button,input{font-family:inherit}button{cursor:pointer;color:inherit}
 .action.primary{background:linear-gradient(135deg,#0758b8,#007eae);border:0}
 .action.danger{color:var(--danger)}
 .empty{text-align:center;color:var(--muted);padding:20px;font-size:13px}
-.notice{background:#0077ff15;border:1px solid var(--border);padding:12px;border-radius:10px;color:var(--muted);font-size:11px;line-height:1.6;margin:10px 0}
+.notice{background:#6d28d915;border:1px solid var(--border);padding:12px;border-radius:10px;color:var(--muted);font-size:11px;line-height:1.6;margin:10px 0}
 .sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .sticker-grid button{font-size:32px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px}
 </style>
 <style>
-.gx-callbar{display:none;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(90deg,rgba(0,119,255,.28),rgba(0,207,255,.18));border-bottom:1px solid rgba(0,207,255,.25);font-size:14px}
+.gx-callbar{display:none;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(90deg,rgba(0,119,255,.28),rgba(155,107,255,.18));border-bottom:1px solid rgba(155,107,255,.25);font-size:14px}
 .gx-callbar.show{display:flex}
 .gx-callbar b{flex:1;font-weight:600}
 .gx-callbar button{border:0;border-radius:18px;padding:9px 18px;background:#22c55e;color:#fff;font-weight:700;font-size:14px;cursor:pointer}
@@ -157,6 +157,7 @@ function openAnnounce(){const t=prompt('📢 Annonce à envoyer à tout le group
 </script>
 <script type="module">
 import {auth,db,ref,get,set,push,update,onValue,onAuthStateChanged,sendPush} from "./assets/js/firebase.js";
+import {enqueue,pendingFor} from "./assets/js/outbox.js";
 import {startGroupCall,joinGroupCall,watchGroupCall,inCall} from "./assets/js/calls.js";
 const params=new URLSearchParams(location.search);const groupId=params.get("groupId");const $=id=>document.getElementById(id);
 let currentUser=null,group=null,profiles={},stopMessages=null,stopGroup=null,recording=false,mediaRecorder=null,audioChunks=[],replyTo=null,allMessages={},pinnedMsg=null,lastTyping=0;
@@ -250,7 +251,8 @@ async function startGroup(){
   if(group.pinnedMessage){pinnedMsg=group.pinnedMessage;$("pinnedBar").classList.add("show");$("pinnedText").textContent=group.pinnedMessage.senderName+": "+(group.pinnedMessage.text||"").slice(0,60);}
   await loadProfiles();updateComposer();
   if(stopMessages)stopMessages();
-  stopMessages=onValue(ref(db,"groups/"+groupId+"/messages"),s=>renderMessages(s.exists()?s.val():{}));
+  stopMessages=onValue(ref(db,"groups/"+groupId+"/messages"),s=>{renderMessages(s.exists()?s.val():{});renderPending();});
+  renderPending();watchMute();window.GenesixAndroid?.chatOpened("gx-group-"+groupId);
   if(stopGroup)stopGroup();
   stopGroup=onValue(ref(db,"groups/"+groupId),async s=>{
     if(!s.exists()){location.replace("discussions.html");return;}
@@ -261,10 +263,14 @@ async function startGroup(){
   });
   onValue(ref(db,"groups/"+groupId+"/typing"),s=>{const t=s.val()||{};const others=Object.entries(t).filter(([uid,v])=>uid!==currentUser.uid&&Date.now()-v.time<4000);if(others.length){$("typing").classList.add("show");$("typingName").textContent=userName(profiles[others[0][0]]||{});}else{$("typing").classList.remove("show");}});
 }
+function renderPending(){const area=$("messages");area.querySelectorAll(".pending").forEach(x=>x.remove());if(!currentUser)return;pendingFor(groupId).forEach(m=>{if(allMessages[m.id])return;const row=document.createElement("div");row.className="message-row mine pending";const b=document.createElement("div");b.className="bubble";b.textContent=m.text;const s=document.createElement("small");s.style.cssText="display:block;text-align:right;opacity:.75;margin-top:4px";s.textContent="🕓 En attente...";b.appendChild(s);row.appendChild(b);area.appendChild(row);});if(area.querySelector(".pending"))area.scrollTop=area.scrollHeight;}
+window.addEventListener("gx-outbox",renderPending);
+function watchMute(){const r=ref(db,"users/"+currentUser.uid+"/muted/"+groupId);let muted=false;const b=document.createElement("button");b.type="button";b.style.cssText="display:block;width:100%;padding:14px;border:0;background:transparent;color:inherit;text-align:left;font-size:14px";$("menuPanel").appendChild(b);onValue(r,s=>{muted=s.val()===true;b.textContent=muted?"🔔 Réactiver les notifications":"🔕 Mettre en silence";},()=>{});b.onclick=()=>{$("menuPanel").classList.remove("show");set(r,muted?null:true).catch(()=>alert("Impossible."));};}
 function updateComposer(){const allowed=canMessage();$("messageInput").disabled=!allowed;$("sendButton").disabled=!allowed;$("messageInput").placeholder=allowed?"Écrire un message...":"🔒 Seul l'administrateur peut écrire";}
 $("messageInput").addEventListener("input",async()=>{const now=Date.now();if(now-lastTyping>2000){lastTyping=now;try{await update(ref(db,"groups/"+groupId+"/typing"),{[currentUser.uid]:{time:now}});}catch(e){}}});
 async function sendText(text,extra={}){
   if(!text&&!extra.type)return;
+  if(!extra.type){enqueue({id:push(ref(db,"groups/"+groupId+"/messages")).key,kind:"group",target:groupId,text,replyTo:replyTo||null,senderName:userName(profiles[currentUser.uid]||{}),members:Object.keys(group.members||{})});return;}
   const now=Date.now();const r=push(ref(db,"groups/"+groupId+"/messages"));
   await set(r,{id:r.key,text:text||"",senderUid:currentUser.uid,senderName:userName(profiles[currentUser.uid]||{}),createdAt:now,type:extra.type||"text",replyTo:replyTo||null,...extra});
   const u={};u["groups/"+groupId+"/lastMessage"]=text||extra.type||"Message";u["groups/"+groupId+"/lastMessageAt"]=now;u["groups/"+groupId+"/updatedAt"]=now;

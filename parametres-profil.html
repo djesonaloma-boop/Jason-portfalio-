@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#050914">
+<meta name="theme-color" content="#0a0724">
 <title>GENESIX — Paramètres du profil</title>
 <style>
-:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--border:rgba(0,207,255,.16);--danger:#ff536b}
+:root{--bg:#0a0724;--surface:#141038;--surface2:#1d1750;--text:#f4f8ff;--muted:#8293ad;--primary:#9b6bff;--border:rgba(155,107,255,.16);--danger:#ff536b}
 body.white{--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef}
-body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929}
+body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#9b6bff;--border:#292929}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
 button,input,textarea,select{font-family:inherit}
@@ -17,7 +17,7 @@ button{cursor:pointer}
 header{height:72px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:13px;padding:0 15px;position:sticky;top:0;z-index:10}
 .back{height:42px;width:42px;border:1px solid var(--border);border-radius:13px;background:var(--surface2);color:var(--text);font-size:23px}
 .header-title h1{font-size:17px}.header-title p{font-size:9px;color:var(--muted);margin-top:5px;letter-spacing:1px}
-.hero{margin:16px;padding:19px;border-radius:18px;background:linear-gradient(120deg,#003b91,#006dff,#00bce9);color:white;position:relative;overflow:hidden}
+.hero{margin:16px;padding:19px;border-radius:18px;background:linear-gradient(120deg,#003b91,#6d28d9,#00bce9);color:white;position:relative;overflow:hidden}
 .hero h2{font-size:19px;margin-bottom:8px}.hero p{font-size:12px;line-height:1.6;color:#e4f7ff}.hero-icon{font-size:32px;margin-bottom:10px}
 .section{margin:15px;background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:17px}
 .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
@@ -32,7 +32,7 @@ header{height:72px;background:var(--surface);border-bottom:1px solid var(--borde
 .field select option{background:var(--surface2);color:var(--text)}
 .two-columns{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .photo-preview{width:85px;height:85px;border-radius:50%;object-fit:cover;border:3px solid var(--primary);background:var(--surface2);display:block;margin:0 auto 13px}
-.cover-preview{height:100px;border-radius:12px;background:linear-gradient(120deg,#003b91,#006dff,#00cfff);background-size:cover;background-position:center;margin-bottom:12px}
+.cover-preview{height:100px;border-radius:12px;background:linear-gradient(120deg,#003b91,#6d28d9,#9b6bff);background-size:cover;background-position:center;margin-bottom:12px}
 .choose-btn{width:100%;padding:12px;border-radius:11px;border:1px dashed var(--primary);background:var(--surface2);color:var(--text);font-size:12px;margin-bottom:14px}
 .setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
 .setting:last-child{border-bottom:0}.setting strong{font-size:12px;display:block}.setting small{font-size:10px;color:var(--muted);display:block;margin-top:5px;line-height:1.5}
@@ -40,7 +40,7 @@ header{height:72px;background:var(--surface);border-bottom:1px solid var(--borde
 .track{position:absolute;inset:0;border-radius:20px;background:#536176;transition:.2s}
 .track:before{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:white;transition:.2s}
 .switch input:checked+.track{background:#008edb}.switch input:checked+.track:before{transform:translateX(20px)}
-.primary{width:calc(100% - 30px);margin:5px 15px 0;padding:15px;border:0;border-radius:12px;background:linear-gradient(120deg,#006dff,#00cfff);color:white;font-weight:bold;font-size:14px}
+.primary{width:calc(100% - 30px);margin:5px 15px 0;padding:15px;border:0;border-radius:12px;background:linear-gradient(120deg,#6d28d9,#9b6bff);color:white;font-weight:bold;font-size:14px}
 .primary:disabled{opacity:.6;cursor:wait}
 .secondary{width:100%;padding:12px;border-radius:11px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:12px}
 .message{text-align:center;padding:13px 20px;font-size:12px;color:var(--muted);line-height:1.5}
@@ -181,7 +181,7 @@ function render(profile){
  const photo=originalProfile.photoURL||originalProfile.photo||"";
  $("photoPreview").src=photo||"https://ui-avatars.com/api/?name=G&background=087bff&color=fff";
  const cover=originalProfile.coverURL||originalProfile.cover||originalProfile.couverture||"";
- $("coverPreview").style.backgroundImage=cover?`url("${cover}")`:"linear-gradient(120deg,#003b91,#006dff,#00cfff)";
+ $("coverPreview").style.backgroundImage=cover?`url("${cover}")`:"linear-gradient(120deg,#003b91,#6d28d9,#9b6bff)";
  const settings=originalProfile.profileSettings||{};
  switches.forEach(id=>{ const defaults=["profileVisible","showPhoto","showBio","showCity","searchPhone","contactRequests","birthdayReminder","contactBirthdays","importantReminders"]; $(id).checked=settings[id]===undefined?defaults.includes(id):settings[id]===true; });
  $("audience").value=settings.audience||"everyone";
@@ -193,14 +193,14 @@ $("filePhoto").onchange=async e=>{
   const f=e.target.files[0]; if(!f) return;
   newPhotoBase64=await compressImage(f,500);
   $("photoPreview").src=newPhotoBase64;
-  say("Photo de profil choisie ✅ - Clique sur Enregistrer pour valider","#00cfff");
+  say("Photo de profil choisie ✅ - Clique sur Enregistrer pour valider","#9b6bff");
 };
 $("btnChooseCover").onclick=()=>$("fileCover").click();
 $("fileCover").onchange=async e=>{
   const f=e.target.files[0]; if(!f) return;
   newCoverBase64=await compressImage(f,900);
   $("coverPreview").style.backgroundImage=`url("${newCoverBase64}")`;
-  say("Photo de couverture choisie ✅ - Clique sur Enregistrer pour valider","#00cfff");
+  say("Photo de couverture choisie ✅ - Clique sur Enregistrer pour valider","#9b6bff");
 };
 
 function collectProfile(){
@@ -240,7 +240,7 @@ $("saveBtn").addEventListener("click",async()=>{
   // ✅ Met à jour aussi le profil public pour que les autres voient ta photo
   try{ await update(ref(db,"publicProfiles/"+currentUser.uid),{photo:updates.photo,photoURL:updates.photoURL,cover:updates.cover,coverURL:updates.coverURL,displayName:updates.displayName}); }catch(e){}
   originalProfile={...originalProfile,...updates}; newPhotoBase64=null; newCoverBase64=null;
-  $("saveBtn").textContent="✓ Modifications enregistrées"; say("Ton profil GENESIX a été mis à jour avec succès.","#00cfff");
+  $("saveBtn").textContent="✓ Modifications enregistrées"; say("Ton profil GENESIX a été mis à jour avec succès.","#9b6bff");
  }catch(e){ say("Erreur Firebase : "+e.message,"#ff536b"); $("saveBtn").textContent="💾 Enregistrer toutes mes modifications"; }
  finally{ $("saveBtn").disabled=false; }
 });

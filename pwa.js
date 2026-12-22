@@ -19,6 +19,29 @@
     });
   }
 
+  /* ---------- barre Hors ligne / En ligne ---------- */
+  function netBar(online) {
+    var b = document.getElementById("gx-net");
+    if (!b) {
+      if (online) return;
+      b = document.createElement("div");
+      b.id = "gx-net";
+      b.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:100001;padding:calc(5px + env(safe-area-inset-top)) 10px 5px;text-align:center;font:600 12px sans-serif;color:#fff";
+      document.body.appendChild(b);
+    }
+    clearTimeout(netBar.t);
+    b.hidden = false;
+    b.style.background = online ? "#16a34a" : "#b4442e";
+    b.textContent = online ? "En ligne" : "Hors ligne - messages envoyés quand internet revient";
+    /* La page descend sous la barre : l'en-tête reste visible. */
+    document.body.style.paddingTop = b.offsetHeight + "px";
+    if (online) netBar.t = setTimeout(function () { b.hidden = true; document.body.style.paddingTop = ""; }, 2500);
+  }
+  addEventListener("online", function () { netBar(true); });
+  addEventListener("offline", function () { netBar(false); });
+  addEventListener("DOMContentLoaded", function () { if (!navigator.onLine) netBar(false); });
+  addEventListener("gx-net", function (e) { netBar(e.detail); });
+
   /* ---------- 2. Installation (navigateur ; inutile dans l'app Android) ---------- */
   addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();

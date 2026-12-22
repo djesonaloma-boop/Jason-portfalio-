@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050a1a">
+<meta name="theme-color" content="#0a0724">
 <meta name="description" content="Connectez-vous à GENESIX">
 <title>GENESIX — Connexion</title>
 
 <style>
 :root{
---bg:#050a1a;
+--bg:#0a0724;
 --panel:rgba(14,20,42,.76);
 --line:rgba(140,160,255,.17);
 --text:#eef1fb;
@@ -302,7 +302,7 @@ root.setAttribute("data-theme",current==="dark"?"":current);
 btn.textContent=current==="white"?"☀️ Mode blanc":
 current==="black"?"⚫ Mode noir":"🌙 Mode bleu nuit";
 document.querySelector('meta[name="theme-color"]').content=
-current==="white"?"#f2f5ff":current==="black"?"#000000":"#050a1a";
+current==="white"?"#f2f5ff":current==="black"?"#000000":"#0a0724";
 try{localStorage.setItem("genesix_theme",current)}catch(e){}
 }
 btn.addEventListener("click",()=>{

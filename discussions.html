@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#050914">
+<meta name="theme-color" content="#0a0724">
 <title>GENESIX — Discussions</title>
 <style>
-:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--border:rgba(0,207,255,.13)}
+:root{--bg:#0a0724;--surface:#141038;--surface2:#1d1750;--text:#f4f8ff;--muted:#8293ad;--primary:#9b6bff;--border:rgba(155,107,255,.13)}
 body.white{--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--primary:#087bdb;--border:rgba(0,0,0,.08)}
-body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929}
+body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#9b6bff;--border:#292929}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
 button,input{font-family:inherit}button{cursor:pointer}
 .app{max-width:650px;min-height:100vh;margin:auto;padding-bottom:110px}
 .header{position:sticky;top:0;z-index:40;padding:17px 18px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:11px}
-.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#006dff,#00d4ff);color:white;font-size:25px;font-weight:bold}
+.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#6d28d9,#9b6bff);color:white;font-size:25px;font-weight:bold}
 .brand h1{font-size:22px;letter-spacing:1px}.brand h1 span{color:var(--primary)}
 .brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:4px}
 .actions{display:flex;gap:9px}
@@ -33,7 +33,7 @@ button,input{font-family:inherit}button{cursor:pointer}
 .status-add{width:45px;height:45px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);color:var(--primary);font-size:25px;border:1px solid var(--border)}
 .filters{display:flex;gap:9px;padding:0 18px 20px;overflow-x:auto;scrollbar-width:none}
 .filter{padding:9px 17px;border-radius:25px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:12px;white-space:nowrap}
-.filter.active{background:linear-gradient(135deg,#0077ff,#00cfff);color:white;border:0}
+.filter.active{background:linear-gradient(135deg,#6d28d9,#9b6bff);color:white;border:0}
 .list-header{padding:0 18px 14px;display:flex;justify-content:space-between}.list-header h3{font-size:15px}.list-header span{font-size:11px;color:var(--muted)}
 .chat-list{padding:0 13px}.chat{display:flex;align-items:center;gap:12px;padding:13px 7px;border-bottom:1px solid var(--border);cursor:pointer}
 .avatar{width:54px;height:54px;border-radius:50%;object-fit:cover;background:var(--surface2);flex-shrink:0}
@@ -43,10 +43,10 @@ button,input{font-family:inherit}button{cursor:pointer}
 .unread{min-width:19px;height:19px;display:grid;place-items:center;background:var(--primary);color:#00121d;border-radius:20px;font-size:10px;padding:0 5px}
 .empty,.loading{text-align:center;padding:45px 20px;color:var(--muted);font-size:12px}.empty{display:none}
 .empty h3{font-size:18px;color:var(--text);margin-bottom:10px}.empty p{line-height:1.8;max-width:280px;margin:auto}
-.empty button{margin-top:20px;border:0;border-radius:13px;padding:13px 22px;background:linear-gradient(135deg,#0077ff,#00cfff);color:white;font-weight:bold}
+.empty button{margin-top:20px;border:0;border-radius:13px;padding:13px 22px;background:linear-gradient(135deg,#6d28d9,#9b6bff);color:white;font-weight:bold}
 .spinner{width:30px;height:30px;border:3px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.fab{position:fixed;right:max(22px,calc((100vw - 610px)/2));bottom:98px;width:57px;height:57px;border:0;border-radius:19px;background:linear-gradient(135deg,#0077ff,#00d4ff);color:white;font-size:27px;box-shadow:0 8px 25px #008cff55;z-index:20}
+.fab{position:fixed;right:max(22px,calc((100vw - 610px)/2));bottom:98px;width:57px;height:57px;border:0;border-radius:19px;background:linear-gradient(135deg,#6d28d9,#9b6bff);color:white;font-size:27px;box-shadow:0 8px 25px #008cff55;z-index:20}
 .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:650px;min-height:76px;background:var(--surface);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;z-index:30;padding:10px 3px calc(10px + env(safe-area-inset-bottom))}
 .nav-item{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}.nav-item b{font-size:21px}.nav-item.active{color:var(--primary)}
 .overlay{display:none;position:fixed;inset:0;z-index:110;background:#0009;align-items:flex-end;justify-content:center}.overlay.show{display:flex}
@@ -63,7 +63,7 @@ button,input{font-family:inherit}button{cursor:pointer}
 <body>
 <div class="app">
 <header class="header">
-<div class="brand"><div class="logo">G</div><div><h1>GENE<span>SIX</span></h1><small>CONNECTÉS SANS LIMITES</small></div></div>
+<div class="brand"><img class="logo" src="icon-192.png" alt="GENESIX"><div><h1>GENE<span>SIX</span></h1><small>CONNECTÉS SANS LIMITES</small></div></div>
 <div class="actions">
 <button class="icon-btn" id="themeButton">◐</button>
 <button class="icon-btn" id="moreButton">⋮</button>

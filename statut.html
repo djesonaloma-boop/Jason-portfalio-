@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#050914">
+<meta name="theme-color" content="#0a0724">
 <title>GENESIX — Statuts</title>
 <style>
-:root{--bg:#050914;--surface:#0b1425;--surface2:#101e34;--text:#f4f8ff;--muted:#8293ad;--primary:#00cfff;--border:rgba(0,207,255,.15)}
+:root{--bg:#0a0724;--surface:#141038;--surface2:#1d1750;--text:#f4f8ff;--muted:#8293ad;--primary:#9b6bff;--border:rgba(155,107,255,.15)}
 body.white{--bg:#f3f6fb;--surface:#fff;--surface2:#edf1f7;--text:#142033;--muted:#77849a;--primary:#087bdb;--border:#e0e6ef}
-body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#00cfff;--border:#292929}
+body.black{--bg:#000;--surface:#101010;--surface2:#1b1b1b;--text:#fff;--muted:#999;--primary:#9b6bff;--border:#292929}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
 .app{max-width:650px;margin:auto;padding-bottom:95px}
 header{position:sticky;top:0;z-index:5;background:var(--surface);padding:18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
 .brand{display:flex;align-items:center;gap:11px}
-.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#006dff,#00d4ff);display:grid;place-items:center;color:white;font-size:25px;font-weight:bold}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#6d28d9,#9b6bff);display:grid;place-items:center;color:white;font-size:25px;font-weight:bold}
 h1{font-size:21px;letter-spacing:1px}h1 span{color:var(--primary)}
 small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:4px}
 button{cursor:pointer;font-family:inherit}
@@ -27,7 +27,7 @@ button{cursor:pointer;font-family:inherit}
 .avatar{width:55px;height:55px;border-radius:50%;object-fit:cover;background:var(--surface2);border:2px solid var(--primary)}
 .add{position:relative}.plus{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--primary);color:#00121d;border:2px solid var(--surface);font-size:17px}
 .info{flex:1;min-width:0}.info strong{font-size:14px}.info p{font-size:12px;color:var(--muted);margin-top:5px}
-.primary{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(135deg,#0077ff,#00cfff);color:white;font-weight:bold}
+.primary{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(135deg,#6d28d9,#9b6bff);color:white;font-weight:bold}
 .status-list{display:grid;gap:12px}
 .status-card{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:15px}
 .status-user{display:flex;align-items:center;gap:10px;margin-bottom:13px}
@@ -70,7 +70,7 @@ textarea.field{resize:vertical;min-height:100px}
 .channel-square p{font-size:11px;color:var(--muted);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .channel-square small{font-size:11px;background:var(--surface2);padding:5px 10px;border-radius:20px;color:var(--text)}
 .channel-square.mine{border-color:var(--primary)}
-.btn-create-channel{width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#0077ff,#00cfff);color:#fff;font-weight:bold;font-size:15px}
+.btn-create-channel{width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#6d28d9,#9b6bff);color:#fff;font-weight:bold;font-size:15px}
 .btn-create-channel:active{transform:scale(.98)}
 .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:650px;min-height:76px;background:var(--surface);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;z-index:10;padding:10px 3px calc(10px + env(safe-area-inset-bottom))}
 .nav-item{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
@@ -92,7 +92,7 @@ input[type=file]{display:none}
 .more{display:flex;gap:35px;width:100%;padding:13px 40px;background:none;border:0;color:var(--muted);font-size:15px;text-align:left}
 .fabs{position:fixed;right:max(16px,calc(50% - 309px));bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;display:flex;flex-direction:column;align-items:center;gap:13px}
 .fabs button{border:0;border-radius:16px;background:var(--surface2);color:var(--text);width:46px;height:46px;font-size:20px;box-shadow:0 5px 16px #0007}
-.fabs button.main{width:58px;height:58px;background:linear-gradient(135deg,#0077ff,#00cfff);color:#fff;font-size:24px}
+.fabs button.main{width:58px;height:58px;background:linear-gradient(135deg,#6d28d9,#9b6bff);color:#fff;font-size:24px}
 /* ===== LECTURE PLEIN ECRAN ===== */
 .viewer{display:none;position:fixed;inset:0;z-index:15;background:#000;color:#fff;flex-direction:column}.viewer.show{display:flex}
 .bars{display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 10px 8px}.bars i{flex:1;height:3px;border-radius:3px;background:#ffffff44;overflow:hidden}.bars b{display:block;height:100%;width:0;background:#fff}
@@ -303,7 +303,7 @@ const seen=s=>s.uid===me.uid||!!s.views?.[me.uid];
 /* Anneau coupé en autant de parts qu'il y a de statuts : bleu = pas encore vu */
 function ring(items){
   const n=items.length, step=360/n, gap=n>1?Math.min(8,step/3):0;
-  const parts=items.map((s,i)=>{const c=seen(s)&&s.uid!==me.uid?"#66738a":"#00cfff";return `${c} ${i*step}deg ${(i+1)*step-gap}deg, transparent ${(i+1)*step-gap}deg ${(i+1)*step}deg`});
+  const parts=items.map((s,i)=>{const c=seen(s)&&s.uid!==me.uid?"#66738a":"#9b6bff";return `${c} ${i*step}deg ${(i+1)*step-gap}deg, transparent ${(i+1)*step-gap}deg ${(i+1)*step}deg`});
   const last=items[n-1];
   let inner;
   if(last.imageURL){

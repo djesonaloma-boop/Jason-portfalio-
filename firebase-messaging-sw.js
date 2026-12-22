@@ -7,11 +7,13 @@
    bloquée par un réseau lent. Jamais de notification muette ni de son personnalisé. */
 "use strict";
 
-const CACHE = "genesix-v3";
+const CACHE = "genesix-v4";
 const ACTIONS = "genesix-actions";               // action « Décrocher / Refuser » en attente
+const MEDIA = "genesix-media";                   // photos déjà vues
 const SCOPE = self.registration.scope;
 const url = (p) => new URL(p, SCOPE).href;
-const PRECACHE = ["offline.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"].map(url);
+const PRECACHE = [" qui-peut-voir-mes-statuts.html", "Conversation-groupe.html", "a-propos-de-genesix.html", "admin.html", "aide.html", "appareils-connectes.html", "appels.html", "assistant.html", "bloques.html", "boostage-statut.html", "chaine.html", "confidentialite.html", "connexion-appareil.html", "contacts.html", "conversation.html", "creer-groupe.html", "discussions.html", "forgot-password.html", "groupe_conversation.html", "index.html", "login.html", "notifications.html", "nouvelle-discussion.html", "offline.html", "parametres-profil.html", "parametres.html", "plus-de-parametres.html", "profil.html", "qui-peut-voir-mes-statuts.html", "reaction-jaime.html", "register.html", "securite-comptes.html", "signiale.html", "statut.html", "stockage.html", "pwa.js", "icons.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "assets/js/firebase.js", "assets/js/calls.js", "assets/js/icons.js", "assets/js/offline-data.js", "assets/js/outbox.js"].map(url);
+const SDK = ["app", "auth", "database", "storage", "messaging"].map((n) => "https://www.gstatic.com/firebasejs/10.14.1/firebase-" + n + ".js");
 
 const VIBRATE_MESSAGE = [200, 100, 200];
 const VIBRATE_CALL = [500, 300, 500, 300, 500];
@@ -21,7 +23,7 @@ const RING_TIMES = 6;                            // …environ 30 secondes au to
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((c) => Promise.all(PRECACHE.map((u) => c.add(u).catch(() => {}))))
+      .then((c) => Promise.all(PRECACHE.concat(SDK).map((u) => c.add(u).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
@@ -29,7 +31,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== ACTIONS).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== ACTIONS && k !== MEDIA).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -43,11 +45,31 @@ function fetchWithTimeout(req, ms) {
 }
 
 async function page(req) {
+  const cache = await caches.open(CACHE);
+  const hit = await cache.match(req, { ignoreSearch: true });
   try {
-    return await fetchWithTimeout(req, 15000);   // jamais d'écran noir sans fin
+    if (hit && !navigator.onLine) return hit;
+    const res = await fetchWithTimeout(req, hit ? 3500 : 15000);
+    if (res.ok) cache.put(req.url.split("?")[0], res.clone()).catch(() => {});
+    return res;
   } catch (e) {
-    return (await caches.match(url("offline.html"))) || Response.error();
+    return hit || (await cache.match(url("offline.html"))) || Response.error();
   }
+}
+
+/* Modules Firebase et photos : copie locale, pour fonctionner sans internet. */
+async function external(req, name, max) {
+  const cache = await caches.open(name);
+  const hit = await cache.match(req.url);
+  if (hit) return hit;
+  try {
+    const res = await fetch(req.url, { mode: "cors", credentials: "omit" });
+    if (res.ok) {
+      await cache.put(req.url, res.clone()).catch(() => {});
+      if (max) cache.keys().then((k) => Promise.all(k.slice(0, Math.max(0, k.length - max)).map((x) => cache.delete(x))));
+    }
+    return res;
+  } catch (e) { return fetch(req); }
 }
 
 async function asset(event) {
@@ -73,7 +95,15 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const u = new URL(req.url);
-  if (u.origin !== self.location.origin) return;                  // Firebase, Cloudinary, CDN
+  if (u.origin === "https://www.gstatic.com" && u.pathname.startsWith("/firebasejs/")) {
+    event.respondWith(external(req, CACHE));
+    return;
+  }
+  if (req.destination === "image" && /(^|\.)(cloudinary\.com|ui-avatars\.com|googleapis\.com)$/.test(u.hostname)) {
+    event.respondWith(external(req, MEDIA, 300));
+    return;
+  }
+  if (u.origin !== self.location.origin) return;                  // le reste (Firebase, API externes)
   if (u.pathname.startsWith("/api/") || u.pathname.startsWith("/.well-known/")) return;
   if (u.pathname.endsWith("firebase-messaging-sw.js") || u.searchParams.has("gxping")) return;
 
